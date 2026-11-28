@@ -131,17 +131,24 @@ function PlatformCharts({ data }: { data: PlatformDashboard }) {
           source={data.sources.errors}
           table={{ columns: ['Service', 'Errors', 'Retries'], rows: data.errors_retries.map((e) => [e.service, e.errors, e.retries]) }}
         >
-          <ResponsiveContainer>
-            <BarChart data={data.errors_retries} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
-              <CartesianGrid {...gridProps()} />
-              <XAxis dataKey="service" tickFormatter={(s: string) => s.replace('-service', '')} interval={0} {...axisProps()} />
-              <YAxis allowDecimals={false} {...axisProps()} />
-              <Tooltip {...tooltipProps()} />
-              <Legend {...legendProps()} />
-              <Bar dataKey="errors" name="Errors" fill={seriesColor(0)} radius={BAR_RADIUS_UP} maxBarSize={18} />
-              <Bar dataKey="retries" name="Retries" fill={seriesColor(1)} radius={BAR_RADIUS_UP} maxBarSize={18} />
-            </BarChart>
-          </ResponsiveContainer>
+          {/* All zeros would draw an axis of service names with no bars, which reads like a problem. */}
+          {data.errors_retries.every((e) => e.errors === 0 && e.retries === 0) ? (
+            <p data-no-errors className="flex h-full items-center justify-center text-sm text-fg-muted">
+              No errors or retries in this period.
+            </p>
+          ) : (
+            <ResponsiveContainer>
+              <BarChart data={data.errors_retries} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
+                <CartesianGrid {...gridProps()} />
+                <XAxis dataKey="service" tickFormatter={(s: string) => s.replace('-service', '')} interval={0} {...axisProps()} />
+                <YAxis allowDecimals={false} {...axisProps()} />
+                <Tooltip {...tooltipProps()} />
+                <Legend {...legendProps()} />
+                <Bar dataKey="errors" name="Errors" fill={seriesColor(0)} radius={BAR_RADIUS_UP} maxBarSize={18} />
+                <Bar dataKey="retries" name="Retries" fill={seriesColor(1)} radius={BAR_RADIUS_UP} maxBarSize={18} />
+              </BarChart>
+            </ResponsiveContainer>
+          )}
         </ChartCard>
 
         <ChartCard
