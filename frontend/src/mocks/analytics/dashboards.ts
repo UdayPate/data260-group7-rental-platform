@@ -271,8 +271,17 @@ export function platformDashboard(days: number, traceId: string | null): Platfor
   const pushAvg = average(pushLatencies)
   const sorted = [...pushLatencies].sort((a, b) => a - b)
   const pushP95 = sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.95))]
+  // Searches measured by the search page (team decision A2a).
+  const searchLatencies = db.uiEvents
+    .filter((e) => e.event_type === 'search.performed' && typeof e.payload.latency_ms === 'number')
+    .map((e) => e.payload.latency_ms as number)
+  const searchAvg = average(searchLatencies)
+  const searchSorted = [...searchLatencies].sort((a, b) => a - b)
 
   const workflow_latency = sampleWorkflowLatency.map((w) => {
+    if (w.workflow === 'Property search' && searchAvg !== null) {
+      return { workflow: w.workflow, avg_ms: Math.round(searchAvg), p95_ms: searchSorted[Math.min(searchSorted.length - 1, Math.floor(searchSorted.length * 0.95))] }
+    }
     if (w.workflow === 'AI request → verdict' && aiAvg !== null) {
       return { workflow: w.workflow, avg_ms: Math.round(aiAvg), p95_ms: Math.round(Math.max(...session.map((d) => d.verdict_ms!))) }
     }
@@ -281,7 +290,11 @@ export function platformDashboard(days: number, traceId: string | null): Platfor
     }
     return w
   })
-  const measured = [aiAvg !== null && '“AI request → verdict”', pushAvg !== null && '“Dates taken → other viewers’ pages”'].filter(Boolean)
+  const measured = [
+    searchAvg !== null && '“Property search”',
+    aiAvg !== null && '“AI request → verdict”',
+    pushAvg !== null && '“Dates taken → other viewers’ pages”',
+  ].filter(Boolean)
 
   const scale = days / 30
   return {

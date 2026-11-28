@@ -29,18 +29,23 @@ type Options = {
   onOpen: () => void
 }
 
+// The server's and the browser's clocks can differ a little, which can make a time negative; a message
+// can't arrive before it was sent, so every measured time is at least 0 (team decision A9a).
+const notBelowZero = (ms: number) => Math.max(0, ms)
+
 export function notificationLatencyMs(update: LiveUpdate): number | null {
-  return update.shownAt === null ? null : update.shownAt - Date.parse(update.event.timestamp)
+  return update.shownAt === null ? null : notBelowZero(update.shownAt - Date.parse(update.event.timestamp))
 }
 
 function report(update: LiveUpdate, shownAt: number, viewerId: string) {
   const { event, receivedAt } = update
   const sentAt = Date.parse(event.timestamp)
-  const latency = shownAt - sentAt
+  const latency = notBelowZero(shownAt - sentAt)
+  const delivery = notBelowZero(receivedAt - sentAt)
   console.log(
     `[availability] ${event.event_type} ${event.payload.block.start_date}→${event.payload.block.end_date} trace ${event.trace_id}: ` +
       `sent ${event.timestamp}, received ${new Date(receivedAt).toISOString()}, shown ${new Date(shownAt).toISOString()}, ` +
-      `latency ${latency} ms (delivery ${receivedAt - sentAt} ms + page ${shownAt - receivedAt} ms)`,
+      `latency ${latency} ms (delivery ${delivery} ms + page ${shownAt - receivedAt} ms)`,
   )
   trackEvent(
     'availability.notified',
@@ -50,7 +55,7 @@ function report(update: LiveUpdate, shownAt: number, viewerId: string) {
       event_type: event.event_type,
       availability_id: event.payload.block.availability_id,
       latency_ms: latency,
-      delivery_ms: receivedAt - sentAt,
+      delivery_ms: delivery,
       render_ms: shownAt - receivedAt,
     },
     event.trace_id, // joins the booking's journey

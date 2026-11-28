@@ -402,6 +402,16 @@ class _SeenInMemory:
 
 _seen = _SeenInMemory()
 
+# The record being handled in this thread, so a handler can ask which topic its message came from
+# (the envelope's event_type is not always the topic name: AI stream events share topics).
+_handling = threading.local()
+
+
+def current_topic() -> str | None:
+    """Inside a consumer handler: the Kafka topic of the message being handled (None outside one)."""
+    record = getattr(_handling, "record", None)
+    return record.topic if record is not None else None
+
 
 def _backoff_seconds() -> list[float]:
     scale = env_float("RETRY_BACKOFF_SCALE", 1.0)  # tests set it to 0 so retries do not wait
@@ -444,6 +454,7 @@ def process_record(
     key = envelope["idempotency_key"]
     trace_id = envelope["trace_id"]
     delays = _backoff_seconds()
+    _handling.record = record  # for current_topic()
     attempt = 0
     while True:
         started = time.monotonic()

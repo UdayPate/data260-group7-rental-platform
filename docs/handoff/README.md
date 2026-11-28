@@ -13,7 +13,7 @@ any frontend change**.
 | **Uday** | Frontend (`frontend/`): every page, the mocks, the data contract. **Done.** Owns the contract: any change to a request or response shape goes through him first. | — |
 | **Tanya** | Shared infrastructure (`infra/docker-compose.yml`: Kafka, MySQL, MongoDB, Redis), the shared Python library in `shared/` (Kafka envelope, JWT check, error format), **User**, **Property** and **Booking** services, Redis cache. Mandatory features: double booking, Kafka consumer recovery, Redis invalidation. | [tanya-steps.md](tanya-steps.md), [tanya-guide.md](tanya-guide.md) |
 | **Himja** | **AI Agent Service** (FastAPI, agents, harness, debate over Kafka, WebSocket stream, feedback and versions), **Messaging** and **Review** services. Mandatory features: three concurrent debates with trace isolation, agent timeout and partial results. | [himja-steps.md](himja-steps.md), [himja-guide.md](himja-guide.md) |
-| **Rohini and Shashank** | **Analytics** service, the 50-request benchmark and evaluation, fairness tests, approval study, JMeter performance report, API document (Deliverable A), extension proposals, contributions page, slide deck. | [rohini-shashank.md](rohini-shashank.md) |
+| **Rohini and Shashank** | The 50-request benchmark and evaluation, fairness tests, approval study, JMeter performance report, API document (Deliverable A), extension proposals, contributions page, slide deck. | [rohini-shashank.md](rohini-shashank.md) |
 
 Every service is **FastAPI (Python)**, so `shared/` is written once, in Python, and every service
 imports it.
@@ -27,7 +27,8 @@ Week A   Tanya: infra (docker-compose) + shared/ library + MySQL/Mongo scripts +
 Week B+  in parallel:
            Tanya:  Property → Availability → Booking (API + worker) → live availability → Redis
            Himja:  AI service skeleton → agents → chair/harness → versions → Messaging → Review
-           Rohini & Shashank: Analytics service, benchmark property pool and labels, JMeter scripts
+           Rohini & Shashank: benchmark property pool and labels, JMeter scripts
+           Uday: Analytics service
            ▼
 Last     Evidence: automated tests + one reproducible script per mandatory feature (spec 13.13),
          performance runs, evaluation runs, slides
@@ -48,7 +49,7 @@ Last     Evidence: automated tests + one reproducible script per mandatory featu
    ▼          ▼          ▼          ▼          ▼          ▼          ▼          ▼
  User     Property    Booking    Messaging   Review   Analytics    AI API    (WS: availability
  Service  Service     API        Service     Service  Service      (FastAPI)  on Property,
- (Tanya)  (Tanya)     (Tanya)    (Himja)     (Himja)  (R & S)      (Himja)    debate on AI)
+ (Tanya)  (Tanya)     (Tanya)    (Himja)     (Himja)  (Uday)       (Himja)    debate on AI)
    │          │  ▲       │          │          │         ▲            │  ▲
    │          │  │       │ produce  │          │         │ consume    │  │ stream from MongoDB
    ▼          ▼  │       ▼          ▼          ▼         │ all        ▼  │
@@ -70,7 +71,7 @@ Last     Evidence: automated tests + one reproducible script per mandatory featu
  MySQL (Tanya): accounts, guests, hosts, properties, saved, availability nights, reservations,
                 status history, idempotency keys
  MongoDB: reviews, messages (Himja); debate events, tasks, feedback, versions (Himja);
-          events, traces, dead letters (Rohini & Shashank)
+          events, traces, dead letters (Uday, Analytics)
  Redis (Tanya): search and availability cache
 ```
 

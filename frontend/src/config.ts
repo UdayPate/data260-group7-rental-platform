@@ -17,3 +17,7 @@ export const apiBaseUrls = {
   analytics: env.VITE_ANALYTICS_API_BASE_URL ?? '',
   ai: env.VITE_AI_API_BASE_URL ?? '',
 }
+
+// Show the demo accounts list on the login page. Always shown with mocks on; with mocks off (the
+// Docker build) only when VITE_SHOW_DEMO_ACCOUNTS is "true", so teammates can log in (team decision A8a).
+export const showDemoAccounts = mocksEnabled || env.VITE_SHOW_DEMO_ACCOUNTS === 'true'

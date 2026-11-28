@@ -8,7 +8,7 @@
 // event type). They are written once and read as a group by thread, property, task or trace_id,
 // and they never need a multi-table transaction. The transactional tables stay in MySQL.
 //
-// Owners: Himja (reviews, messages, ai_*), Rohini and Shashank (events, trace_steps, dead_letters).
+// Owners: Himja (reviews, messages, ai_*), Uday (Analytics: events, trace_steps, dead_letters, consumer_lag).
 // The indexes below are a starting point: add to them from your own service.
 const database = db.getSiblingDB('xenia')
 
@@ -50,9 +50,9 @@ ensure('ai_events', [
 ensure('ai_feedback', [[{ feedback_id: 1 }, { unique: true }], [{ trace_id: 1 }]])
 ensure('ai_versions', [[{ version_id: 1 }, { unique: true }]])
 
-// Analytics and logging: ingested events, journey steps, dead letters
+// Analytics and logging (Uday): ingested events, journey steps, dead letters, consumer lag, benchmark results
 ensure('events', [
-  [{ idempotency_key: 1 }, { unique: true }],            // the same event twice is stored once
+  [{ topic: 1, idempotency_key: 1 }, { unique: true }],  // the same event twice is stored once (a key is unique per topic)
   [{ trace_id: 1, timestamp: 1 }],
   [{ event_type: 1, timestamp: -1 }],
 ])
@@ -65,5 +65,7 @@ ensure('dead_letters', [
   [{ trace_id: 1 }],
   [{ timestamp: -1 }],
 ])
+ensure('consumer_lag', [[{ ts: -1 }]])
+ensure('evaluation_results', [[{ configuration: 1 }, { unique: true }]])   // written by the 50-request benchmark
 
 print('xenia MongoDB collections ready: ' + database.getCollectionNames().join(', '))

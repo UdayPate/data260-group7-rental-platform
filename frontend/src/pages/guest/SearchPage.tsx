@@ -58,14 +58,16 @@ function SearchResults({ paramsString, guestId }: ResultsProps) {
   useEffect(() => {
     let ignore = false // set on cleanup, so a late answer from an old search is ignored
     const request = toSearchRequest(readFilters(new URLSearchParams(paramsString)), guestId, 1, PAGE_SIZE)
+    const started = performance.now() // for the Platform dashboard's "Property search" latency (A2a)
     searchProperties(request)
       .then((result) => {
         if (ignore) return
         setItems(result.items)
         setTotal(result.total)
         setLoading(false)
-        // Analytics (C4a): one search.performed event per search. Fire-and-forget.
-        trackEvent('search.performed', guestId, { entity_type: 'search', entity_id: paramsString || 'all' }, { results: result.total })
+        // Analytics (C4a): one search.performed event per search, with how long the search took. Fire-and-forget.
+        const latency = Math.round(performance.now() - started)
+        trackEvent('search.performed', guestId, { entity_type: 'search', entity_id: paramsString || 'all' }, { results: result.total, latency_ms: latency })
       })
       .catch((err: unknown) => {
         if (ignore) return

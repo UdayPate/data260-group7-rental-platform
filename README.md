@@ -18,10 +18,15 @@ The only thing you need is **Docker Desktop** (running). No Python, Node or WSL 
 | Logs of one service | `docker compose logs -f booking-worker` |
 
 What runs: the frontend (5173), User (8001), Property (8002), Booking (8003) + its Kafka worker, Messaging (8004),
-Review (8005), the AI service (8007) + its six agents, and Kafka, MySQL, MongoDB and Redis. Only the frontend and the
-service ports are published, so nothing clashes with a MySQL or Redis already on your machine. Analytics has no service yet,
-so the dashboards use the frontend's mock data. The AI runs without a model key (rule-based parser and template explanations, no cost).
+Review (8005), Analytics (8006), the AI service (8007) + its six agents, and Kafka, MySQL, MongoDB and Redis. Only the
+frontend and the service ports are published, so nothing clashes with a MySQL or Redis already on your machine. There is
+**no mock data** in this build: every page, dashboard and journey comes from the real services (the login page still lists
+the demo accounts). The AI runs without a model key (rule-based parser and template explanations, no cost).
 
+- **Before a demo:** after `docker compose down -v` and `docker compose up -d`, the activity charts (events by topic,
+  views, searches, latencies, lag) start at zero, because the seed data never went through Kafka. Spend two minutes
+  using the app first: do a few searches, open a few listings, make one booking, and run one debate in The Forum
+  (then approve it). After that, every dashboard has data.
 - **Secret:** on the first start a random JWT secret is made in `.secrets/jwt_secret` (git-ignored) and reused after
   that. Nobody edits any file. Delete that file to make a new one (everyone has to log in again).
 - **Evidence scripts and database clients** need the databases on your laptop too:

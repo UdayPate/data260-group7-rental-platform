@@ -62,6 +62,7 @@ Restart `npm run dev` after changing it.
 | `VITE_REVIEW_API_BASE_URL` | empty | Review Service: `/reviews/*` |
 | `VITE_ANALYTICS_API_BASE_URL` | empty | Analytics Service: `/events/ingest`, `/analytics/*` |
 | `VITE_AI_API_BASE_URL` | empty | AI Service: `/ai/*`, and the debate WebSocket |
+| `VITE_SHOW_DEMO_ACCOUNTS` | empty | `true` shows the demo accounts list on the login page even with mocks off (the Docker build does). With mocks on it always shows. |
 
 Each base URL looks like `http://localhost:8002` (no trailing slash). **Empty** means "this
 same server", which is where the mocks answer. WebSockets use the same base URL with `http`

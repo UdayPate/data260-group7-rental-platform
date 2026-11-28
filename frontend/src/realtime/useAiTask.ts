@@ -51,7 +51,9 @@ export function useAiTask(taskId: string) {
       afterSeq: lastSeq,
       onEvent: (event, receivedAt) => {
         setEvents((previous) => (previous.some((p) => p.seq === event.seq) ? previous : [...previous, event]))
-        setLatencies((previous) => [...previous, receivedAt - Date.parse(event.timestamp)])
+        // The server's and the browser's clocks differ a little (e.g. Docker vs Windows), which can make a
+        // sample negative: a message can't arrive before it was sent, so a negative sample counts as 0.
+        setLatencies((previous) => [...previous, Math.max(0, receivedAt - Date.parse(event.timestamp))])
       },
       onStatus: setStreamStatus,
       onForeignEvent: () => setForeign((n) => n + 1),

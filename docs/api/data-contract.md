@@ -583,10 +583,16 @@ machines and the demo laptop keep their clocks in sync (NTP), because it compare
 5. Kafka: publish `review.created` (spec 6.1) with the review as payload and `idempotency_key` = `review_id`,
    so the Property Service can update the rating.
 
-### Analytics & Logging Service (owners: Rohini and Shashank)
+### Analytics & Logging Service (owner: Uday)
 
-The dashboards read everything from these endpoints. `GET` endpoints take query parameters;
+Implemented in `services/analytics-service/` (port 8006). The dashboards read everything from these endpoints. `GET` endpoints take query parameters;
 `?days=` is `7`, `30` (default) or `90` (anything else is `400`). Types: `frontend/src/types/analytics.ts`.
+
+**Where the numbers come from (team decision A1a, "hybrid"):** state is read, SELECT-only, from the other services'
+databases (reservations, status history, listings, hosts, guests and saves in MySQL as user `analytics_reader`; reviews and
+AI debates in MongoDB). Activity comes from Kafka: the group `analytics-consumers` reads every topic and stores the messages
+in MongoDB (`events`, unique per topic + `idempotency_key`; `trace_steps`; `dead_letters`). Consumer lag is sampled every
+minute into `consumer_lag`. Calendar days and months are America/Los_Angeles dates (section 1).
 
 | Endpoint | Query / body | Response |
 |---|---|---|
@@ -602,9 +608,12 @@ The dashboards read everything from these endpoints. `GET` endpoints take query 
 | `GET /analytics/geo` | none | `{ "items": [{ city, listings, bookings }] }` |
 
 **Events the UI sends (C4a):** `property.viewed` (property page; `entity` = the property), `search.performed`
-(search results; `payload.results` = number of results) and `availability.notified` (one per live calendar update
+(search results; `payload` = `{ results, latency_ms }`: the number of results and how long the search took in the browser; `latency_ms` is
+**new**, team decision A2a) and `availability.notified` (one per live calendar update
 on a property page, spec §13.4; `trace_id` = the update's own trace, `payload` = `{ event_type, availability_id,
-latency_ms, delivery_ms, render_ms }` where `latency_ms` = time from the service's timestamp to the page showing it). They are fire-and-forget: the UI never shows an analytics
+latency_ms, delivery_ms, render_ms }` where `latency_ms` = time from the service's timestamp to the page showing it).
+Times measured across the server's and the browser's clocks are never below 0: the clocks can differ slightly, so the UI
+counts a negative sample as 0 (A9a). They are fire-and-forget: the UI never shows an analytics
 error to a guest, it only logs it in the browser console. The ingest endpoint must validate the envelope:
 all of `event_type`, `trace_id`, `timestamp` (ISO), `actor_id`, `entity { entity_type, entity_id }`, `payload`
 (object) and `idempotency_key`; an unknown `event_type` is also rejected.
@@ -618,21 +627,35 @@ nobody presents sample Kafka metrics as measured. A real implementation returns 
 score of the stays the AI recommended to this guest), `recommendation_approvals { approved, edited, rejected }`.
 
 **HostDashboard:** `funnel [{ step: "views"|"saves"|"requests"|"approved", count }]` (in the range),
+Views are real `property.viewed` events only, counted from the first one received (A6a).
 `occupancy_rate` (0–1: booked nights in the **next** `days` days ÷ (active listings × days)), `average_nightly_price`,
 `average_response_minutes`, `response_rate`, and for the **last 12 months**: `revenue_by_month [{ month: "YYYY-MM", revenue }]`
 (approved/completed stays by check-in month), `cancellations_by_month [{ month, cancellations }]` (cancelled or declined),
 `rating_by_month [{ month, average_rating|null, reviews }]`.
 
-**PlatformDashboard:** `events_by_topic [{ topic, count }]` (with `trace_id`: that journey's events only),
-`consumer_groups` (up to 4 names), `consumer_lag [{ time, <group>: lag, … }]`, `throughput [{ time, events_per_sec }]`
-(one point per day; every 3 days for 90 days), `errors_retries [{ service, errors, retries }]`,
-`dead_letters [{ topic, reason, trace_id, timestamp }]`, `rejected_envelopes`, `workflow_latency [{ workflow, avg_ms, p95_ms }]`. The workflow
-`"Dates taken → other viewers’ pages"` is the average and p95 of `availability.notified` `latency_ms`.
+**PlatformDashboard:** `events_by_topic [{ topic, count }]`: Kafka messages consumed per topic in the range, including
+`trace.steps` and `dead.letter` (with `trace_id`: that journey's steps per event type),
+`consumer_groups` (up to 4 names), `consumer_lag [{ time, <group>: lag, … }]` (the highest sampled lag per group in each point; `booking-workers`, `ai-chair`,
+`analytics-consumers`, `property-service-rating` first), `throughput [{ time, events_per_sec }]` (the busiest minute of each
+point, in events per second) (one point per day; every 3 days for 90 days), `errors_retries [{ service, errors, retries }]`
+(journey steps per service: `retried` counts as a retry; `failed`, `timed_out`, `dead_lettered` as errors, A4a),
+`dead_letters [{ topic, reason, trace_id, timestamp }]`, `rejected_envelopes`, `workflow_latency [{ workflow, avg_ms, p95_ms }]`. The four workflows (A3a: there is no "host notified" workflow):
+
+| `workflow` | Measured from |
+|---|---|
+| `"Property search"` | `search.performed` `latency_ms` (the browser) |
+| `"Booking request → stored"` | the API's `booking.requested` message → the booking worker's journey step for it |
+| `"AI request → verdict"` | the task's `created_datetime` → its `result.published` event |
+| `"Dates taken → other viewers’ pages"` | `availability.notified` `latency_ms` (the browser, spec 13.4) |
+
+A workflow with no sample yet is returned with `avg_ms: 0, p95_ms: 0` and named in `sources.latency.note`.
 
 **AiDashboard:** `debates`, `timeline { trace_id, task_id, request_text, points [{ agent, event_type, offset_ms, round }] }`
 (the chosen or latest debate), `disagreement_histogram [{ bucket: "0"|"0.33"|"0.67", debates }]`, `average_challenges`,
 `dissent_rate` (0–1), `votes [{ vote: "keep"|"switch"|"abstain"|"timeout", count }]`,
-`evaluation [{ configuration, precision_at_10, recall_at_10, mean_rank }]` (the five configurations of spec 7.3.1),
+`evaluation [{ configuration, precision_at_10, recall_at_10, mean_rank }]` (the five configurations of spec 7.3.1; read from the
+MongoDB collection `evaluation_results`, one document per configuration with exactly these fields, written by the 50-request
+benchmark script; until it exists the values are sample values and `sources.evaluation.kind` is `"sample"`, A5a),
 `approvals { approved, edited, rejected }`. With the `trace_id` of a debate, every value is for that debate only.
 
 **Journeys (spec §8, filter by `trace_id`):**
@@ -643,9 +666,10 @@ score of the stays the AI recommended to this guest), `recommendation_approvals 
 - **TraceSummary** = `{ trace_id, kind: "booking"|"ai", entity_id (reservation_id or task_id), title, started, total_ms, step_count, has_problem }`.
 - **Trace** = TraceSummary plus `steps: TraceStep[]` (in time order) and `source`.
 
-A booking journey is every step that carried the reservation's `trace_id`: the API call, `booking.requested` on
-Kafka, the consumer's MySQL write (including retries), the availability push, then approve / decline / cancel,
-`booking.completed` and `review.created`. An AI journey is the debate's stream events.
+A booking journey is every step that carried the reservation's `trace_id`, in time order: its status changes (MySQL
+`reservation_status_history`; a seed reservation has one "seed data" step), every Kafka message with that `trace_id`
+(`booking.requested`, `availability.blocked`, approve / decline / cancel, `booking.completed`) and the journey steps services
+published on `trace.steps` (e.g. the worker's hold, with its latency and retries). An AI journey is the debate's stream events.
 
 ---
 

@@ -5,7 +5,7 @@ import { Link, Navigate, useLocation, useNavigate, useSearchParams } from 'react
 import { errorMessage } from '../../api/client'
 import { HOME, safeNext, useAuth } from '../../auth/useAuth'
 import ErrorBanner from '../../components/ErrorBanner'
-import { mocksEnabled } from '../../config'
+import { showDemoAccounts } from '../../config'
 import type { Role } from '../../types/auth'
 import { inputClass, labelClass } from './formClasses'
 
@@ -24,10 +24,11 @@ function LoginPage() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  // Demo accounts (team decision A11a): only with mocks on, loaded from the mock data.
+  // Demo accounts (team decisions A11a, A8a): with mocks on, or when VITE_SHOW_DEMO_ACCOUNTS=true.
+  // The list itself is the mock seed data (the same accounts the real database is seeded with).
   const [demo, setDemo] = useState<{ accounts: DemoAccount[]; password: string } | null>(null)
   useEffect(() => {
-    if (!mocksEnabled) return
+    if (!showDemoAccounts) return
     import('../../mocks/data/accounts').then((m) => setDemo({ accounts: m.demoAccounts, password: m.DEMO_PASSWORD }))
   }, [])
 
@@ -85,7 +86,7 @@ function LoginPage() {
       {demo && (
         <details data-demo-accounts className="rounded-2xl border border-line bg-surface p-4 text-sm">
           <summary className="cursor-pointer font-semibold text-fg-soft">
-            Demo accounts (mock data, password <span className="font-mono">{demo.password}</span>)
+            Demo accounts (password <span className="font-mono">{demo.password}</span>)
           </summary>
           <ul className="mt-3 grid gap-1">
             {demo.accounts.map((a) => (

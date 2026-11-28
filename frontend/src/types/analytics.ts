@@ -1,4 +1,4 @@
-// Analytics & Logging Service contract (owners: Rohini and Shashank).
+// Analytics & Logging Service contract (owner: Uday; services/analytics-service).
 // See docs/api/data-contract.md, section "Analytics".
 
 // ---------- Where a number comes from (team decision C5a) ----------

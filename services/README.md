@@ -8,6 +8,7 @@
 | Booking worker | (none) | `python -m booking_service.worker` (consumes `booking.requested`, also runs the daily job) |
 | Messaging Service (Himja) | 8004 | `uvicorn messaging_service.main:app --port 8004` |
 | Review Service (Himja) | 8005 | `uvicorn review_service.main:app --port 8005` |
+| Analytics Service (Uday) | 8006 | `uvicorn analytics_service.main:app --port 8006` (consumes every Kafka topic, serves the dashboards; see `analytics-service/.env.example`) |
 | AI Agent Service (Himja) | 8007 | `uvicorn ai_service.main:app --port 8007` + `python -m ai_service.workers <agent>` (see `ai-service/README.md`) |
 
 Shared code lives in `../shared` (`xenia_shared`): Kafka envelope + publish/consume, JWT check, error format, database helpers, Redis cache, availability holding.

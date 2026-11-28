@@ -7,7 +7,7 @@
 #   docker compose down -v            stop AND delete the data; the next "up" starts from the seed
 #   docker compose stop booking-worker / docker compose start booking-worker   (spec 13.2 demo)
 #
-# Only the browser-facing ports are published: 5173 (frontend) and 8001-8005, 8007 (the services the
+# Only the browser-facing ports are published: 5173 (frontend) and 8001-8007 (the services the
 # browser calls). MySQL, Kafka, MongoDB and Redis stay inside Docker, so nothing clashes with other
 # software on your machine. To reach them from your laptop (evidence scripts, a database client), add
 # the ports file:  docker compose -f docker-compose.yml -f docker-compose.ports.yml up -d
@@ -146,6 +146,28 @@ services:
       start_period: 30s
     restart: unless-stopped
 
+  # One-shot: makes sure the read-only users exist (infra/mysql/02_users.sql, safe to run again). A fresh volume
+  # gets them from the init scripts anyway; this also adds a user that was introduced after the volume was made.
+  mysql-users:
+    image: mysql:8.0
+    container_name: xenia-mysql-users
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - ./infra/mysql/02_users.sql:/02_users.sql:ro
+    # Retries: on a fresh volume MySQL says "healthy" while it still runs its init scripts, before it takes connections.
+    entrypoint:
+      - sh
+      - -c
+      - |
+        for try in $$(seq 1 30); do
+          if mysql -h mysql -uroot -prootpass xenia < /02_users.sql 2>/dev/null; then echo "read-only MySQL users ready"; exit 0; fi
+          sleep 2
+        done
+        echo "could not reach MySQL to create the read-only users"; exit 1
+    restart: "no"
+
   mongo:
     image: mongo:7
     container_name: xenia-mongo
@@ -274,18 +296,43 @@ services:
     container_name: xenia-ai-explanation
     command: ["python", "-m", "ai_service.workers", "explanation"]
 
+  # ---------------------------------------------------------------- Analytics (Uday)
+  analytics-service:
+    <<: *python-service
+    build: { context: ., dockerfile: services/analytics-service/Dockerfile }
+    image: xenia/analytics-service
+    container_name: xenia-analytics-service
+    depends_on:
+      jwt-secret:
+        condition: service_completed_successfully
+      mysql-users:
+        condition: service_completed_successfully
+      kafka-init:
+        condition: service_completed_successfully
+      mongo:
+        condition: service_healthy
+    environment:
+      <<: *common-env
+      MYSQL_USER: analytics_reader     # SELECT-only: the dashboards read bookings, listings and saves, never write
+      MYSQL_PASSWORD: analytics_reader_dev
+      RUN_CONSUMERS: "on"              # the analytics-consumers group (every topic) and the lag sampler
+    ports: ["8006:8006"]
+    healthcheck: { <<: *health, test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8006/health')"] }
+
   # ---------------------------------------------------------------- frontend
   frontend:
     build:
       context: ./frontend
-      args:                          # the browser calls these (published below); Analytics stays mocked
-        VITE_USE_MOCKS: "true"
+      args:                          # the browser calls these (published above); no mock data at all
+        VITE_USE_MOCKS: "false"
+        VITE_SHOW_DEMO_ACCOUNTS: "true"  # the demo accounts list on the login page (A8a)
         VITE_USER_API_BASE_URL: http://localhost:8001
         VITE_PROPERTY_API_BASE_URL: http://localhost:8002
         VITE_BOOKING_API_BASE_URL: http://localhost:8003
         VITE_MESSAGING_API_BASE_URL: http://localhost:8004
         VITE_REVIEW_API_BASE_URL: http://localhost:8005
         VITE_AI_API_BASE_URL: http://localhost:8007
+        VITE_ANALYTICS_API_BASE_URL: http://localhost:8006
     image: xenia/frontend
     container_name: xenia-frontend
     ports: ["5173:5173"]

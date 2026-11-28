@@ -7,4 +7,14 @@ GRANT SELECT ON xenia.hosts              TO 'ai_reader'@'%';
 GRANT SELECT ON xenia.availability_blocks TO 'ai_reader'@'%';
 GRANT SELECT ON xenia.availability_nights TO 'ai_reader'@'%';
 GRANT SELECT ON xenia.reservations       TO 'ai_reader'@'%';
+
+-- A read-only MySQL user for the Analytics service (Uday): the dashboards READ bookings, listings,
+-- hosts, guests, saves and status history, never write. Development password only.
+CREATE USER IF NOT EXISTS 'analytics_reader'@'%' IDENTIFIED BY 'analytics_reader_dev';
+GRANT SELECT ON xenia.reservations               TO 'analytics_reader'@'%';
+GRANT SELECT ON xenia.reservation_status_history TO 'analytics_reader'@'%';
+GRANT SELECT ON xenia.properties                 TO 'analytics_reader'@'%';
+GRANT SELECT ON xenia.hosts                      TO 'analytics_reader'@'%';
+GRANT SELECT ON xenia.guests                     TO 'analytics_reader'@'%';
+GRANT SELECT ON xenia.saved_properties           TO 'analytics_reader'@'%';
 FLUSH PRIVILEGES;

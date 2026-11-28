@@ -64,7 +64,7 @@ function AiDebate({ taskId }: { taskId: string }) {
   const titleOf = (id: string) => titles.get(id) ?? id
 
   const firstAgentEvent = events.find((e) => (AGENTS as readonly string[]).includes(e.actor_id))?.timestamp ?? null
-  const avgLatency = latencies.length > 0 ? Math.round(latencies.reduce((a, b) => a + b, 0) / latencies.length) : null
+  const avgLatency = latencies.length > 0 ? latencies.reduce((a, b) => a + b, 0) / latencies.length : null
   const pending = pendingInRound2(view)
   const round2 = view.rounds[2]
   const req = view.requirements
@@ -227,7 +227,7 @@ function AiDebate({ taskId }: { taskId: string }) {
             <p>First challenge: {secondsBetween(task.created_datetime, view.times.firstChallenge)}</p>
             <p>Verdict: {secondsBetween(task.created_datetime, view.times.verdict)}</p>
             <p>
-              WebSocket delivery: {avgLatency === null ? '—' : `avg ${avgLatency} ms`}{' '}
+              WebSocket delivery: {avgLatency === null ? '—' : avgLatency < 1 ? 'avg < 1 ms' : `avg ${Math.round(avgLatency)} ms`}{' '}
               <span className="text-fg-muted">({latencies.length} live events)</span>
             </p>
             <p className="text-xs text-fg-muted">Each event is also logged in the browser console.</p>
