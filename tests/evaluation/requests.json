@@ -1,0 +1,252 @@
+[
+ {
+  "request_id": "q01",
+  "purpose": "business",
+  "text": "3 nights in Sunnyvale for 1, under $240, wifi, workspace"
+ },
+ {
+  "request_id": "q02",
+  "purpose": "business",
+  "text": "2 nights in Mountain View for 1, under $280, wifi, workspace"
+ },
+ {
+  "request_id": "q03",
+  "purpose": "business",
+  "text": "Business trip: 2027-01-12 to 2027-01-15 in Santa Clara for 1, under $230, wifi, desk"
+ },
+ {
+  "request_id": "q04",
+  "purpose": "business",
+  "text": "4 nights in San Jose for 1, under $250, wifi, workspace, rating at least 4.3"
+ },
+ {
+  "request_id": "q05",
+  "purpose": "business",
+  "text": "2 nights in Campbell for 1, under $220, wifi, parking"
+ },
+ {
+  "request_id": "q06",
+  "purpose": "business",
+  "text": "3 nights in Sunnyvale for 2, under $300, wifi, workspace, parking"
+ },
+ {
+  "request_id": "q07",
+  "purpose": "business",
+  "text": "Work trip: 2027-02-02 to 2027-02-05 in San Jose for 1, under $200, wifi, desk"
+ },
+ {
+  "request_id": "q08",
+  "purpose": "business",
+  "text": "1 night in Mountain View for 1, under $260, wifi, air conditioning"
+ },
+ {
+  "request_id": "q09",
+  "purpose": "business",
+  "text": "2 nights in Santa Clara for 1, under $250, wifi, workspace, rating at least 4.2"
+ },
+ {
+  "request_id": "q10",
+  "purpose": "business",
+  "text": "3 nights in Campbell for 2, under $260, wifi, workspace"
+ },
+ {
+  "request_id": "q11",
+  "purpose": "business",
+  "text": "2 nights in Sunnyvale for 1, under $250, wifi, parking, rating at least 4.0"
+ },
+ {
+  "request_id": "q12",
+  "purpose": "business",
+  "text": "5 nights in San Jose for 1, under $220, wifi, workspace, washer"
+ },
+ {
+  "request_id": "q13",
+  "purpose": "business",
+  "text": "2 nights in Mountain View for 2, under $320, wifi, workspace, parking"
+ },
+ {
+  "request_id": "q14",
+  "purpose": "family",
+  "text": "4 nights in San Jose for 4, under $400, kitchen, parking"
+ },
+ {
+  "request_id": "q15",
+  "purpose": "family",
+  "text": "3 nights in Sunnyvale for 4, under $420, kitchen, washer"
+ },
+ {
+  "request_id": "q16",
+  "purpose": "family",
+  "text": "Family holiday: 2027-03-20 to 2027-03-25 in Campbell for 5, under $420, kitchen"
+ },
+ {
+  "request_id": "q17",
+  "purpose": "family",
+  "text": "5 nights in Santa Clara for 4, under $400, kitchen, pool"
+ },
+ {
+  "request_id": "q18",
+  "purpose": "family",
+  "text": "3 nights in Mountain View for 4, under $450, kitchen, washer, rating at least 4.2"
+ },
+ {
+  "request_id": "q19",
+  "purpose": "family",
+  "text": "4 nights in San Jose for 5, under $420, kitchen, washer, parking"
+ },
+ {
+  "request_id": "q20",
+  "purpose": "family",
+  "text": "2 nights in Campbell for 4, under $380, kitchen, parking"
+ },
+ {
+  "request_id": "q21",
+  "purpose": "family",
+  "text": "6 nights in Sunnyvale for 4, under $400, kitchen, air conditioning"
+ },
+ {
+  "request_id": "q22",
+  "purpose": "family",
+  "text": "3 nights in Santa Clara for 5, under $450, kitchen, washer"
+ },
+ {
+  "request_id": "q23",
+  "purpose": "family",
+  "text": "Family holiday: 2027-07-01 to 2027-07-06 in San Jose for 4, under $450, house, kitchen"
+ },
+ {
+  "request_id": "q24",
+  "purpose": "family",
+  "text": "4 nights in Mountain View for 6, under $500, kitchen, parking"
+ },
+ {
+  "request_id": "q25",
+  "purpose": "family",
+  "text": "3 nights in Campbell for 4, under $400, kitchen, washer, heating"
+ },
+ {
+  "request_id": "q26",
+  "purpose": "family",
+  "text": "5 nights in Santa Clara for 4, under $420, kitchen, parking, rating at least 4.0"
+ },
+ {
+  "request_id": "q27",
+  "purpose": "student",
+  "text": "3 nights in San Jose for 1, under $130, wifi"
+ },
+ {
+  "request_id": "q28",
+  "purpose": "student",
+  "text": "2 nights in Santa Clara for 2, under $150, wifi, kitchen"
+ },
+ {
+  "request_id": "q29",
+  "purpose": "student",
+  "text": "4 nights in Campbell for 1, under $120, wifi"
+ },
+ {
+  "request_id": "q30",
+  "purpose": "student",
+  "text": "2 nights in Sunnyvale for 1, under $150, wifi, workspace"
+ },
+ {
+  "request_id": "q31",
+  "purpose": "student",
+  "text": "3 nights in Campbell for 2, under $150, wifi, kitchen"
+ },
+ {
+  "request_id": "q32",
+  "purpose": "student",
+  "text": "5 nights in San Jose for 1, under $150, wifi, kitchen"
+ },
+ {
+  "request_id": "q33",
+  "purpose": "student",
+  "text": "2 nights in Mountain View for 1, under $170, wifi, rating at least 4.0"
+ },
+ {
+  "request_id": "q34",
+  "purpose": "student",
+  "text": "Student trip: 2027-04-10 to 2027-04-13 in Sunnyvale for 2, under $160, wifi"
+ },
+ {
+  "request_id": "q35",
+  "purpose": "student",
+  "text": "3 nights in Santa Clara for 1, under $140, wifi"
+ },
+ {
+  "request_id": "q36",
+  "purpose": "student",
+  "text": "2 nights in San Jose for 2, under $140, wifi, parking"
+ },
+ {
+  "request_id": "q37",
+  "purpose": "student",
+  "text": "4 nights in Mountain View for 1, under $180, wifi, kitchen"
+ },
+ {
+  "request_id": "q38",
+  "purpose": "student",
+  "text": "3 nights in Campbell for 1, under $130, wifi, washer"
+ },
+ {
+  "request_id": "q39",
+  "purpose": "long_stay",
+  "text": "Long stay from 2027-01-04 to 2027-01-31 in San Jose for 1, under $200, kitchen, washer"
+ },
+ {
+  "request_id": "q40",
+  "purpose": "long_stay",
+  "text": "Long stay from 2027-02-01 to 2027-02-28 in Sunnyvale for 2, under $260, kitchen, washer"
+ },
+ {
+  "request_id": "q41",
+  "purpose": "long_stay",
+  "text": "Long stay from 2027-03-01 to 2027-03-21 in Santa Clara for 1, under $230, kitchen, washer"
+ },
+ {
+  "request_id": "q42",
+  "purpose": "long_stay",
+  "text": "Long stay from 2027-04-05 to 2027-05-02 in Mountain View for 2, under $300, kitchen, washer"
+ },
+ {
+  "request_id": "q43",
+  "purpose": "long_stay",
+  "text": "Long stay from 2027-05-10 to 2027-06-01 in Campbell for 3, under $280, kitchen, washer"
+ },
+ {
+  "request_id": "q44",
+  "purpose": "long_stay",
+  "text": "Long stay from 2027-06-07 to 2027-06-28 in San Jose for 1, under $220, kitchen, wifi, workspace"
+ },
+ {
+  "request_id": "q45",
+  "purpose": "long_stay",
+  "text": "Long stay from 2027-08-02 to 2027-08-30 in Sunnyvale for 2, under $300, kitchen, washer, air conditioning"
+ },
+ {
+  "request_id": "q46",
+  "purpose": "long_stay",
+  "text": "Long stay from 2027-09-06 to 2027-09-27 in Mountain View for 1, under $280, kitchen, washer, rating at least 4.2"
+ },
+ {
+  "request_id": "q47",
+  "purpose": "long_stay",
+  "text": "Long stay from 2027-10-04 to 2027-10-25 in Santa Clara for 4, under $380, kitchen, washer"
+ },
+ {
+  "request_id": "q48",
+  "purpose": "long_stay",
+  "text": "Long stay from 2027-11-01 to 2027-11-29 in Campbell for 1, under $220, kitchen, washer, parking"
+ },
+ {
+  "request_id": "q49",
+  "purpose": "long_stay",
+  "text": "Long stay from 2027-01-11 to 2027-02-01 in San Jose for 3, under $300, kitchen, washer, parking"
+ },
+ {
+  "request_id": "q50",
+  "purpose": "long_stay",
+  "text": "Long stay from 2027-02-15 to 2027-03-08 in Sunnyvale for 1, under $240, kitchen, wifi, heating"
+ }
+]

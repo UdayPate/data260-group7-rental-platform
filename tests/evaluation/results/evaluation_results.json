@@ -1,0 +1,32 @@
+[
+ {
+  "configuration": "Filter-count baseline",
+  "precision_at_10": 0.72,
+  "recall_at_10": 0.824,
+  "mean_rank": 4.2
+ },
+ {
+  "configuration": "Single-agent matching only",
+  "precision_at_10": 0.744,
+  "recall_at_10": 0.847,
+  "mean_rank": 3.56
+ },
+ {
+  "configuration": "Full debate without Bias Auditor",
+  "precision_at_10": 0.742,
+  "recall_at_10": 0.845,
+  "mean_rank": 3.36
+ },
+ {
+  "configuration": "Full debate with Bias Auditor",
+  "precision_at_10": 0.742,
+  "recall_at_10": 0.845,
+  "mean_rank": 3.04
+ },
+ {
+  "configuration": "Human label agreement ceiling",
+  "precision_at_10": 0.979,
+  "recall_at_10": 0.979,
+  "mean_rank": 1.07
+ }
+]

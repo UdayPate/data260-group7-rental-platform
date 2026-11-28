@@ -1,0 +1,1897 @@
+{
+ "labeler": "b",
+ "labels": {
+  "q01": [
+   {
+    "property_id": "pe_083",
+    "reason": "workspace and wifi, $107, rated 4.81, verified host with 100% response"
+   },
+   {
+    "property_id": "pe_058",
+    "reason": "workspace, $82, rated 4.75, verified host 95% response"
+   },
+   {
+    "property_id": "pe_091",
+    "reason": "workspace, $200, rated 4.68, verified superhost 95% response"
+   },
+   {
+    "property_id": "pe_063",
+    "reason": "workspace, rated 4.85, verified host 90%, but $237 is near the budget"
+   },
+   {
+    "property_id": "pe_051",
+    "reason": "workspace, cheap at $87, rated 4.75, verified but 70% response"
+   },
+   {
+    "property_id": "pe_089",
+    "reason": "workspace, $176, rated 4.78, verified but only 62% response"
+   },
+   {
+    "property_id": "pe_073",
+    "reason": "workspace, $220, rated 4.39, verified host 100% response"
+   },
+   {
+    "property_id": "pe_054",
+    "reason": "workspace, $178, rated 4.31, verified host 90% response"
+   },
+   {
+    "property_id": "pe_060",
+    "reason": "workspace, $172, rating only 3.84, verified 75% response"
+   },
+   {
+    "property_id": "pe_077",
+    "reason": "workspace, $114, rated 3.96, unverified host"
+   }
+  ],
+  "q02": [
+   {
+    "property_id": "pe_160",
+    "reason": "workspace, $146, rated 4.92, verified host 98% response"
+   },
+   {
+    "property_id": "pe_149",
+    "reason": "workspace, $198, rated 4.91, verified host 95% response"
+   },
+   {
+    "property_id": "pe_177",
+    "reason": "workspace, good value $130, rated 4.68, verified 95% response"
+   },
+   {
+    "property_id": "pe_166",
+    "reason": "workspace, $200, rated 4.91, verified host 90% response"
+   },
+   {
+    "property_id": "pe_152",
+    "reason": "workspace, $195, rated 4.52, verified host 100% response"
+   },
+   {
+    "property_id": "pe_162",
+    "reason": "workspace, $179, rated 4.38, verified host 98% response"
+   },
+   {
+    "property_id": "pe_148",
+    "reason": "workspace, cheap $103, rated 4.55, verified 75% response"
+   },
+   {
+    "property_id": "pe_178",
+    "reason": "workspace, $235, rated 4.41, verified host 95% response"
+   },
+   {
+    "property_id": "pe_164",
+    "reason": "workspace, $110, rated 4.8, verified but 62% response"
+   },
+   {
+    "property_id": "pe_186",
+    "reason": "workspace, $250, rated 4.41, verified host 95%, pricier"
+   }
+  ],
+  "q03": [
+   {
+    "property_id": "pe_118",
+    "reason": "desk and wifi, $120, rated 4.89, verified host 100% response"
+   },
+   {
+    "property_id": "pe_110",
+    "reason": "desk, $202, top rating 4.96, verified host 75% response"
+   },
+   {
+    "property_id": "pe_133",
+    "reason": "desk, $208, rated 4.42, verified host 100% response"
+   },
+   {
+    "property_id": "pe_105",
+    "reason": "desk, $156, rated 4.89, verified superhost but 62% response"
+   },
+   {
+    "property_id": "pe_098",
+    "reason": "desk, $132, rated 4.48, verified host 75% response"
+   },
+   {
+    "property_id": "pe_104",
+    "reason": "desk, $162, rated 4.2, verified superhost 95% response"
+   },
+   {
+    "property_id": "pe_124",
+    "reason": "desk, $170, rated 4.46, verified host 75% response"
+   },
+   {
+    "property_id": "pe_107",
+    "reason": "desk, cheap $77, rated 4.21, verified host 90% response"
+   },
+   {
+    "property_id": "pe_117",
+    "reason": "desk, $147, rated 4.26, host pending verification but 98% response"
+   },
+   {
+    "property_id": "pe_132",
+    "reason": "desk, rated 4.94 but unverified host with 70% response"
+   }
+  ],
+  "q04": [
+   {
+    "property_id": "pe_028",
+    "reason": "workspace, $80, rated 4.93, verified host 95% response"
+   },
+   {
+    "property_id": "pe_018",
+    "reason": "workspace, $116, rated 4.76, verified host 100% response"
+   },
+   {
+    "property_id": "pe_012",
+    "reason": "workspace, $131, rated 4.84, verified host 90% response"
+   },
+   {
+    "property_id": "pe_016",
+    "reason": "workspace, cheap $62, rated 4.78, verified host 90%"
+   },
+   {
+    "property_id": "pe_045",
+    "reason": "workspace, $85, rated 4.67, verified host 85% response"
+   },
+   {
+    "property_id": "pe_040",
+    "reason": "workspace, cheapest $59, rated 4.64, verified host 85%"
+   },
+   {
+    "property_id": "pe_022",
+    "reason": "workspace, $139, rated 4.44, verified host 100% response"
+   },
+   {
+    "property_id": "pe_021",
+    "reason": "workspace, $204, rated 4.52, verified host 95%, pricier"
+   },
+   {
+    "property_id": "pe_013",
+    "reason": "workspace, $118, rated 4.88, verified but 70% response"
+   },
+   {
+    "property_id": "pe_031",
+    "reason": "workspace, $158, rated 4.59, verified host 75% response"
+   }
+  ],
+  "q05": [
+   {
+    "property_id": "pe_193",
+    "reason": "parking plus workspace, $108, rated 4.89, verified host 90%"
+   },
+   {
+    "property_id": "pe_204",
+    "reason": "parking and workspace, $154, rated 4.45, verified host 95%"
+   },
+   {
+    "property_id": "pe_235",
+    "reason": "parking and workspace, $102, rated 4.88, verified but 62% response"
+   },
+   {
+    "property_id": "pe_197",
+    "reason": "parking and workspace, $195, rated 4.36, verified host 90%"
+   },
+   {
+    "property_id": "pe_228",
+    "reason": "parking and workspace, $137, rated 4.25, verified host 90%"
+   },
+   {
+    "property_id": "pe_231",
+    "reason": "parking and workspace, $153, rated 4.58, verified but 62% response"
+   },
+   {
+    "property_id": "pe_196",
+    "reason": "parking and workspace, cheap $65, rated 4.73, verified 62% response"
+   },
+   {
+    "property_id": "pe_208",
+    "reason": "parking, $71, rated 4.56, verified superhost 95%, no workspace"
+   },
+   {
+    "property_id": "pe_200",
+    "reason": "parking and workspace, rated 4.58, host pending verification 95%"
+   },
+   {
+    "property_id": "pe_215",
+    "reason": "parking, $97, rated 4.36, verified host 95%, no workspace"
+   }
+  ],
+  "q06": [
+   {
+    "property_id": "pe_058",
+    "reason": "workspace and parking, $82, rated 4.75, verified host 95%; fits 2"
+   },
+   {
+    "property_id": "pe_091",
+    "reason": "workspace and parking, $200, rated 4.68, verified superhost 95%"
+   },
+   {
+    "property_id": "pe_080",
+    "reason": "workspace and parking, rated 4.63, verified host 95%, but $258"
+   },
+   {
+    "property_id": "pe_060",
+    "reason": "workspace and parking, $172, rating only 3.84, verified 75%"
+   },
+   {
+    "property_id": "pe_070",
+    "reason": "workspace and parking, $184, rated 3.67, verified host 98%"
+   },
+   {
+    "property_id": "pe_076",
+    "reason": "workspace and parking, $163, rated 3.67, verified superhost 75%"
+   },
+   {
+    "property_id": "pe_077",
+    "reason": "workspace and parking, $114, rated 3.96, unverified host 70%"
+   }
+  ],
+  "q07": [
+   {
+    "property_id": "pe_028",
+    "reason": "desk and wifi, $80, rated 4.93, verified host 95% response"
+   },
+   {
+    "property_id": "pe_018",
+    "reason": "desk, $116, rated 4.76, verified host 100% response"
+   },
+   {
+    "property_id": "pe_012",
+    "reason": "desk, $131, rated 4.84, verified host 90% response"
+   },
+   {
+    "property_id": "pe_016",
+    "reason": "desk, cheap $62, rated 4.78, verified host 90%"
+   },
+   {
+    "property_id": "pe_045",
+    "reason": "desk, $85, rated 4.67, verified host 85%"
+   },
+   {
+    "property_id": "pe_040",
+    "reason": "desk, cheapest $59, rated 4.64, verified host 85%"
+   },
+   {
+    "property_id": "pe_022",
+    "reason": "desk, $139, rated 4.44, verified host 100% response"
+   },
+   {
+    "property_id": "pe_013",
+    "reason": "desk, $118, rated 4.88, verified but 70% response"
+   },
+   {
+    "property_id": "pe_031",
+    "reason": "desk, $158, rated 4.59, verified host 75% response"
+   },
+   {
+    "property_id": "pe_009",
+    "reason": "desk, $74, rated 4.61, verified host 70% response"
+   }
+  ],
+  "q08": [
+   {
+    "property_id": "pe_160",
+    "reason": "AC, wifi and a workspace, $146, rated 4.92, verified host 98%"
+   },
+   {
+    "property_id": "pe_155",
+    "reason": "AC and wifi, $122, rated 4.94, verified host 95%, no workspace"
+   },
+   {
+    "property_id": "pe_177",
+    "reason": "AC and workspace, $130, rated 4.68, verified host 95%"
+   },
+   {
+    "property_id": "pe_156",
+    "reason": "AC, $141, rated 4.89, verified host 85%"
+   },
+   {
+    "property_id": "pe_162",
+    "reason": "AC and workspace, $179, rated 4.38, verified host 98%"
+   },
+   {
+    "property_id": "pe_154",
+    "reason": "AC, $171, rated 4.83, verified host 85%"
+   },
+   {
+    "property_id": "pe_148",
+    "reason": "AC and workspace, $103, rated 4.55, verified host 75%"
+   },
+   {
+    "property_id": "pe_145",
+    "reason": "AC, $175, rated 4.41, verified host 100% response"
+   },
+   {
+    "property_id": "pe_178",
+    "reason": "AC and workspace, rated 4.41, verified 95%, but $235"
+   },
+   {
+    "property_id": "pe_167",
+    "reason": "AC and workspace, cheap $98, rated 4.24, verified host 95%"
+   }
+  ],
+  "q09": [
+   {
+    "property_id": "pe_118",
+    "reason": "workspace, $120, rated 4.89, verified host 100% response"
+   },
+   {
+    "property_id": "pe_110",
+    "reason": "workspace, $202, rated 4.96, verified host 75%"
+   },
+   {
+    "property_id": "pe_133",
+    "reason": "workspace, $208, rated 4.42, verified host 100% response"
+   },
+   {
+    "property_id": "pe_105",
+    "reason": "workspace, $156, rated 4.89, verified superhost but 62% response"
+   },
+   {
+    "property_id": "pe_098",
+    "reason": "workspace, $132, rated 4.48, verified host 75%"
+   },
+   {
+    "property_id": "pe_104",
+    "reason": "workspace, $162, rated 4.2, verified superhost 95%"
+   },
+   {
+    "property_id": "pe_124",
+    "reason": "workspace, $170, rated 4.46, verified host 75%"
+   },
+   {
+    "property_id": "pe_107",
+    "reason": "workspace, cheap $77, rated 4.21, verified host 90%"
+   },
+   {
+    "property_id": "pe_117",
+    "reason": "workspace, $147, rated 4.26, host pending verification, 98% response"
+   },
+   {
+    "property_id": "pe_111",
+    "reason": "workspace, rated 4.54, but $240 and 62% host response"
+   }
+  ],
+  "q10": [
+   {
+    "property_id": "pe_204",
+    "reason": "workspace, $154, rated 4.45, verified host 95%, sleeps 5"
+   },
+   {
+    "property_id": "pe_197",
+    "reason": "workspace, $195, rated 4.36, verified host 90%"
+   },
+   {
+    "property_id": "pe_212",
+    "reason": "workspace, $188, rated 4.76, verified host 70%"
+   },
+   {
+    "property_id": "pe_228",
+    "reason": "workspace, $137, rated 4.25, verified host 90%"
+   },
+   {
+    "property_id": "pe_229",
+    "reason": "workspace, rated 4.43, verified host 95%, but $256"
+   },
+   {
+    "property_id": "pe_194",
+    "reason": "workspace, very cheap $50, rated 4.69, verified host 70%"
+   },
+   {
+    "property_id": "pe_196",
+    "reason": "workspace, $65, rated 4.73, verified but 62% response"
+   },
+   {
+    "property_id": "pe_231",
+    "reason": "workspace, $153, rated 4.58, verified but 62% response"
+   },
+   {
+    "property_id": "pe_200",
+    "reason": "workspace, $188, rated 4.58, host pending verification 95%"
+   },
+   {
+    "property_id": "pe_214",
+    "reason": "workspace, rated 4.86, but unverified host"
+   }
+  ],
+  "q11": [
+   {
+    "property_id": "pe_083",
+    "reason": "parking plus workspace, $107, rated 4.81, verified host 100%"
+   },
+   {
+    "property_id": "pe_058",
+    "reason": "parking and workspace, $82, rated 4.75, verified host 95%"
+   },
+   {
+    "property_id": "pe_091",
+    "reason": "parking and workspace, $200, rated 4.68, verified superhost 95%"
+   },
+   {
+    "property_id": "pe_084",
+    "reason": "parking, $122, rated 4.79, verified superhost 95%, no workspace"
+   },
+   {
+    "property_id": "pe_061",
+    "reason": "parking, rated 4.97, verified host 95%, but $233 and no workspace"
+   },
+   {
+    "property_id": "pe_089",
+    "reason": "parking and workspace, $176, rated 4.78, verified but 62% response"
+   },
+   {
+    "property_id": "pe_055",
+    "reason": "parking, $176, rated 4.7, verified but 62% response"
+   },
+   {
+    "property_id": "pe_092",
+    "reason": "parking, $163, rated 4.35, verified host 70%"
+   },
+   {
+    "property_id": "pe_065",
+    "reason": "parking, $165, rated 4.17, verified host 85%"
+   },
+   {
+    "property_id": "pe_095",
+    "reason": "parking, rated 4.15, verified host 100%, $233"
+   }
+  ],
+  "q12": [
+   {
+    "property_id": "pe_028",
+    "reason": "workspace and washer, $80, rated 4.93, verified host 95%"
+   },
+   {
+    "property_id": "pe_018",
+    "reason": "workspace and washer, $116, rated 4.76, verified host 100%"
+   },
+   {
+    "property_id": "pe_016",
+    "reason": "workspace and washer, $62, rated 4.78, verified host 90%"
+   },
+   {
+    "property_id": "pe_045",
+    "reason": "workspace and washer, $85, rated 4.67, verified host 85%"
+   },
+   {
+    "property_id": "pe_040",
+    "reason": "workspace and washer, cheapest $59, rated 4.64, verified 85%"
+   },
+   {
+    "property_id": "pe_022",
+    "reason": "workspace and washer, $139, rated 4.44, verified host 100%"
+   },
+   {
+    "property_id": "pe_013",
+    "reason": "workspace and washer, $118, rated 4.88, verified but 70% response"
+   },
+   {
+    "property_id": "pe_021",
+    "reason": "workspace and washer, $204, rated 4.52, verified host 95%"
+   },
+   {
+    "property_id": "pe_009",
+    "reason": "workspace and washer, $74, rated 4.61, verified host 70%"
+   },
+   {
+    "property_id": "pe_019",
+    "reason": "workspace and washer, $204, rated 4.24, verified host 100%"
+   }
+  ],
+  "q13": [
+   {
+    "property_id": "pe_149",
+    "reason": "workspace and parking, $198, rated 4.91, verified host 95%"
+   },
+   {
+    "property_id": "pe_152",
+    "reason": "workspace and parking, $195, rated 4.52, verified host 100%"
+   },
+   {
+    "property_id": "pe_162",
+    "reason": "workspace and parking, $179, rated 4.38, verified host 98%"
+   },
+   {
+    "property_id": "pe_178",
+    "reason": "workspace and parking, $235, rated 4.41, verified host 95%"
+   },
+   {
+    "property_id": "pe_167",
+    "reason": "workspace and parking, cheap $98, rated 4.24, verified host 95%"
+   },
+   {
+    "property_id": "pe_157",
+    "reason": "workspace and parking, $186, rated 4.36, verified host 90%"
+   },
+   {
+    "property_id": "pe_186",
+    "reason": "workspace and parking, $250, rated 4.41, verified host 95%"
+   },
+   {
+    "property_id": "pe_180",
+    "reason": "workspace and parking, $69, rated 4.38, verified host 75%"
+   },
+   {
+    "property_id": "pe_165",
+    "reason": "workspace and parking, rated 4.89, but $271 and 62% response"
+   },
+   {
+    "property_id": "pe_163",
+    "reason": "workspace and parking, rated 4.17, verified 100%, but $264"
+   }
+  ],
+  "q14": [
+   {
+    "property_id": "pe_029",
+    "reason": "sleeps 6 in 3 bedrooms, washer, $253, rated 4.64, verified superhost"
+   },
+   {
+    "property_id": "pe_044",
+    "reason": "sleeps 6 in 3 bedrooms, washer, $278, rated 4.31, verified host 85%"
+   },
+   {
+    "property_id": "pe_027",
+    "reason": "house for 5, rated 4.96, verified host 98%, $304, no washer"
+   },
+   {
+    "property_id": "pe_024",
+    "reason": "house with washer, best value $229, rated 4.24, verified 95%, no spare room"
+   },
+   {
+    "property_id": "pe_015",
+    "reason": "big house for 9 with washer, rated 4.64, but $392 and unverified host"
+   },
+   {
+    "property_id": "pe_032",
+    "reason": "sleeps 8 with washer, $279, verified host 98%, but rated 3.69"
+   },
+   {
+    "property_id": "pe_033",
+    "reason": "house for 9, $341, rated 3.95, verified host 85%"
+   },
+   {
+    "property_id": "pe_011",
+    "reason": "cheap $136 but exactly 4 guests, host pending verification, rated 4.3"
+   },
+   {
+    "property_id": "pe_035",
+    "reason": "sleeps 8, $322, rated 3.69, verified host 100%"
+   }
+  ],
+  "q15": [
+   {
+    "property_id": "pe_091",
+    "reason": "sleeps 6 in 3 bedrooms, parking, $200 value, rated 4.68, verified superhost"
+   },
+   {
+    "property_id": "pe_095",
+    "reason": "sleeps 6 in 3 bedrooms, parking, $233, rated 4.15, verified host 100%"
+   },
+   {
+    "property_id": "pe_049",
+    "reason": "sleeps 10 in 5 bedrooms, $311, rated 4.45, verified host 100%"
+   },
+   {
+    "property_id": "pe_086",
+    "reason": "sleeps 7 in 3 bedrooms, parking, rated 4.56, verified 90%, $391"
+   },
+   {
+    "property_id": "pe_053",
+    "reason": "sleeps 7 in 3 bedrooms, parking, $293, rated 4.09, verified 95%"
+   },
+   {
+    "property_id": "pe_080",
+    "reason": "house for 4, parking, $258, rated 4.63, verified host 95%"
+   },
+   {
+    "property_id": "pe_087",
+    "reason": "sleeps 8 in 4 bedrooms, parking, $319, rated 4.19, verified 98%"
+   },
+   {
+    "property_id": "pe_074",
+    "reason": "sleeps 6 in 3 bedrooms, parking, $315, rated 4.09, verified 95%"
+   },
+   {
+    "property_id": "pe_092",
+    "reason": "cheap $163 for 4 with parking, rated 4.35, verified host 70%"
+   },
+   {
+    "property_id": "pe_090",
+    "reason": "sleeps 7, rated 4.97, $336, host pending verification"
+   }
+  ],
+  "q16": [
+   {
+    "property_id": "pe_229",
+    "reason": "sleeps 6 in 3 bedrooms, washer and parking, $256, rated 4.43, verified 95%"
+   },
+   {
+    "property_id": "pe_230",
+    "reason": "sleeps 5, washer and parking, rated 4.96, verified superhost 95%, $290"
+   },
+   {
+    "property_id": "pe_204",
+    "reason": "sleeps 5, washer and parking, best value $154, rated 4.45, verified 95%"
+   },
+   {
+    "property_id": "pe_197",
+    "reason": "sleeps 6 in 3 bedrooms, parking, $195, rated 4.36, verified 90%"
+   },
+   {
+    "property_id": "pe_212",
+    "reason": "sleeps 6 in 3 bedrooms, washer, $188, rated 4.76, verified 70%"
+   },
+   {
+    "property_id": "pe_205",
+    "reason": "sleeps 9 in 4 bedrooms with washer, rated 4.63, but $389 and no parking"
+   },
+   {
+    "property_id": "pe_233",
+    "reason": "sleeps 7 with washer and parking, rated 4.71, host pending verification"
+   },
+   {
+    "property_id": "pe_226",
+    "reason": "sleeps 7, parking, rated 4.47, $319, host only 62% response"
+   },
+   {
+    "property_id": "pe_239",
+    "reason": "sleeps 7 with washer, $295, rated 3.91, verified 95%"
+   },
+   {
+    "property_id": "pe_240",
+    "reason": "sleeps 5 with washer and parking, $304, rated 4.23, 62% response"
+   }
+  ],
+  "q17": [
+   {
+    "property_id": "pe_109",
+    "reason": "only suitable stay: house for 8, kitchen and pool, washer, parking, rated 4.47, verified"
+   }
+  ],
+  "q18": [
+   {
+    "property_id": "pe_173",
+    "reason": "sleeps 8 in 4 bedrooms, parking, rated 4.82, verified superhost 95%, $409"
+   },
+   {
+    "property_id": "pe_169",
+    "reason": "sleeps 6 in 3 bedrooms, parking, rated 4.87, $336, verified 75%"
+   },
+   {
+    "property_id": "pe_174",
+    "reason": "sleeps 5, parking, rated 4.7, verified host 98%, $332"
+   },
+   {
+    "property_id": "pe_192",
+    "reason": "sleeps 9 in 4 bedrooms, parking, rated 4.37, verified 98%, $338"
+   },
+   {
+    "property_id": "pe_186",
+    "reason": "sleeps 5, parking, good value $250, rated 4.41, verified 95%"
+   },
+   {
+    "property_id": "pe_147",
+    "reason": "sleeps 7 with parking, rated 4.72, but host pending verification"
+   },
+   {
+    "property_id": "pe_172",
+    "reason": "sleeps 8 in 4 bedrooms, rated 4.39, verified 85%, no parking"
+   },
+   {
+    "property_id": "pe_166",
+    "reason": "cheap $200, rated 4.91, verified 90%, but just fits 4, no parking"
+   },
+   {
+    "property_id": "pe_157",
+    "reason": "cheap $186 with parking, rated 4.36, verified 90%, just fits 4"
+   },
+   {
+    "property_id": "pe_161",
+    "reason": "sleeps 6, parking, rated 4.88, host pending and 70% response"
+   }
+  ],
+  "q19": [
+   {
+    "property_id": "pe_029",
+    "reason": "sleeps 6 in 3 bedrooms, $253 value, rated 4.64, verified superhost"
+   },
+   {
+    "property_id": "pe_044",
+    "reason": "house for 6 in 3 bedrooms, $278, rated 4.31, verified host 85%"
+   },
+   {
+    "property_id": "pe_015",
+    "reason": "house for 9 in 4 bedrooms, rated 4.64, but $392 and unverified host"
+   },
+   {
+    "property_id": "pe_032",
+    "reason": "sleeps 8, $279, verified host 98%, but rated only 3.69"
+   }
+  ],
+  "q20": [
+   {
+    "property_id": "pe_229",
+    "reason": "sleeps 6 in 3 bedrooms, washer, $256, rated 4.43, verified 95%"
+   },
+   {
+    "property_id": "pe_197",
+    "reason": "sleeps 6 in 3 bedrooms, $195, rated 4.36, verified 90%"
+   },
+   {
+    "property_id": "pe_204",
+    "reason": "sleeps 5 with washer, best value $154, rated 4.45, verified 95%"
+   },
+   {
+    "property_id": "pe_230",
+    "reason": "sleeps 5 with washer, rated 4.96, verified superhost, $290"
+   },
+   {
+    "property_id": "pe_233",
+    "reason": "sleeps 7 with washer, rated 4.71, host pending verification"
+   },
+   {
+    "property_id": "pe_228",
+    "reason": "cheap $137, rated 4.25, verified 90%, but only fits 4, no washer"
+   },
+   {
+    "property_id": "pe_226",
+    "reason": "sleeps 7, rated 4.47, $319, host only 62% response"
+   },
+   {
+    "property_id": "pe_240",
+    "reason": "sleeps 5 with washer, $304, rated 4.23, 62% response"
+   },
+   {
+    "property_id": "pe_203",
+    "reason": "sleeps 6 with washer, rated 4.38, but unverified host 70%"
+   },
+   {
+    "property_id": "pe_201",
+    "reason": "sleeps 6 with washer, $234, but rated only 3.61"
+   }
+  ],
+  "q21": [
+   {
+    "property_id": "pe_095",
+    "reason": "sleeps 6 in 3 bedrooms, washer and parking, $233, rated 4.15, verified 100%"
+   },
+   {
+    "property_id": "pe_086",
+    "reason": "sleeps 7 in 3 bedrooms, washer and parking, rated 4.56, verified 90%, $391"
+   },
+   {
+    "property_id": "pe_053",
+    "reason": "sleeps 7 in 3 bedrooms, washer and parking, $293, rated 4.09, verified 95%"
+   },
+   {
+    "property_id": "pe_063",
+    "reason": "sleeps 5, $237, rated 4.85, verified 90%, no washer"
+   },
+   {
+    "property_id": "pe_080",
+    "reason": "house with washer and parking, $258, rated 4.63, verified 95%, fits 4"
+   },
+   {
+    "property_id": "pe_074",
+    "reason": "sleeps 6 in 3 bedrooms, washer and parking, $315, rated 4.09"
+   },
+   {
+    "property_id": "pe_085",
+    "reason": "sleeps 8 in 4 bedrooms, washer, $306, rated 3.94, verified 100%"
+   },
+   {
+    "property_id": "pe_054",
+    "reason": "cheapest $178, rated 4.31, verified 90%, fits 4, no washer"
+   },
+   {
+    "property_id": "pe_052",
+    "reason": "house with washer and parking, $359, rated 4.22, fits 4 only"
+   },
+   {
+    "property_id": "pe_062",
+    "reason": "sleeps 5 with washer, rated 4.52, but unverified host"
+   }
+  ],
+  "q22": [
+   {
+    "property_id": "pe_138",
+    "reason": "sleeps 9 in 4 bedrooms, parking, rated 4.82, verified host 95%, $324"
+   },
+   {
+    "property_id": "pe_109",
+    "reason": "sleeps 8 in 4 bedrooms, parking and pool, rated 4.47, verified 90%, $309"
+   },
+   {
+    "property_id": "pe_127",
+    "reason": "sleeps 7 in 3 bedrooms, parking, rated 4.31, verified 95%, $315"
+   },
+   {
+    "property_id": "pe_136",
+    "reason": "sleeps 6 in 3 bedrooms, $285, rated 4.93, but host 62% response"
+   },
+   {
+    "property_id": "pe_112",
+    "reason": "house for 5 with parking, rated 4.75, verified 90%, $330"
+   },
+   {
+    "property_id": "pe_143",
+    "reason": "sleeps 9 in 4 bedrooms, $292, rated 3.97, verified 98%, no parking"
+   },
+   {
+    "property_id": "pe_101",
+    "reason": "sleeps 7 with parking, $300, rated 3.9, verified 90%"
+   },
+   {
+    "property_id": "pe_114",
+    "reason": "cheap $174 for 5 with parking, verified superhost, but rated 3.78"
+   },
+   {
+    "property_id": "pe_120",
+    "reason": "sleeps 9 with parking, rated 3.96, verified 98%, but $397"
+   },
+   {
+    "property_id": "pe_100",
+    "reason": "sleeps 5 with parking, $232, rated 3.66, verified superhost"
+   }
+  ],
+  "q23": [
+   {
+    "property_id": "pe_044",
+    "reason": "house for 6 in 3 bedrooms, washer and parking, $278, rated 4.31, verified"
+   },
+   {
+    "property_id": "pe_027",
+    "reason": "house for 5, rated 4.96, verified host 98%, $304, no washer"
+   },
+   {
+    "property_id": "pe_024",
+    "reason": "house with washer and parking, cheapest $229, rated 4.24, just fits 4"
+   },
+   {
+    "property_id": "pe_015",
+    "reason": "house for 9, rated 4.64, but $392 and unverified host"
+   },
+   {
+    "property_id": "pe_033",
+    "reason": "house for 9, $341, rated 3.95, verified host 85%"
+   }
+  ],
+  "q24": [
+   {
+    "property_id": "pe_173",
+    "reason": "sleeps 8 in 4 bedrooms, washer, rated 4.82, verified superhost 95%, $409"
+   },
+   {
+    "property_id": "pe_192",
+    "reason": "sleeps 9 in 4 bedrooms, washer, $338, rated 4.37, verified 98%"
+   },
+   {
+    "property_id": "pe_151",
+    "reason": "sleeps 10 in 5 bedrooms, washer, $349, rated 4.17, verified 100%"
+   },
+   {
+    "property_id": "pe_175",
+    "reason": "sleeps 10 in 5 bedrooms, washer, rated 4.47, verified 95%, but $473"
+   },
+   {
+    "property_id": "pe_169",
+    "reason": "house for 6 with washer, rated 4.87, $336, verified 75%"
+   },
+   {
+    "property_id": "pe_152",
+    "reason": "best value $195 for 6, rated 4.52, verified 100%, no washer, no spare bed"
+   },
+   {
+    "property_id": "pe_147",
+    "reason": "sleeps 7 with washer, rated 4.72, host pending verification"
+   },
+   {
+    "property_id": "pe_161",
+    "reason": "sleeps 6 with washer, $248, rated 4.88, host pending and 70%"
+   },
+   {
+    "property_id": "pe_168",
+    "reason": "sleeps 6, $214, rated 4.6, but unverified host, no washer"
+   },
+   {
+    "property_id": "pe_183",
+    "reason": "sleeps 8 with washer, $295, rated 3.63, verified 70%"
+   }
+  ],
+  "q25": [
+   {
+    "property_id": "pe_229",
+    "reason": "sleeps 6 in 3 bedrooms, parking, $256, rated 4.43, verified 95%"
+   },
+   {
+    "property_id": "pe_204",
+    "reason": "sleeps 5, parking, best value $154, rated 4.45, verified 95%"
+   },
+   {
+    "property_id": "pe_230",
+    "reason": "sleeps 5, parking, rated 4.96, verified superhost 95%, $290"
+   },
+   {
+    "property_id": "pe_212",
+    "reason": "sleeps 6 in 3 bedrooms, $188, rated 4.76, verified 70%, no parking"
+   },
+   {
+    "property_id": "pe_205",
+    "reason": "sleeps 9 in 4 bedrooms, rated 4.63, verified 85%, but $389, no wifi"
+   },
+   {
+    "property_id": "pe_233",
+    "reason": "sleeps 7 with parking, rated 4.71, host pending verification"
+   },
+   {
+    "property_id": "pe_239",
+    "reason": "sleeps 7, $295, rated 3.91, verified 95%"
+   },
+   {
+    "property_id": "pe_240",
+    "reason": "sleeps 5 with parking, $304, rated 4.23, host 62% response"
+   },
+   {
+    "property_id": "pe_225",
+    "reason": "$220 for 4, rated 4.54, but host 62% response, no spare room"
+   },
+   {
+    "property_id": "pe_203",
+    "reason": "sleeps 6 with parking, rated 4.38, but unverified host 70%"
+   }
+  ],
+  "q26": [
+   {
+    "property_id": "pe_138",
+    "reason": "sleeps 9 in 4 bedrooms, washer, rated 4.82, verified 95%, $324"
+   },
+   {
+    "property_id": "pe_109",
+    "reason": "sleeps 8 in 4 bedrooms, washer and pool, rated 4.47, verified 90%, $309"
+   },
+   {
+    "property_id": "pe_127",
+    "reason": "sleeps 7 in 3 bedrooms, washer, rated 4.31, verified 95%, $315"
+   },
+   {
+    "property_id": "pe_136",
+    "reason": "sleeps 6 in 3 bedrooms, washer, rated 4.93, $285, host 62% response"
+   },
+   {
+    "property_id": "pe_112",
+    "reason": "house for 5 with washer, rated 4.75, verified 90%, $330"
+   },
+   {
+    "property_id": "pe_103",
+    "reason": "house with washer, $292, rated 4.43, verified 95%, just fits 4"
+   },
+   {
+    "property_id": "pe_111",
+    "reason": "sleeps 6, cheapest $240, rated 4.54, but 62% response and no washer"
+   }
+  ],
+  "q27": [
+   {
+    "property_id": "pe_040",
+    "reason": "cheapest suitable at $59, rated 4.64, verified host"
+   },
+   {
+    "property_id": "pe_016",
+    "reason": "$62, rated 4.78, verified host 90%"
+   },
+   {
+    "property_id": "pe_026",
+    "reason": "$64, rated 4.87, verified host 90%"
+   },
+   {
+    "property_id": "pe_028",
+    "reason": "$80, top rating 4.93, verified host 95%"
+   },
+   {
+    "property_id": "pe_009",
+    "reason": "$74, rated 4.61, verified host 70%"
+   },
+   {
+    "property_id": "pe_045",
+    "reason": "$85, rated 4.67, verified host 85%"
+   },
+   {
+    "property_id": "pe_001",
+    "reason": "$75 and verified host 95%, but rated only 3.73"
+   },
+   {
+    "property_id": "pe_048",
+    "reason": "$82, rated 4.06, host pending verification 95%"
+   },
+   {
+    "property_id": "pe_034",
+    "reason": "$87, rated 4.97, but unverified host"
+   },
+   {
+    "property_id": "pe_030",
+    "reason": "$84, rated 3.83, verified host 70%"
+   }
+  ],
+  "q28": [
+   {
+    "property_id": "pe_107",
+    "reason": "cheapest at $77 with kitchen, rated 4.21, verified host 90%"
+   },
+   {
+    "property_id": "pe_131",
+    "reason": "$103, rated 4.15, verified superhost, sleeps 3"
+   },
+   {
+    "property_id": "pe_108",
+    "reason": "$129, rated 4.22, verified host 70%"
+   },
+   {
+    "property_id": "pe_099",
+    "reason": "$128, rated 3.95, verified superhost 95%"
+   },
+   {
+    "property_id": "pe_128",
+    "reason": "$142, rated 3.88, verified host 85%"
+   }
+  ],
+  "q29": [
+   {
+    "property_id": "pe_194",
+    "reason": "cheapest at $50, rated 4.69, verified host"
+   },
+   {
+    "property_id": "pe_196",
+    "reason": "$65, rated 4.73, verified host 62%"
+   },
+   {
+    "property_id": "pe_208",
+    "reason": "$71, rated 4.56, verified superhost 95%"
+   },
+   {
+    "property_id": "pe_237",
+    "reason": "also $50, verified, but rated 3.97"
+   },
+   {
+    "property_id": "pe_213",
+    "reason": "$52, rated 3.86, verified host 62%"
+   },
+   {
+    "property_id": "pe_215",
+    "reason": "$97, rated 4.36, verified host 95%"
+   },
+   {
+    "property_id": "pe_219",
+    "reason": "$85, rated 3.93, verified host 95%"
+   },
+   {
+    "property_id": "pe_193",
+    "reason": "$108, rated 4.89, verified host 90%"
+   },
+   {
+    "property_id": "pe_235",
+    "reason": "$102, rated 4.88, verified host 62%"
+   },
+   {
+    "property_id": "pe_217",
+    "reason": "$82, rated 3.93, verified host 62%"
+   }
+  ],
+  "q30": [
+   {
+    "property_id": "pe_058",
+    "reason": "cheapest at $82 with workspace, rated 4.75, verified host 95%"
+   },
+   {
+    "property_id": "pe_051",
+    "reason": "$87, rated 4.75, verified host 70%"
+   },
+   {
+    "property_id": "pe_083",
+    "reason": "$107, rated 4.81, verified host 100%"
+   },
+   {
+    "property_id": "pe_077",
+    "reason": "$114, rated 3.96, unverified host"
+   }
+  ],
+  "q31": [
+   {
+    "property_id": "pe_196",
+    "reason": "$65 with kitchen, rated 4.73, verified host 62%"
+   },
+   {
+    "property_id": "pe_237",
+    "reason": "cheapest at $50, verified, rated 3.97"
+   },
+   {
+    "property_id": "pe_215",
+    "reason": "$97, rated 4.36, verified host 95%"
+   },
+   {
+    "property_id": "pe_219",
+    "reason": "$85, rated 3.93, verified host 95%"
+   },
+   {
+    "property_id": "pe_228",
+    "reason": "$137, rated 4.25, verified host 90%, two bedrooms"
+   },
+   {
+    "property_id": "pe_209",
+    "reason": "$117, rated 4.48, but unverified host"
+   },
+   {
+    "property_id": "pe_218",
+    "reason": "$140, rated 4.23, verified host 75%"
+   },
+   {
+    "property_id": "pe_220",
+    "reason": "$137, rated 3.87, verified host 70%"
+   }
+  ],
+  "q32": [
+   {
+    "property_id": "pe_040",
+    "reason": "cheapest suitable at $59 with kitchen, rated 4.64, verified host"
+   },
+   {
+    "property_id": "pe_016",
+    "reason": "$62, rated 4.78, verified host 90%"
+   },
+   {
+    "property_id": "pe_026",
+    "reason": "$64, rated 4.87, verified host 90%"
+   },
+   {
+    "property_id": "pe_028",
+    "reason": "$80, rated 4.93, verified host 95%"
+   },
+   {
+    "property_id": "pe_009",
+    "reason": "$74, rated 4.61, verified host 70%"
+   },
+   {
+    "property_id": "pe_045",
+    "reason": "$85, rated 4.67, verified host 85%"
+   },
+   {
+    "property_id": "pe_048",
+    "reason": "$82, rated 4.06, host pending verification"
+   },
+   {
+    "property_id": "pe_034",
+    "reason": "$87, rated 4.97, but unverified host"
+   },
+   {
+    "property_id": "pe_018",
+    "reason": "$116, rated 4.76, verified host 100%"
+   },
+   {
+    "property_id": "pe_006",
+    "reason": "$85, rated 3.76, host pending verification"
+   }
+  ],
+  "q33": [
+   {
+    "property_id": "pe_159",
+    "reason": "cheapest at $65, rated 4.06, verified host 85%"
+   },
+   {
+    "property_id": "pe_180",
+    "reason": "$69, rated 4.38, verified host 75%"
+   },
+   {
+    "property_id": "pe_167",
+    "reason": "$98, rated 4.24, verified host 95%"
+   },
+   {
+    "property_id": "pe_148",
+    "reason": "$103, rated 4.55, verified host 75%"
+   },
+   {
+    "property_id": "pe_164",
+    "reason": "$110, rated 4.8, verified host 62%"
+   },
+   {
+    "property_id": "pe_155",
+    "reason": "$122, top rating 4.94, verified host 95%"
+   },
+   {
+    "property_id": "pe_171",
+    "reason": "$101, rated 4.09, verified host 62%"
+   },
+   {
+    "property_id": "pe_179",
+    "reason": "$109, rated 4.16, verified host 85%"
+   },
+   {
+    "property_id": "pe_153",
+    "reason": "$111, rated 4.42, host pending verification"
+   },
+   {
+    "property_id": "pe_150",
+    "reason": "$117, rated 4.15, verified superhost 85%"
+   }
+  ],
+  "q34": [
+   {
+    "property_id": "pe_058",
+    "reason": "$82 for 2, rated 4.75, verified host 95%"
+   },
+   {
+    "property_id": "pe_051",
+    "reason": "$87, rated 4.75, verified host 70%"
+   },
+   {
+    "property_id": "pe_093",
+    "reason": "cheapest at $67, verified, but rated 3.77 and 62% response"
+   },
+   {
+    "property_id": "pe_067",
+    "reason": "$94, rated 4.52, but unverified host"
+   },
+   {
+    "property_id": "pe_077",
+    "reason": "$114, rated 3.96, unverified host"
+   }
+  ],
+  "q35": [
+   {
+    "property_id": "pe_130",
+    "reason": "cheapest at $60, rated 4.9, verified host 100%"
+   },
+   {
+    "property_id": "pe_107",
+    "reason": "$77, rated 4.21, verified host 90%"
+   },
+   {
+    "property_id": "pe_119",
+    "reason": "$88, rated 4.95, verified host 75%"
+   },
+   {
+    "property_id": "pe_129",
+    "reason": "$78, rated 4.12 from few reviews, verified host 90%"
+   },
+   {
+    "property_id": "pe_097",
+    "reason": "$72, verified, but rated 3.84 and 62% response"
+   },
+   {
+    "property_id": "pe_131",
+    "reason": "$103, rated 4.15, verified superhost"
+   },
+   {
+    "property_id": "pe_118",
+    "reason": "$120, rated 4.89, verified host 100%"
+   },
+   {
+    "property_id": "pe_125",
+    "reason": "$132, rated 4.73, verified host 85%"
+   },
+   {
+    "property_id": "pe_108",
+    "reason": "$129, rated 4.22, verified host 70%"
+   },
+   {
+    "property_id": "pe_099",
+    "reason": "$128, rated 3.95, verified superhost 95%"
+   }
+  ],
+  "q36": [
+   {
+    "property_id": "pe_040",
+    "reason": "cheapest at $59 with parking for 2, rated 4.64, verified host"
+   },
+   {
+    "property_id": "pe_026",
+    "reason": "$64, rated 4.87, verified host 90%"
+   },
+   {
+    "property_id": "pe_028",
+    "reason": "$80, rated 4.93, verified host 95%"
+   },
+   {
+    "property_id": "pe_001",
+    "reason": "$75, verified host 95%, but rated 3.73"
+   },
+   {
+    "property_id": "pe_013",
+    "reason": "$118, rated 4.88, verified host 70%"
+   },
+   {
+    "property_id": "pe_047",
+    "reason": "$118, rated 4.08, verified host 95%"
+   },
+   {
+    "property_id": "pe_046",
+    "reason": "$121, rated 4.13, verified host 98%"
+   },
+   {
+    "property_id": "pe_012",
+    "reason": "$131, rated 4.84, verified host 90%"
+   },
+   {
+    "property_id": "pe_034",
+    "reason": "$87, rated 4.97, but unverified host"
+   },
+   {
+    "property_id": "pe_002",
+    "reason": "$133, rated 4.63, verified superhost 85%"
+   }
+  ],
+  "q37": [
+   {
+    "property_id": "pe_159",
+    "reason": "cheapest at $65 with kitchen, rated 4.06, verified host"
+   },
+   {
+    "property_id": "pe_180",
+    "reason": "$69, rated 4.38, verified host 75%"
+   },
+   {
+    "property_id": "pe_167",
+    "reason": "$98, rated 4.24, verified host 95%"
+   },
+   {
+    "property_id": "pe_148",
+    "reason": "$103, rated 4.55, verified host 75%"
+   },
+   {
+    "property_id": "pe_164",
+    "reason": "$110, rated 4.8, verified host 62%"
+   },
+   {
+    "property_id": "pe_155",
+    "reason": "$122, rated 4.94, verified host 95%"
+   },
+   {
+    "property_id": "pe_171",
+    "reason": "$101, rated 4.09, verified host 62%"
+   },
+   {
+    "property_id": "pe_179",
+    "reason": "$109, rated 4.16, verified host 85%"
+   },
+   {
+    "property_id": "pe_177",
+    "reason": "$130, rated 4.68, verified host 95%"
+   },
+   {
+    "property_id": "pe_156",
+    "reason": "$141, rated 4.89, verified host 85%"
+   }
+  ],
+  "q38": [
+   {
+    "property_id": "pe_237",
+    "reason": "cheapest at $50 with washer, rated 3.97, verified host"
+   },
+   {
+    "property_id": "pe_213",
+    "reason": "$52, rated 3.86, verified host 62%"
+   },
+   {
+    "property_id": "pe_207",
+    "reason": "$84, rated 4.04, host pending verification"
+   },
+   {
+    "property_id": "pe_217",
+    "reason": "$82, rated 3.93, verified host 62%"
+   },
+   {
+    "property_id": "pe_235",
+    "reason": "$102, rated 4.88, verified host 62%"
+   },
+   {
+    "property_id": "pe_193",
+    "reason": "$108, rated 4.89, verified host 90%"
+   },
+   {
+    "property_id": "pe_210",
+    "reason": "$110, rated 4.16, verified host 62%"
+   },
+   {
+    "property_id": "pe_223",
+    "reason": "$116, rated 4.03, verified superhost 95%"
+   },
+   {
+    "property_id": "pe_227",
+    "reason": "$85, rated 3.85, unverified host"
+   }
+  ],
+  "q39": [
+   {
+    "property_id": "pe_028",
+    "reason": "washer, dryer and workspace, $80, rated 4.93, verified host 95%"
+   },
+   {
+    "property_id": "pe_018",
+    "reason": "washer, dryer and workspace, $116, rated 4.76, verified host 100%"
+   },
+   {
+    "property_id": "pe_045",
+    "reason": "washer, dryer and workspace, $85, rated 4.67, verified host 85%"
+   },
+   {
+    "property_id": "pe_016",
+    "reason": "washer and workspace, very cheap $62, rated 4.78, verified 90%, no dryer"
+   },
+   {
+    "property_id": "pe_040",
+    "reason": "washer and workspace, cheapest $59, rated 4.64, verified 85%, no dryer"
+   },
+   {
+    "property_id": "pe_022",
+    "reason": "washer, dryer and workspace, $139, rated 4.44, verified host 100%"
+   },
+   {
+    "property_id": "pe_026",
+    "reason": "washer and dryer, $64, rated 4.87, verified 90%, no workspace"
+   },
+   {
+    "property_id": "pe_013",
+    "reason": "washer and workspace, $118, rated 4.88, verified but 70% response"
+   },
+   {
+    "property_id": "pe_009",
+    "reason": "washer and workspace, $74, rated 4.61, verified host 70%"
+   },
+   {
+    "property_id": "pe_041",
+    "reason": "washer and workspace, $167, rated 4.26, verified host 85%"
+   }
+  ],
+  "q40": [
+   {
+    "property_id": "pe_051",
+    "reason": "washer, dryer and workspace, low $87 over a month, rated 4.75, verified 70%"
+   },
+   {
+    "property_id": "pe_091",
+    "reason": "washer and workspace, $200, rated 4.68, verified superhost 95%, no dryer"
+   },
+   {
+    "property_id": "pe_092",
+    "reason": "washer and dryer, $163, rated 4.35, verified host 70%"
+   },
+   {
+    "property_id": "pe_080",
+    "reason": "washer and workspace, rated 4.63, verified 95%, but $258"
+   },
+   {
+    "property_id": "pe_095",
+    "reason": "washer and dryer, $233, rated 4.15, verified host 100%"
+   },
+   {
+    "property_id": "pe_055",
+    "reason": "washer, $176, rated 4.7, verified but 62% response"
+   },
+   {
+    "property_id": "pe_060",
+    "reason": "washer, dryer and workspace, $172, rated 3.84, verified 75%"
+   },
+   {
+    "property_id": "pe_070",
+    "reason": "washer, dryer and workspace, $184, rated 3.67, verified 98%"
+   },
+   {
+    "property_id": "pe_093",
+    "reason": "washer and dryer, cheap $67, but rated 3.77 and 62% response"
+   },
+   {
+    "property_id": "pe_077",
+    "reason": "washer, dryer and workspace, $114, rated 3.96, unverified host"
+   }
+  ],
+  "q41": [
+   {
+    "property_id": "pe_107",
+    "reason": "washer and workspace, cheap $77 for 3 weeks, rated 4.21, verified 90%"
+   },
+   {
+    "property_id": "pe_110",
+    "reason": "washer, dryer and workspace, rated 4.96, verified 75%, $202"
+   },
+   {
+    "property_id": "pe_117",
+    "reason": "washer, dryer and workspace, $147, rated 4.26, host pending but 98% response"
+   },
+   {
+    "property_id": "pe_108",
+    "reason": "washer and dryer, $129, rated 4.22, verified host 70%"
+   },
+   {
+    "property_id": "pe_123",
+    "reason": "washer, dryer and workspace, $152, rated 4.17, verified 70%"
+   },
+   {
+    "property_id": "pe_099",
+    "reason": "washer and dryer, $128, rated 3.95, verified superhost 95%"
+   },
+   {
+    "property_id": "pe_133",
+    "reason": "washer and workspace, $208, rated 4.42, verified host 100%"
+   },
+   {
+    "property_id": "pe_128",
+    "reason": "washer, dryer and workspace, $142, rated 3.88, verified 85%"
+   },
+   {
+    "property_id": "pe_115",
+    "reason": "washer and dryer, $220, rated 4.34, verified host 90%"
+   },
+   {
+    "property_id": "pe_114",
+    "reason": "washer, dryer and workspace, $174, rated 3.78, verified superhost"
+   }
+  ],
+  "q42": [
+   {
+    "property_id": "pe_167",
+    "reason": "washer, dryer and workspace, low $98, rated 4.24, verified host 95%"
+   },
+   {
+    "property_id": "pe_166",
+    "reason": "washer, dryer and workspace, $200, rated 4.91, verified host 90%"
+   },
+   {
+    "property_id": "pe_157",
+    "reason": "washer, dryer and workspace, $186, rated 4.36, verified host 90%"
+   },
+   {
+    "property_id": "pe_162",
+    "reason": "washer and workspace, $179, rated 4.38, verified host 98%"
+   },
+   {
+    "property_id": "pe_154",
+    "reason": "washer and dryer, $171, rated 4.83, verified host 85%"
+   },
+   {
+    "property_id": "pe_145",
+    "reason": "washer, $175, rated 4.41, verified host 100%"
+   },
+   {
+    "property_id": "pe_186",
+    "reason": "washer, dryer and workspace, $250, rated 4.41, verified 95%"
+   },
+   {
+    "property_id": "pe_171",
+    "reason": "washer and dryer, $101, rated 4.09, verified host 62%"
+   },
+   {
+    "property_id": "pe_158",
+    "reason": "washer, dryer and workspace, rated 4.91, host pending, 75% response"
+   },
+   {
+    "property_id": "pe_188",
+    "reason": "washer, rated 4.86, but $242 and 70% response"
+   }
+  ],
+  "q43": [
+   {
+    "property_id": "pe_204",
+    "reason": "washer, dryer and workspace, $154, rated 4.45, verified host 95%"
+   },
+   {
+    "property_id": "pe_212",
+    "reason": "washer, dryer and workspace, $188, rated 4.76, verified host 70%"
+   },
+   {
+    "property_id": "pe_229",
+    "reason": "washer and workspace, $256, rated 4.43, verified host 95%"
+   },
+   {
+    "property_id": "pe_199",
+    "reason": "washer and dryer, $159, rated 3.95, verified host 100%"
+   },
+   {
+    "property_id": "pe_206",
+    "reason": "washer, $169, rated 4.4, verified host 70%"
+   },
+   {
+    "property_id": "pe_220",
+    "reason": "washer and workspace, $137, rated 3.87, verified 70%"
+   },
+   {
+    "property_id": "pe_225",
+    "reason": "washer, $220, rated 4.54, verified but 62% response"
+   },
+   {
+    "property_id": "pe_201",
+    "reason": "washer, $234, rated 3.61, verified superhost"
+   },
+   {
+    "property_id": "pe_214",
+    "reason": "washer, dryer and workspace, rated 4.86, but unverified host"
+   },
+   {
+    "property_id": "pe_203",
+    "reason": "washer, dryer and workspace, rated 4.38, unverified host 70%"
+   }
+  ],
+  "q44": [
+   {
+    "property_id": "pe_028",
+    "reason": "workspace plus washer and dryer, $80, rated 4.93, verified host 95%"
+   },
+   {
+    "property_id": "pe_018",
+    "reason": "workspace, washer and dryer, $116, rated 4.76, verified host 100%"
+   },
+   {
+    "property_id": "pe_045",
+    "reason": "workspace, washer and dryer, $85, rated 4.67, verified host 85%"
+   },
+   {
+    "property_id": "pe_016",
+    "reason": "workspace and washer, $62, rated 4.78, verified host 90%"
+   },
+   {
+    "property_id": "pe_040",
+    "reason": "workspace and washer, cheapest $59, rated 4.64, verified 85%"
+   },
+   {
+    "property_id": "pe_022",
+    "reason": "workspace, washer and dryer, $139, rated 4.44, verified host 100%"
+   },
+   {
+    "property_id": "pe_013",
+    "reason": "workspace and washer, $118, rated 4.88, verified but 70% response"
+   },
+   {
+    "property_id": "pe_009",
+    "reason": "workspace and washer, $74, rated 4.61, verified host 70%"
+   },
+   {
+    "property_id": "pe_047",
+    "reason": "workspace and dryer, $118, rated 4.08, verified host 95%"
+   },
+   {
+    "property_id": "pe_021",
+    "reason": "workspace and washer, $204, rated 4.52, verified host 95%"
+   }
+  ],
+  "q45": [
+   {
+    "property_id": "pe_051",
+    "reason": "washer, dryer, AC and workspace, low $87 for a month, rated 4.75, verified"
+   },
+   {
+    "property_id": "pe_080",
+    "reason": "washer and workspace, rated 4.63, verified host 95%, $258"
+   },
+   {
+    "property_id": "pe_095",
+    "reason": "washer and dryer, $233, rated 4.15, verified host 100%"
+   },
+   {
+    "property_id": "pe_053",
+    "reason": "washer and dryer, rated 4.09, verified 95%, but $293"
+   },
+   {
+    "property_id": "pe_060",
+    "reason": "washer, dryer and workspace, $172, rated 3.84, verified 75%"
+   },
+   {
+    "property_id": "pe_093",
+    "reason": "washer and dryer, cheap $67, but rated 3.77 and 62% response"
+   },
+   {
+    "property_id": "pe_057",
+    "reason": "washer and dryer, $215, verified 98%, but 3.88 with no reviews"
+   }
+  ],
+  "q46": [
+   {
+    "property_id": "pe_177",
+    "reason": "washer, dryer and workspace, $130, rated 4.68, verified host 95%"
+   },
+   {
+    "property_id": "pe_167",
+    "reason": "washer, dryer and workspace, low $98, rated 4.24, verified host 95%"
+   },
+   {
+    "property_id": "pe_160",
+    "reason": "washer and workspace, $146, rated 4.92, verified host 98%"
+   },
+   {
+    "property_id": "pe_166",
+    "reason": "washer, dryer and workspace, $200, rated 4.91, verified host 90%"
+   },
+   {
+    "property_id": "pe_148",
+    "reason": "washer, dryer and workspace, $103, rated 4.55, verified host 75%"
+   },
+   {
+    "property_id": "pe_155",
+    "reason": "washer, $122, rated 4.94, verified host 95%"
+   },
+   {
+    "property_id": "pe_156",
+    "reason": "washer and dryer, $141, rated 4.89, verified host 85%"
+   },
+   {
+    "property_id": "pe_162",
+    "reason": "washer and workspace, $179, rated 4.38, verified host 98%"
+   },
+   {
+    "property_id": "pe_157",
+    "reason": "washer, dryer and workspace, $186, rated 4.36, verified 90%"
+   },
+   {
+    "property_id": "pe_164",
+    "reason": "washer, dryer and workspace, $110, rated 4.8, but 62% response"
+   }
+  ],
+  "q47": [
+   {
+    "property_id": "pe_138",
+    "reason": "sleeps 9, washer, dryer and workspace, rated 4.82, verified 95%, $324"
+   },
+   {
+    "property_id": "pe_112",
+    "reason": "washer, dryer and workspace, rated 4.75, verified 90%, $330"
+   },
+   {
+    "property_id": "pe_109",
+    "reason": "sleeps 8 with washer, rated 4.47, verified 90%, $309"
+   },
+   {
+    "property_id": "pe_103",
+    "reason": "washer and dryer, $292, rated 4.43, verified host 95%"
+   },
+   {
+    "property_id": "pe_136",
+    "reason": "washer and workspace, $285, rated 4.93, but 62% response"
+   },
+   {
+    "property_id": "pe_127",
+    "reason": "washer and workspace, $315, rated 4.31, verified host 95%"
+   },
+   {
+    "property_id": "pe_114",
+    "reason": "washer, dryer and workspace, cheapest $174, verified superhost, rated 3.78"
+   },
+   {
+    "property_id": "pe_143",
+    "reason": "washer, dryer and workspace, $292, rated 3.97, verified 98%"
+   },
+   {
+    "property_id": "pe_101",
+    "reason": "washer and workspace, $300, rated 3.9, verified 90%"
+   },
+   {
+    "property_id": "pe_100",
+    "reason": "washer and workspace, $232, rated 3.66, verified superhost"
+   }
+  ],
+  "q48": [
+   {
+    "property_id": "pe_193",
+    "reason": "washer, parking and workspace, $108, rated 4.89, verified host 90%"
+   },
+   {
+    "property_id": "pe_204",
+    "reason": "washer, dryer and workspace, $154, rated 4.45, verified host 95%"
+   },
+   {
+    "property_id": "pe_231",
+    "reason": "washer, dryer and workspace, $153, rated 4.58, verified but 62%"
+   },
+   {
+    "property_id": "pe_213",
+    "reason": "washer and dryer, cheapest $52 over a month, rated 3.86, verified 62%"
+   },
+   {
+    "property_id": "pe_223",
+    "reason": "washer, $116, rated 4.03, verified superhost 95%"
+   },
+   {
+    "property_id": "pe_199",
+    "reason": "washer and dryer, $159, rated 3.95, verified host 100%"
+   },
+   {
+    "property_id": "pe_206",
+    "reason": "washer, $169, rated 4.4, verified host 70%"
+   },
+   {
+    "property_id": "pe_214",
+    "reason": "washer, dryer and workspace, rated 4.86, but unverified host"
+   },
+   {
+    "property_id": "pe_211",
+    "reason": "washer, $200, rated 4.6, unverified host"
+   },
+   {
+    "property_id": "pe_221",
+    "reason": "washer and dryer, $169, rated 3.75, unverified host"
+   }
+  ],
+  "q49": [
+   {
+    "property_id": "pe_029",
+    "reason": "sleeps 6, washer, dryer and workspace, $253, rated 4.64, verified superhost"
+   },
+   {
+    "property_id": "pe_013",
+    "reason": "washer and workspace, low $118, rated 4.88, verified host 70%"
+   },
+   {
+    "property_id": "pe_021",
+    "reason": "washer and workspace, $204, rated 4.52, verified host 95%"
+   },
+   {
+    "property_id": "pe_024",
+    "reason": "washer and dryer, $229, rated 4.24, verified host 95%"
+   },
+   {
+    "property_id": "pe_010",
+    "reason": "washer, dryer and workspace, $173, rated 4.5, but 62% response"
+   },
+   {
+    "property_id": "pe_044",
+    "reason": "washer and dryer, $278, rated 4.31, verified host 85%"
+   },
+   {
+    "property_id": "pe_032",
+    "reason": "washer and dryer, $279, verified 98%, but rated 3.69"
+   }
+  ],
+  "q50": [
+   {
+    "property_id": "pe_051",
+    "reason": "washer, dryer and workspace, low $87, rated 4.75, verified host 70%"
+   },
+   {
+    "property_id": "pe_084",
+    "reason": "washer and dryer, $122, rated 4.79, verified superhost 95%"
+   },
+   {
+    "property_id": "pe_058",
+    "reason": "dryer and workspace, $82, rated 4.75, verified host 95%, no washer"
+   },
+   {
+    "property_id": "pe_091",
+    "reason": "washer and workspace, $200, rated 4.68, verified superhost 95%"
+   },
+   {
+    "property_id": "pe_092",
+    "reason": "washer and dryer, $163, rated 4.35, verified host 70%"
+   },
+   {
+    "property_id": "pe_063",
+    "reason": "dryer and workspace, $237, rated 4.85, verified 90%, no washer"
+   },
+   {
+    "property_id": "pe_095",
+    "reason": "washer and dryer, $233, rated 4.15, verified host 100%"
+   },
+   {
+    "property_id": "pe_060",
+    "reason": "washer, dryer and workspace, $172, rated 3.84, verified 75%"
+   },
+   {
+    "property_id": "pe_070",
+    "reason": "washer, dryer and workspace, $184, rated 3.67, verified 98%"
+   },
+   {
+    "property_id": "pe_054",
+    "reason": "workspace, $178, rated 4.31, verified 90%, no washer"
+   }
+  ]
+ }
+}

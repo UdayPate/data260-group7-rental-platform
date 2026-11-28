@@ -182,6 +182,21 @@ services:
       start_period: 15s
     restart: unless-stopped
 
+  # One command, only on demand (`profiles` keeps it out of a plain `up`):
+  #   docker compose run --rm benchmark-rows
+  # Loads the five benchmark rows (tests/evaluation/results/evaluation_results.json, written by
+  # tests/evaluation/run_benchmark.py) into MongoDB evaluation_results, e.g. after `docker compose down -v`.
+  benchmark-rows:
+    image: mongo:7
+    profiles: ["tools"]
+    depends_on:
+      mongo:
+        condition: service_healthy
+    volumes:
+      - ./tests/evaluation/results:/results:ro
+      - ./tests/evaluation/load_rows.js:/load_rows.js:ro
+    command: ["mongosh", "mongodb://mongo:27017/xenia", "--quiet", "--file", "/load_rows.js"]
+
   redis:
     image: redis:7-alpine
     container_name: xenia-redis

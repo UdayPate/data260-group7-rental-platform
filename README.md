@@ -26,7 +26,9 @@ the demo accounts). The AI runs without a model key (rule-based parser and templ
 - **Before a demo:** after `docker compose down -v` and `docker compose up -d`, the activity charts (events by topic,
   views, searches, latencies, lag) start at zero, because the seed data never went through Kafka. Spend two minutes
   using the app first: do a few searches, open a few listings, make one booking, and run one debate in The Forum
-  (then approve it). After that, every dashboard has data.
+  (then approve it). After that, every dashboard has data. `down -v` also deletes the 50-request benchmark rows
+  on the AI dashboard; put them back with one command: `docker compose run --rm benchmark-rows` (loads the saved
+  results from `tests/evaluation/results/`, no rerun).
 - **Secret:** on the first start a random JWT secret is made in `.secrets/jwt_secret` (git-ignored) and reused after
   that. Nobody edits any file. Delete that file to make a new one (everyone has to log in again).
 - **Evidence scripts and database clients** need the databases on your laptop too:

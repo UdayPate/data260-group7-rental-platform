@@ -1,0 +1,20 @@
+# Benchmark only (spec 7.3.1): point the AI service and its six agents at the evaluation pool.
+# tests/evaluation/run_benchmark.py adds this file for its live runs and removes it afterwards, so you
+# normally never use it by hand. Nothing else changes: same images, same code, only these settings.
+#
+#   MYSQL_DATABASE=xenia_eval   the 240-property pool (tests/evaluation/make_pool.py), not the demo data
+#   MONGO_DATABASE=xenia_eval   the benchmark's AI tasks and debates stay out of the demo's MongoDB
+#   AI_MODE                     full | no_auditor | matcher_only (read by the chair)
+x-eval-env: &eval-env
+  MYSQL_DATABASE: xenia_eval
+  MONGO_DATABASE: xenia_eval
+  AI_MODE: ${AI_MODE:-full}
+
+services:
+  ai-service: { environment: *eval-env }
+  ai-chair: { environment: *eval-env }
+  ai-parser: { environment: *eval-env }
+  ai-matcher: { environment: *eval-env }
+  ai-risk: { environment: *eval-env }
+  ai-fairness: { environment: *eval-env }
+  ai-explanation: { environment: *eval-env }

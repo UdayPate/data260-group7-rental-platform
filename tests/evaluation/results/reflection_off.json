@@ -1,0 +1,1012 @@
+{
+ "config": "reflection_off",
+ "configuration": "Matcher without reflection",
+ "summary": {
+  "precision_at_10": 0.744,
+  "recall_at_10": 0.847,
+  "mean_rank": 3.56,
+  "avg_latency_ms": 0.38
+ },
+ "requests": [
+  {
+   "request_id": "q01",
+   "system": [
+    "pe_058",
+    "pe_051",
+    "pe_083",
+    "pe_077",
+    "pe_089",
+    "pe_091",
+    "pe_076",
+    "pe_054",
+    "pe_060",
+    "pe_063"
+   ],
+   "latency_ms": 1.0,
+   "hits": 8,
+   "precision": 0.8,
+   "recall": 0.8,
+   "top_choice_rank": 3
+  },
+  {
+   "request_id": "q02",
+   "system": [
+    "pe_180",
+    "pe_164",
+    "pe_148",
+    "pe_159",
+    "pe_177",
+    "pe_153",
+    "pe_167",
+    "pe_150",
+    "pe_149",
+    "pe_166"
+   ],
+   "latency_ms": 0.3,
+   "hits": 6,
+   "precision": 0.6,
+   "recall": 0.6,
+   "top_choice_rank": 11
+  },
+  {
+   "request_id": "q03",
+   "system": [
+    "pe_107",
+    "pe_097",
+    "pe_131",
+    "pe_132",
+    "pe_118",
+    "pe_105",
+    "pe_098",
+    "pe_117",
+    "pe_129",
+    "pe_110"
+   ],
+   "latency_ms": 0.3,
+   "hits": 7,
+   "precision": 0.7,
+   "recall": 0.7,
+   "top_choice_rank": 5
+  },
+  {
+   "request_id": "q04",
+   "system": [
+    "pe_016",
+    "pe_040",
+    "pe_034",
+    "pe_045",
+    "pe_028",
+    "pe_013",
+    "pe_009",
+    "pe_018",
+    "pe_012",
+    "pe_039"
+   ],
+   "latency_ms": 0.4,
+   "hits": 7,
+   "precision": 0.7,
+   "recall": 0.7,
+   "top_choice_rank": 5
+  },
+  {
+   "request_id": "q05",
+   "system": [
+    "pe_196",
+    "pe_235",
+    "pe_213",
+    "pe_193",
+    "pe_215",
+    "pe_208",
+    "pe_207",
+    "pe_227",
+    "pe_209",
+    "pe_224"
+   ],
+   "latency_ms": 0.3,
+   "hits": 5,
+   "precision": 0.5,
+   "recall": 0.5,
+   "top_choice_rank": 4
+  },
+  {
+   "request_id": "q06",
+   "system": [
+    "pe_058",
+    "pe_077",
+    "pe_091",
+    "pe_076",
+    "pe_060",
+    "pe_070",
+    "pe_051",
+    "pe_080",
+    "pe_067",
+    "pe_055"
+   ],
+   "latency_ms": 0.4,
+   "hits": 7,
+   "precision": 0.7,
+   "recall": 1.0,
+   "top_choice_rank": 1
+  },
+  {
+   "request_id": "q07",
+   "system": [
+    "pe_016",
+    "pe_040",
+    "pe_034",
+    "pe_045",
+    "pe_028",
+    "pe_009",
+    "pe_013",
+    "pe_018",
+    "pe_001",
+    "pe_012"
+   ],
+   "latency_ms": 0.4,
+   "hits": 8,
+   "precision": 0.8,
+   "recall": 0.8,
+   "top_choice_rank": 5
+  },
+  {
+   "request_id": "q08",
+   "system": [
+    "pe_155",
+    "pe_159",
+    "pe_148",
+    "pe_156",
+    "pe_177",
+    "pe_167",
+    "pe_171",
+    "pe_170",
+    "pe_154",
+    "pe_184"
+   ],
+   "latency_ms": 0.3,
+   "hits": 6,
+   "precision": 0.6,
+   "recall": 0.6,
+   "top_choice_rank": 11
+  },
+  {
+   "request_id": "q09",
+   "system": [
+    "pe_107",
+    "pe_132",
+    "pe_105",
+    "pe_118",
+    "pe_098",
+    "pe_117",
+    "pe_110",
+    "pe_124",
+    "pe_104",
+    "pe_133"
+   ],
+   "latency_ms": 0.3,
+   "hits": 9,
+   "precision": 0.9,
+   "recall": 0.9,
+   "top_choice_rank": 4
+  },
+  {
+   "request_id": "q10",
+   "system": [
+    "pe_194",
+    "pe_196",
+    "pe_209",
+    "pe_219",
+    "pe_227",
+    "pe_231",
+    "pe_228",
+    "pe_212",
+    "pe_220",
+    "pe_200"
+   ],
+   "latency_ms": 0.4,
+   "hits": 6,
+   "precision": 0.6,
+   "recall": 0.6,
+   "top_choice_rank": 11
+  },
+  {
+   "request_id": "q11",
+   "system": [
+    "pe_058",
+    "pe_083",
+    "pe_067",
+    "pe_084",
+    "pe_089",
+    "pe_055",
+    "pe_092",
+    "pe_091",
+    "pe_065",
+    "pe_061"
+   ],
+   "latency_ms": 0.4,
+   "hits": 9,
+   "precision": 0.9,
+   "recall": 0.9,
+   "top_choice_rank": 2
+  },
+  {
+   "request_id": "q12",
+   "system": [
+    "pe_016",
+    "pe_040",
+    "pe_034",
+    "pe_045",
+    "pe_028",
+    "pe_009",
+    "pe_013",
+    "pe_018",
+    "pe_001",
+    "pe_039"
+   ],
+   "latency_ms": 0.3,
+   "hits": 7,
+   "precision": 0.7,
+   "recall": 0.7,
+   "top_choice_rank": 5
+  },
+  {
+   "request_id": "q13",
+   "system": [
+    "pe_180",
+    "pe_167",
+    "pe_149",
+    "pe_182",
+    "pe_152",
+    "pe_162",
+    "pe_157",
+    "pe_165",
+    "pe_178",
+    "pe_189"
+   ],
+   "latency_ms": 0.3,
+   "hits": 8,
+   "precision": 0.8,
+   "recall": 0.8,
+   "top_choice_rank": 3
+  },
+  {
+   "request_id": "q14",
+   "system": [
+    "pe_011",
+    "pe_029",
+    "pe_024",
+    "pe_044",
+    "pe_027",
+    "pe_032",
+    "pe_015",
+    "pe_035",
+    "pe_033",
+    "pe_031"
+   ],
+   "latency_ms": 0.3,
+   "hits": 9,
+   "precision": 0.9,
+   "recall": 1.0,
+   "top_choice_rank": 2
+  },
+  {
+   "request_id": "q15",
+   "system": [
+    "pe_091",
+    "pe_092",
+    "pe_070",
+    "pe_080",
+    "pe_095",
+    "pe_090",
+    "pe_082",
+    "pe_049",
+    "pe_053",
+    "pe_069"
+   ],
+   "latency_ms": 0.3,
+   "hits": 7,
+   "precision": 0.7,
+   "recall": 0.7,
+   "top_choice_rank": 1
+  },
+  {
+   "request_id": "q16",
+   "system": [
+    "pe_212",
+    "pe_197",
+    "pe_230",
+    "pe_204",
+    "pe_229",
+    "pe_203",
+    "pe_233",
+    "pe_201",
+    "pe_239",
+    "pe_205"
+   ],
+   "latency_ms": 0.3,
+   "hits": 9,
+   "precision": 0.9,
+   "recall": 0.9,
+   "top_choice_rank": 5
+  },
+  {
+   "request_id": "q17",
+   "system": [
+    "pe_109",
+    "pe_102",
+    "pe_104",
+    "pe_136",
+    "pe_111",
+    "pe_144",
+    "pe_138",
+    "pe_100",
+    "pe_103",
+    "pe_114"
+   ],
+   "latency_ms": 0.3,
+   "hits": 1,
+   "precision": 0.1,
+   "recall": 1.0,
+   "top_choice_rank": 1
+  },
+  {
+   "request_id": "q18",
+   "system": [
+    "pe_166",
+    "pe_161",
+    "pe_157",
+    "pe_158",
+    "pe_169",
+    "pe_186",
+    "pe_174",
+    "pe_147",
+    "pe_173",
+    "pe_192"
+   ],
+   "latency_ms": 0.3,
+   "hits": 9,
+   "precision": 0.9,
+   "recall": 0.9,
+   "top_choice_rank": 9
+  },
+  {
+   "request_id": "q19",
+   "system": [
+    "pe_029",
+    "pe_044",
+    "pe_032",
+    "pe_015",
+    "pe_025",
+    "pe_007",
+    "pe_005",
+    "pe_023",
+    "pe_027",
+    "pe_035"
+   ],
+   "latency_ms": 0.3,
+   "hits": 4,
+   "precision": 0.4,
+   "recall": 1.0,
+   "top_choice_rank": 1
+  },
+  {
+   "request_id": "q20",
+   "system": [
+    "pe_228",
+    "pe_197",
+    "pe_230",
+    "pe_204",
+    "pe_229",
+    "pe_203",
+    "pe_233",
+    "pe_201",
+    "pe_240",
+    "pe_226"
+   ],
+   "latency_ms": 0.3,
+   "hits": 10,
+   "precision": 1.0,
+   "recall": 1.0,
+   "top_choice_rank": 5
+  },
+  {
+   "request_id": "q21",
+   "system": [
+    "pe_063",
+    "pe_054",
+    "pe_080",
+    "pe_095",
+    "pe_053",
+    "pe_074",
+    "pe_085",
+    "pe_072",
+    "pe_079",
+    "pe_086"
+   ],
+   "latency_ms": 0.3,
+   "hits": 8,
+   "precision": 0.8,
+   "recall": 0.8,
+   "top_choice_rank": 10
+  },
+  {
+   "request_id": "q22",
+   "system": [
+    "pe_136",
+    "pe_138",
+    "pe_100",
+    "pe_109",
+    "pe_112",
+    "pe_114",
+    "pe_135",
+    "pe_143",
+    "pe_101",
+    "pe_127"
+   ],
+   "latency_ms": 0.3,
+   "hits": 9,
+   "precision": 0.9,
+   "recall": 0.9,
+   "top_choice_rank": 2
+  },
+  {
+   "request_id": "q23",
+   "system": [
+    "pe_024",
+    "pe_044",
+    "pe_027",
+    "pe_015",
+    "pe_033",
+    "pe_037",
+    "pe_005",
+    "pe_042",
+    "pe_020",
+    "pe_016"
+   ],
+   "latency_ms": 0.3,
+   "hits": 5,
+   "precision": 0.5,
+   "recall": 1.0,
+   "top_choice_rank": 2
+  },
+  {
+   "request_id": "q24",
+   "system": [
+    "pe_152",
+    "pe_161",
+    "pe_168",
+    "pe_169",
+    "pe_147",
+    "pe_173",
+    "pe_183",
+    "pe_151",
+    "pe_192",
+    "pe_175"
+   ],
+   "latency_ms": 0.4,
+   "hits": 10,
+   "precision": 1.0,
+   "recall": 1.0,
+   "top_choice_rank": 6
+  },
+  {
+   "request_id": "q25",
+   "system": [
+    "pe_212",
+    "pe_220",
+    "pe_225",
+    "pe_230",
+    "pe_204",
+    "pe_229",
+    "pe_203",
+    "pe_195",
+    "pe_233",
+    "pe_201"
+   ],
+   "latency_ms": 0.6,
+   "hits": 7,
+   "precision": 0.7,
+   "recall": 0.7,
+   "top_choice_rank": 5
+  },
+  {
+   "request_id": "q26",
+   "system": [
+    "pe_136",
+    "pe_111",
+    "pe_138",
+    "pe_103",
+    "pe_109",
+    "pe_112",
+    "pe_127",
+    "pe_098",
+    "pe_102",
+    "pe_104"
+   ],
+   "latency_ms": 0.4,
+   "hits": 7,
+   "precision": 0.7,
+   "recall": 1.0,
+   "top_choice_rank": 3
+  },
+  {
+   "request_id": "q27",
+   "system": [
+    "pe_016",
+    "pe_040",
+    "pe_034",
+    "pe_028",
+    "pe_026",
+    "pe_045",
+    "pe_009",
+    "pe_001",
+    "pe_030",
+    "pe_006"
+   ],
+   "latency_ms": 0.4,
+   "hits": 9,
+   "precision": 0.9,
+   "recall": 0.9,
+   "top_choice_rank": 2
+  },
+  {
+   "request_id": "q28",
+   "system": [
+    "pe_107",
+    "pe_131",
+    "pe_108",
+    "pe_099",
+    "pe_128",
+    "pe_130",
+    "pe_097",
+    "pe_118",
+    "pe_098",
+    "pe_125"
+   ],
+   "latency_ms": 0.3,
+   "hits": 5,
+   "precision": 0.5,
+   "recall": 1.0,
+   "top_choice_rank": 1
+  },
+  {
+   "request_id": "q29",
+   "system": [
+    "pe_194",
+    "pe_196",
+    "pe_237",
+    "pe_213",
+    "pe_235",
+    "pe_208",
+    "pe_193",
+    "pe_217",
+    "pe_207",
+    "pe_215"
+   ],
+   "latency_ms": 0.3,
+   "hits": 9,
+   "precision": 0.9,
+   "recall": 0.9,
+   "top_choice_rank": 1
+  },
+  {
+   "request_id": "q30",
+   "system": [
+    "pe_058",
+    "pe_051",
+    "pe_083",
+    "pe_077",
+    "pe_067",
+    "pe_096",
+    "pe_084",
+    "pe_093",
+    "pe_050",
+    "pe_090"
+   ],
+   "latency_ms": 0.5,
+   "hits": 4,
+   "precision": 0.4,
+   "recall": 1.0,
+   "top_choice_rank": 1
+  },
+  {
+   "request_id": "q31",
+   "system": [
+    "pe_196",
+    "pe_237",
+    "pe_215",
+    "pe_219",
+    "pe_209",
+    "pe_228",
+    "pe_218",
+    "pe_220",
+    "pe_194",
+    "pe_202"
+   ],
+   "latency_ms": 0.5,
+   "hits": 8,
+   "precision": 0.8,
+   "recall": 1.0,
+   "top_choice_rank": 1
+  },
+  {
+   "request_id": "q32",
+   "system": [
+    "pe_016",
+    "pe_040",
+    "pe_034",
+    "pe_028",
+    "pe_045",
+    "pe_026",
+    "pe_009",
+    "pe_013",
+    "pe_018",
+    "pe_030"
+   ],
+   "latency_ms": 0.5,
+   "hits": 9,
+   "precision": 0.9,
+   "recall": 0.9,
+   "top_choice_rank": 2
+  },
+  {
+   "request_id": "q33",
+   "system": [
+    "pe_180",
+    "pe_159",
+    "pe_164",
+    "pe_148",
+    "pe_155",
+    "pe_167",
+    "pe_153",
+    "pe_171",
+    "pe_177",
+    "pe_156"
+   ],
+   "latency_ms": 0.4,
+   "hits": 8,
+   "precision": 0.8,
+   "recall": 0.8,
+   "top_choice_rank": 2
+  },
+  {
+   "request_id": "q34",
+   "system": [
+    "pe_058",
+    "pe_051",
+    "pe_067",
+    "pe_093",
+    "pe_077",
+    "pe_050",
+    "pe_083",
+    "pe_096",
+    "pe_084",
+    "pe_061"
+   ],
+   "latency_ms": 0.5,
+   "hits": 5,
+   "precision": 0.5,
+   "recall": 1.0,
+   "top_choice_rank": 1
+  },
+  {
+   "request_id": "q35",
+   "system": [
+    "pe_130",
+    "pe_119",
+    "pe_107",
+    "pe_097",
+    "pe_131",
+    "pe_118",
+    "pe_129",
+    "pe_098",
+    "pe_108",
+    "pe_099"
+   ],
+   "latency_ms": 0.4,
+   "hits": 9,
+   "precision": 0.9,
+   "recall": 0.9,
+   "top_choice_rank": 1
+  },
+  {
+   "request_id": "q36",
+   "system": [
+    "pe_040",
+    "pe_034",
+    "pe_028",
+    "pe_026",
+    "pe_001",
+    "pe_013",
+    "pe_039",
+    "pe_012",
+    "pe_002",
+    "pe_047"
+   ],
+   "latency_ms": 0.4,
+   "hits": 9,
+   "precision": 0.9,
+   "recall": 0.9,
+   "top_choice_rank": 1
+  },
+  {
+   "request_id": "q37",
+   "system": [
+    "pe_180",
+    "pe_159",
+    "pe_164",
+    "pe_155",
+    "pe_148",
+    "pe_167",
+    "pe_177",
+    "pe_156",
+    "pe_171",
+    "pe_179"
+   ],
+   "latency_ms": 0.4,
+   "hits": 10,
+   "precision": 1.0,
+   "recall": 1.0,
+   "top_choice_rank": 2
+  },
+  {
+   "request_id": "q38",
+   "system": [
+    "pe_237",
+    "pe_213",
+    "pe_235",
+    "pe_193",
+    "pe_217",
+    "pe_207",
+    "pe_227",
+    "pe_210",
+    "pe_223",
+    "pe_194"
+   ],
+   "latency_ms": 0.4,
+   "hits": 9,
+   "precision": 0.9,
+   "recall": 1.0,
+   "top_choice_rank": 1
+  },
+  {
+   "request_id": "q39",
+   "system": [
+    "pe_016",
+    "pe_040",
+    "pe_034",
+    "pe_045",
+    "pe_028",
+    "pe_026",
+    "pe_009",
+    "pe_013",
+    "pe_018",
+    "pe_030"
+   ],
+   "latency_ms": 0.3,
+   "hits": 8,
+   "precision": 0.8,
+   "recall": 0.8,
+   "top_choice_rank": 5
+  },
+  {
+   "request_id": "q40",
+   "system": [
+    "pe_051",
+    "pe_077",
+    "pe_093",
+    "pe_055",
+    "pe_092",
+    "pe_091",
+    "pe_060",
+    "pe_070",
+    "pe_050",
+    "pe_095"
+   ],
+   "latency_ms": 0.3,
+   "hits": 8,
+   "precision": 0.8,
+   "recall": 0.8,
+   "top_choice_rank": 1
+  },
+  {
+   "request_id": "q41",
+   "system": [
+    "pe_107",
+    "pe_132",
+    "pe_108",
+    "pe_099",
+    "pe_117",
+    "pe_110",
+    "pe_128",
+    "pe_142",
+    "pe_123",
+    "pe_133"
+   ],
+   "latency_ms": 0.3,
+   "hits": 8,
+   "precision": 0.8,
+   "recall": 0.8,
+   "top_choice_rank": 1
+  },
+  {
+   "request_id": "q42",
+   "system": [
+    "pe_167",
+    "pe_171",
+    "pe_154",
+    "pe_166",
+    "pe_145",
+    "pe_162",
+    "pe_158",
+    "pe_157",
+    "pe_188",
+    "pe_161"
+   ],
+   "latency_ms": 0.3,
+   "hits": 8,
+   "precision": 0.8,
+   "recall": 0.8,
+   "top_choice_rank": 4
+  },
+  {
+   "request_id": "q43",
+   "system": [
+    "pe_212",
+    "pe_206",
+    "pe_220",
+    "pe_214",
+    "pe_199",
+    "pe_211",
+    "pe_225",
+    "pe_204",
+    "pe_221",
+    "pe_229"
+   ],
+   "latency_ms": 0.3,
+   "hits": 8,
+   "precision": 0.8,
+   "recall": 0.8,
+   "top_choice_rank": 8
+  },
+  {
+   "request_id": "q44",
+   "system": [
+    "pe_016",
+    "pe_040",
+    "pe_034",
+    "pe_045",
+    "pe_028",
+    "pe_009",
+    "pe_013",
+    "pe_018",
+    "pe_006",
+    "pe_036"
+   ],
+   "latency_ms": 0.4,
+   "hits": 7,
+   "precision": 0.7,
+   "recall": 0.7,
+   "top_choice_rank": 5
+  },
+  {
+   "request_id": "q45",
+   "system": [
+    "pe_051",
+    "pe_093",
+    "pe_060",
+    "pe_058",
+    "pe_080",
+    "pe_095",
+    "pe_067",
+    "pe_053",
+    "pe_077",
+    "pe_055"
+   ],
+   "latency_ms": 0.3,
+   "hits": 6,
+   "precision": 0.6,
+   "recall": 0.8571428571428571,
+   "top_choice_rank": 1
+  },
+  {
+   "request_id": "q46",
+   "system": [
+    "pe_164",
+    "pe_155",
+    "pe_148",
+    "pe_156",
+    "pe_177",
+    "pe_167",
+    "pe_154",
+    "pe_166",
+    "pe_160",
+    "pe_145"
+   ],
+   "latency_ms": 0.3,
+   "hits": 8,
+   "precision": 0.8,
+   "recall": 0.8,
+   "top_choice_rank": 5
+  },
+  {
+   "request_id": "q47",
+   "system": [
+    "pe_136",
+    "pe_100",
+    "pe_138",
+    "pe_103",
+    "pe_114",
+    "pe_109",
+    "pe_135",
+    "pe_112",
+    "pe_143",
+    "pe_101"
+   ],
+   "latency_ms": 0.3,
+   "hits": 9,
+   "precision": 0.9,
+   "recall": 0.9,
+   "top_choice_rank": 3
+  },
+  {
+   "request_id": "q48",
+   "system": [
+    "pe_213",
+    "pe_193",
+    "pe_223",
+    "pe_231",
+    "pe_206",
+    "pe_196",
+    "pe_214",
+    "pe_202",
+    "pe_199",
+    "pe_235"
+   ],
+   "latency_ms": 0.3,
+   "hits": 7,
+   "precision": 0.7,
+   "recall": 0.7,
+   "top_choice_rank": 2
+  },
+  {
+   "request_id": "q49",
+   "system": [
+    "pe_013",
+    "pe_010",
+    "pe_029",
+    "pe_024",
+    "pe_021",
+    "pe_044",
+    "pe_032",
+    "pe_011",
+    "pe_047",
+    "pe_038"
+   ],
+   "latency_ms": 0.6,
+   "hits": 7,
+   "precision": 0.7,
+   "recall": 1.0,
+   "top_choice_rank": 3
+  },
+  {
+   "request_id": "q50",
+   "system": [
+    "pe_058",
+    "pe_051",
+    "pe_084",
+    "pe_077",
+    "pe_093",
+    "pe_089",
+    "pe_092",
+    "pe_065",
+    "pe_091",
+    "pe_054"
+   ],
+   "latency_ms": 0.6,
+   "hits": 6,
+   "precision": 0.6,
+   "recall": 0.6,
+   "top_choice_rank": 2
+  }
+ ]
+}

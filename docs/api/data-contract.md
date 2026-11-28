@@ -951,7 +951,7 @@ version stays available for rollback. **Nothing is promoted automatically**: onl
 comparing the evaluation with the previous version and the baseline. A debate uses the version that is
 active when it starts and records it (`matcher_version`). The mock's versions: `matcher-v1` (weights
 0.6 / 0.35 / 0.1 / 0 / 0.1) and `matcher-v2` (review_count 0, the change the Fairness Auditor proposes).
-The evaluation numbers are sample values until the team's evaluation run (`evaluation_sample: true`).
+The evaluation numbers are the 50-request benchmark's (`docs/reports/benchmark.md`, `evaluation_sample: false`); the frontend mock still shows sample values (`true`).
 
 ---
 

@@ -6,8 +6,8 @@ Rules:
   - Nothing is promoted automatically: only an admin promotes (to a newer version) or rolls back
     (to an older one), after comparing the evaluation numbers. Who and when is kept in `history`.
   - A debate reads the active version ONCE, when it starts, and records it on the task.
-  - The evaluation numbers are sample values until Rohini and Shashank's benchmark run
-    (evaluation_sample: true). They are the same numbers the frontend mock shows.
+  - The evaluation numbers are the 50-request benchmark's (docs/reports/benchmark.md):
+    tests/evaluation/run_benchmark.py --config matcher_v1 / matcher_v2 / baseline (evaluation_sample: false).
 """
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ def seed_versions() -> list[dict[str, Any]]:
             "change": "First version: amenity fit, price and rating, plus a small review-count term.",
             "weights": V1_WEIGHTS,
             "based_on_feedback_ids": [],
-            "evaluation": {"precision_at_10": 0.59, "recall_at_10": 0.71, "mean_rank": 3.2, "avg_latency_ms": 23400},
+            "evaluation": {"precision_at_10": 0.742, "recall_at_10": 0.845, "mean_rank": 3.04, "avg_latency_ms": 499},
             "created_datetime": _days_ago(40),
         },
         {
@@ -43,13 +43,13 @@ def seed_versions() -> list[dict[str, Any]]:
             "change": "Remove review count from the Matcher score (review_count weight 0.1 → 0), as the Fairness Auditor proposes in debates: popular listings were ranked above equally good newer ones.",
             "weights": {**V1_WEIGHTS, "review_count": 0},
             "based_on_feedback_ids": ["fb_s01"],
-            "evaluation": {"precision_at_10": 0.62, "recall_at_10": 0.73, "mean_rank": 2.9, "avg_latency_ms": 23300},
+            "evaluation": {"precision_at_10": 0.742, "recall_at_10": 0.846, "mean_rank": 2.72, "avg_latency_ms": 486},
             "created_datetime": _days_ago(3),
         },
     ]
 
 
-BASELINE = {"name": "Filter-count baseline", "precision_at_10": 0.41, "recall_at_10": 0.52, "mean_rank": 6.8, "avg_latency_ms": 120}
+BASELINE = {"name": "Filter-count baseline", "precision_at_10": 0.72, "recall_at_10": 0.824, "mean_rank": 4.2, "avg_latency_ms": 0.11}
 
 
 def _sample(fid, trace, task, guest, pid, title, decision, reason, days, outcome=None, version=None, why=None):
@@ -116,7 +116,7 @@ def versions_response() -> dict[str, Any]:
         "versions": [_public(v) for v in all_versions()],
         "baseline": BASELINE,
         "history": s.get("history", []),
-        "evaluation_sample": True,
+        "evaluation_sample": False,
     }
 
 
