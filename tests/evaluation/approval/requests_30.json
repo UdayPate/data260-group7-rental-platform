@@ -1,0 +1,152 @@
+[
+ {
+  "request_id": "a01",
+  "purpose": "business",
+  "text": "3 nights in San Jose for 1, under $200, wifi, workspace"
+ },
+ {
+  "request_id": "a02",
+  "purpose": "business",
+  "text": "2 nights in Sunnyvale for 1, under $180, wifi, workspace, rating at least 4.5"
+ },
+ {
+  "request_id": "a03",
+  "purpose": "business",
+  "text": "Business trip: 2027-02-08 to 2027-02-11 in Mountain View for 1, under $230, wifi, desk"
+ },
+ {
+  "request_id": "a04",
+  "purpose": "business",
+  "text": "4 nights in San Jose for 2, under $250, wifi, workspace, parking"
+ },
+ {
+  "request_id": "a05",
+  "purpose": "business",
+  "text": "2 nights in Mountain View for 1, under $200, wifi, rating at least 4.6"
+ },
+ {
+  "request_id": "a06",
+  "purpose": "business",
+  "text": "3 nights in Sunnyvale for 2, under $220, wifi, workspace, kitchen"
+ },
+ {
+  "request_id": "a07",
+  "purpose": "business",
+  "text": "5 nights in San Jose for 1, under $170, wifi, desk, air conditioning"
+ },
+ {
+  "request_id": "a08",
+  "purpose": "business",
+  "text": "2 nights in Sunnyvale for 1, under $160, wifi, parking"
+ },
+ {
+  "request_id": "a09",
+  "purpose": "family",
+  "text": "Family holiday: 2027-07-05 to 2027-07-10 in San Jose for 4, under $260, kitchen, parking"
+ },
+ {
+  "request_id": "a10",
+  "purpose": "family",
+  "text": "4 nights in Sunnyvale for 4, under $260, kitchen, washer"
+ },
+ {
+  "request_id": "a11",
+  "purpose": "family",
+  "text": "3 nights in Mountain View for 4, under $300, kitchen, parking, house"
+ },
+ {
+  "request_id": "a12",
+  "purpose": "family",
+  "text": "5 nights in San Jose for 5, under $350, kitchen, parking"
+ },
+ {
+  "request_id": "a13",
+  "purpose": "family",
+  "text": "3 nights in Sunnyvale for 5, under $320, kitchen, washer, dryer"
+ },
+ {
+  "request_id": "a14",
+  "purpose": "family",
+  "text": "2 nights in Mountain View for 6, under $360, kitchen, parking"
+ },
+ {
+  "request_id": "a15",
+  "purpose": "family",
+  "text": "4 nights in San Jose for 4, under $250, kitchen, washer, rating at least 4.5"
+ },
+ {
+  "request_id": "a16",
+  "purpose": "family",
+  "text": "3 nights in Mountain View for 4, under $280, kitchen, townhouse"
+ },
+ {
+  "request_id": "a17",
+  "purpose": "student",
+  "text": "2 nights in San Jose for 1, under $150, wifi"
+ },
+ {
+  "request_id": "a18",
+  "purpose": "student",
+  "text": "3 nights in Sunnyvale for 1, under $130, wifi, kitchen"
+ },
+ {
+  "request_id": "a19",
+  "purpose": "student",
+  "text": "2 nights in Mountain View for 2, under $160, wifi"
+ },
+ {
+  "request_id": "a20",
+  "purpose": "student",
+  "text": "2 nights in San Jose for 2, under $170, wifi, kitchen"
+ },
+ {
+  "request_id": "a21",
+  "purpose": "student",
+  "text": "4 nights in Sunnyvale for 2, under $160, wifi, parking"
+ },
+ {
+  "request_id": "a22",
+  "purpose": "student",
+  "text": "2 nights in Mountain View for 1, under $120, wifi, kitchen"
+ },
+ {
+  "request_id": "a23",
+  "purpose": "student",
+  "text": "3 nights in San Jose for 2, under $160, wifi, rating at least 4.3"
+ },
+ {
+  "request_id": "a24",
+  "purpose": "long_stay",
+  "text": "Long stay from 2027-04-05 to 2027-04-26 in San Jose for 2, under $220, kitchen, washer, wifi"
+ },
+ {
+  "request_id": "a25",
+  "purpose": "long_stay",
+  "text": "Long stay from 2027-05-03 to 2027-05-31 in Sunnyvale for 1, under $200, kitchen, washer, workspace"
+ },
+ {
+  "request_id": "a26",
+  "purpose": "long_stay",
+  "text": "Long stay from 2027-06-07 to 2027-06-28 in Mountain View for 2, under $240, kitchen, washer"
+ },
+ {
+  "request_id": "a27",
+  "purpose": "long_stay",
+  "text": "Long stay from 2027-08-02 to 2027-08-23 in San Jose for 4, under $260, kitchen, washer, parking"
+ },
+ {
+  "request_id": "a28",
+  "purpose": "long_stay",
+  "text": "Long stay from 2027-09-06 to 2027-10-04 in Sunnyvale for 2, under $230, kitchen, wifi"
+ },
+ {
+  "request_id": "a29",
+  "purpose": "long_stay",
+  "text": "Long stay from 2027-10-04 to 2027-10-25 in Mountain View for 1, under $180, kitchen, wifi, rating at least 4.5"
+ },
+ {
+  "request_id": "a30",
+  "purpose": "long_stay",
+  "text": "Long stay from 2027-11-01 to 2027-11-22 in San Jose for 3, under $260, kitchen, washer, workspace"
+ }
+]

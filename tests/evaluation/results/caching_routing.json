@@ -1,0 +1,192 @@
+{
+ "workload": {
+  "requests": 175,
+  "seed": 260,
+  "mix": {
+   "original": 50,
+   "paraphrase": 50,
+   "repeat": 25,
+   "near_miss": 25,
+   "free_form": 25
+  }
+ },
+ "cache_off": {
+  "requests": 175,
+  "cache_hits": 0,
+  "hit_rate": 0.0,
+  "wrong_reuse": 0,
+  "model_calls": 175,
+  "routing_all_requests": {
+   "small": 150,
+   "frontier": 25
+  },
+  "routing_model_calls": {
+   "small": 150,
+   "frontier": 25
+  },
+  "routing_by_kind": {
+   "original": {
+    "small": 50
+   },
+   "paraphrase": {
+    "small": 50
+   },
+   "repeat": {
+    "small": 25
+   },
+   "near_miss": {
+    "small": 25
+   },
+   "free_form": {
+    "frontier": 25
+   }
+  },
+  "by_kind": {
+   "original": {
+    "requests": 50,
+    "hits": 0,
+    "wrong_reuse": 0
+   },
+   "paraphrase": {
+    "requests": 50,
+    "hits": 0,
+    "wrong_reuse": 0
+   },
+   "repeat": {
+    "requests": 25,
+    "hits": 0,
+    "wrong_reuse": 0
+   },
+   "near_miss": {
+    "requests": 25,
+    "hits": 0,
+    "wrong_reuse": 0
+   },
+   "free_form": {
+    "requests": 25,
+    "hits": 0,
+    "wrong_reuse": 0
+   }
+  },
+  "cost_units": 0.09821
+ },
+ "cache_on": {
+  "requests": 175,
+  "cache_hits": 26,
+  "hit_rate": 0.149,
+  "wrong_reuse": 0,
+  "model_calls": 149,
+  "routing_all_requests": {
+   "small": 150,
+   "frontier": 25
+  },
+  "routing_model_calls": {
+   "small": 124,
+   "frontier": 25
+  },
+  "routing_by_kind": {
+   "original": {
+    "small": 50
+   },
+   "paraphrase": {
+    "small": 50
+   },
+   "repeat": {
+    "small": 25
+   },
+   "near_miss": {
+    "small": 25
+   },
+   "free_form": {
+    "frontier": 25
+   }
+  },
+  "by_kind": {
+   "original": {
+    "requests": 50,
+    "hits": 0,
+    "wrong_reuse": 0
+   },
+   "paraphrase": {
+    "requests": 50,
+    "hits": 1,
+    "wrong_reuse": 0
+   },
+   "repeat": {
+    "requests": 25,
+    "hits": 25,
+    "wrong_reuse": 0
+   },
+   "near_miss": {
+    "requests": 25,
+    "hits": 0,
+    "wrong_reuse": 0
+   },
+   "free_form": {
+    "requests": 25,
+    "hits": 0,
+    "wrong_reuse": 0
+   }
+  },
+  "cost_units": 0.09181
+ },
+ "cost": {
+  "all_frontier_no_cache": 0.43159,
+  "routed_no_cache": 0.09821,
+  "routed_with_cache": 0.09181,
+  "saving_routing_pct": 77.2,
+  "saving_routing_and_cache_pct": 78.7,
+  "model_call_reduction_pct": 14.9,
+  "assumptions": "tokens = prompt characters / 4 + 80 output tokens; units from llm.COST_PER_1K (small 0.001, frontier 0.01 per 1K tokens)"
+ },
+ "threshold_sweep": [
+  {
+   "threshold": 0.95,
+   "hits": 26,
+   "paraphrase_hits": 1,
+   "near_miss_hits": 0,
+   "wrong_reuse": 0,
+   "model_calls": 149
+  },
+  {
+   "threshold": 0.9,
+   "hits": 32,
+   "paraphrase_hits": 7,
+   "near_miss_hits": 0,
+   "wrong_reuse": 0,
+   "model_calls": 143
+  },
+  {
+   "threshold": 0.85,
+   "hits": 43,
+   "paraphrase_hits": 14,
+   "near_miss_hits": 4,
+   "wrong_reuse": 4,
+   "model_calls": 132
+  },
+  {
+   "threshold": 0.8,
+   "hits": 62,
+   "paraphrase_hits": 26,
+   "near_miss_hits": 11,
+   "wrong_reuse": 11,
+   "model_calls": 113
+  },
+  {
+   "threshold": 0.75,
+   "hits": 77,
+   "paraphrase_hits": 38,
+   "near_miss_hits": 14,
+   "wrong_reuse": 14,
+   "model_calls": 98
+  },
+  {
+   "threshold": 0.7,
+   "hits": 86,
+   "paraphrase_hits": 46,
+   "near_miss_hits": 14,
+   "wrong_reuse": 15,
+   "model_calls": 89
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+# Slide 5 configuration B+S+K+Other  plus the Redis search cache with versioned invalidation (our extra optimisation)
+# Use with perf-db.yml:  python tests/performance/run_perf.py config bsko
+x-ai: &ai
+  SEMANTIC_CACHE: "on"
+
+services:
+  booking-service:  { environment: { USE_KAFKA: "on" } }
+  property-service: { environment: { SEARCH_CACHE: "on" } }
+  ai-service:       { environment: *ai }
+  ai-chair:         { environment: *ai }
+  ai-parser:        { environment: *ai }
+  ai-matcher:       { environment: *ai }
+  ai-risk:          { environment: *ai }
+  ai-fairness:      { environment: *ai }
+  ai-explanation:   { environment: *ai }

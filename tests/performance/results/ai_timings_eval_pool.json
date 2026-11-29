@@ -1,0 +1,214 @@
+{
+ "listings": "xenia_eval (240)",
+ "debates": 30,
+ "task_status": {
+  "waiting_for_approval": 30
+ },
+ "summary": {
+  "first_agent_update_ms": {
+   "n": 30,
+   "mean": 840.9,
+   "p95": 1274.0,
+   "max": 1384.0
+  },
+  "challenge_ms": {
+   "n": 30,
+   "mean": 919.8,
+   "p95": 1359.0,
+   "max": 1449.0
+  },
+  "verdict_ms": {
+   "n": 30,
+   "mean": 1584.3,
+   "p95": 1938.0,
+   "max": 2160.0
+  },
+  "websocket_delivery_ms": {
+   "n": 1116,
+   "mean": 114.1,
+   "p95": 202.0
+  }
+ },
+ "rows": [
+  {
+   "task_id": "task_1991",
+   "first_agent_update_ms": 1384.0,
+   "challenge_ms": 1449.0,
+   "verdict_ms": 1938.0
+  },
+  {
+   "task_id": "task_1993",
+   "first_agent_update_ms": 993.0,
+   "challenge_ms": 1062.0,
+   "verdict_ms": 1849.0
+  },
+  {
+   "task_id": "task_1992",
+   "first_agent_update_ms": 1190.0,
+   "challenge_ms": 1254.0,
+   "verdict_ms": 1893.0
+  },
+  {
+   "task_id": "task_1995",
+   "first_agent_update_ms": 1074.0,
+   "challenge_ms": 1156.0,
+   "verdict_ms": 1865.0
+  },
+  {
+   "task_id": "task_1994",
+   "first_agent_update_ms": 1274.0,
+   "challenge_ms": 1348.0,
+   "verdict_ms": 1908.0
+  },
+  {
+   "task_id": "task_1996",
+   "first_agent_update_ms": 262.0,
+   "challenge_ms": 331.0,
+   "verdict_ms": 1476.0
+  },
+  {
+   "task_id": "task_1997",
+   "first_agent_update_ms": 410.0,
+   "challenge_ms": 490.0,
+   "verdict_ms": 1663.0
+  },
+  {
+   "task_id": "task_1998",
+   "first_agent_update_ms": 750.0,
+   "challenge_ms": 836.0,
+   "verdict_ms": 1847.0
+  },
+  {
+   "task_id": "task_1999",
+   "first_agent_update_ms": 1012.0,
+   "challenge_ms": 1131.0,
+   "verdict_ms": 1910.0
+  },
+  {
+   "task_id": "task_2000",
+   "first_agent_update_ms": 1186.0,
+   "challenge_ms": 1317.0,
+   "verdict_ms": 1936.0
+  },
+  {
+   "task_id": "task_2001",
+   "first_agent_update_ms": 664.0,
+   "challenge_ms": 727.0,
+   "verdict_ms": 1309.0
+  },
+  {
+   "task_id": "task_2002",
+   "first_agent_update_ms": 593.0,
+   "challenge_ms": 656.0,
+   "verdict_ms": 1367.0
+  },
+  {
+   "task_id": "task_2003",
+   "first_agent_update_ms": 674.0,
+   "challenge_ms": 744.0,
+   "verdict_ms": 1369.0
+  },
+  {
+   "task_id": "task_2005",
+   "first_agent_update_ms": 767.0,
+   "challenge_ms": 856.0,
+   "verdict_ms": 1373.0
+  },
+  {
+   "task_id": "task_2004",
+   "first_agent_update_ms": 890.0,
+   "challenge_ms": 972.0,
+   "verdict_ms": 1457.0
+  },
+  {
+   "task_id": "task_2006",
+   "first_agent_update_ms": 624.0,
+   "challenge_ms": 700.0,
+   "verdict_ms": 1234.0
+  },
+  {
+   "task_id": "task_2007",
+   "first_agent_update_ms": 622.0,
+   "challenge_ms": 688.0,
+   "verdict_ms": 1353.0
+  },
+  {
+   "task_id": "task_2008",
+   "first_agent_update_ms": 714.0,
+   "challenge_ms": 781.0,
+   "verdict_ms": 1324.0
+  },
+  {
+   "task_id": "task_2009",
+   "first_agent_update_ms": 755.0,
+   "challenge_ms": 816.0,
+   "verdict_ms": 1318.0
+  },
+  {
+   "task_id": "task_2010",
+   "first_agent_update_ms": 838.0,
+   "challenge_ms": 907.0,
+   "verdict_ms": 1331.0
+  },
+  {
+   "task_id": "task_2011",
+   "first_agent_update_ms": 665.0,
+   "challenge_ms": 721.0,
+   "verdict_ms": 1073.0
+  },
+  {
+   "task_id": "task_2012",
+   "first_agent_update_ms": 549.0,
+   "challenge_ms": 603.0,
+   "verdict_ms": 1059.0
+  },
+  {
+   "task_id": "task_2013",
+   "first_agent_update_ms": 445.0,
+   "challenge_ms": 498.0,
+   "verdict_ms": 1124.0
+  },
+  {
+   "task_id": "task_2014",
+   "first_agent_update_ms": 526.0,
+   "challenge_ms": 600.0,
+   "verdict_ms": 1295.0
+  },
+  {
+   "task_id": "task_2015",
+   "first_agent_update_ms": 737.0,
+   "challenge_ms": 808.0,
+   "verdict_ms": 1771.0
+  },
+  {
+   "task_id": "task_2016",
+   "first_agent_update_ms": 881.0,
+   "challenge_ms": 1015.0,
+   "verdict_ms": 1834.0
+  },
+  {
+   "task_id": "task_2017",
+   "first_agent_update_ms": 1261.0,
+   "challenge_ms": 1359.0,
+   "verdict_ms": 2070.0
+  },
+  {
+   "task_id": "task_2018",
+   "first_agent_update_ms": 1315.0,
+   "challenge_ms": 1408.0,
+   "verdict_ms": 2160.0
+  },
+  {
+   "task_id": "task_2019",
+   "first_agent_update_ms": 1151.0,
+   "challenge_ms": 1244.0,
+   "verdict_ms": 1925.0
+  },
+  {
+   "task_id": "task_2020",
+   "first_agent_update_ms": 1022.0,
+   "challenge_ms": 1116.0,
+   "verdict_ms": 1497.0
+  }
+ ]
+}

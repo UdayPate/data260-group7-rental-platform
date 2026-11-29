@@ -1,0 +1,23 @@
+{
+ "partitions": 3,
+ "runs": [
+  {
+   "workers": 1,
+   "requests": 600,
+   "drain_seconds": 19.4,
+   "per_second": 30.9
+  },
+  {
+   "workers": 2,
+   "requests": 600,
+   "drain_seconds": 18.0,
+   "per_second": 33.3
+  },
+  {
+   "workers": 3,
+   "requests": 600,
+   "drain_seconds": 13.9,
+   "per_second": 43.2
+  }
+ ]
+}

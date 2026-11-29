@@ -1,0 +1,13 @@
+# The AI services with the semantic cache off (docs/reports/caching-routing.md, live comparison).
+#   docker compose -f docker-compose.yml -f tests/performance/configs/semantic-cache-off.yml up -d
+x-ai: &ai
+  SEMANTIC_CACHE: "off"
+
+services:
+  ai-service:     { environment: *ai }
+  ai-chair:       { environment: *ai }
+  ai-parser:      { environment: *ai }
+  ai-matcher:     { environment: *ai }
+  ai-risk:        { environment: *ai }
+  ai-fairness:    { environment: *ai }
+  ai-explanation: { environment: *ai }

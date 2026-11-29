@@ -1,0 +1,207 @@
+{
+ "debates": 30,
+ "summary": {
+  "first_agent_update_ms": {
+   "n": 9,
+   "mean": 8218.9,
+   "p95": 9110.0
+  },
+  "challenge_ms": {
+   "n": 7,
+   "mean": 10761.4,
+   "p95": 10534.0
+  },
+  "verdict_ms": {
+   "n": 9,
+   "mean": 23979.0,
+   "p95": 26386.0
+  },
+  "websocket_delivery_ms": {
+   "n": 615,
+   "mean": 103.2,
+   "p95": 204.4
+  }
+ },
+ "rows": [
+  {
+   "task_id": "task_1962",
+   "first_agent_update_ms": null,
+   "challenge_ms": null,
+   "verdict_ms": null
+  },
+  {
+   "task_id": "task_1965",
+   "first_agent_update_ms": null,
+   "challenge_ms": null,
+   "verdict_ms": null
+  },
+  {
+   "task_id": "task_1964",
+   "first_agent_update_ms": null,
+   "challenge_ms": null,
+   "verdict_ms": null
+  },
+  {
+   "task_id": "task_1963",
+   "first_agent_update_ms": 8957.0,
+   "challenge_ms": 10259.0,
+   "verdict_ms": 24653.0
+  },
+  {
+   "task_id": "task_1961",
+   "first_agent_update_ms": null,
+   "challenge_ms": null,
+   "verdict_ms": null
+  },
+  {
+   "task_id": "task_1966",
+   "first_agent_update_ms": null,
+   "challenge_ms": null,
+   "verdict_ms": null
+  },
+  {
+   "task_id": "task_1967",
+   "first_agent_update_ms": 7802.0,
+   "challenge_ms": 10533.0,
+   "verdict_ms": 26386.0
+  },
+  {
+   "task_id": "task_1968",
+   "first_agent_update_ms": null,
+   "challenge_ms": null,
+   "verdict_ms": null
+  },
+  {
+   "task_id": "task_1969",
+   "first_agent_update_ms": null,
+   "challenge_ms": null,
+   "verdict_ms": null
+  },
+  {
+   "task_id": "task_1970",
+   "first_agent_update_ms": null,
+   "challenge_ms": null,
+   "verdict_ms": null
+  },
+  {
+   "task_id": "task_1971",
+   "first_agent_update_ms": 10235.0,
+   "challenge_ms": null,
+   "verdict_ms": 23749.0
+  },
+  {
+   "task_id": "task_1972",
+   "first_agent_update_ms": null,
+   "challenge_ms": null,
+   "verdict_ms": null
+  },
+  {
+   "task_id": "task_1973",
+   "first_agent_update_ms": 8142.0,
+   "challenge_ms": 10463.0,
+   "verdict_ms": 23870.0
+  },
+  {
+   "task_id": "task_1974",
+   "first_agent_update_ms": null,
+   "challenge_ms": null,
+   "verdict_ms": null
+  },
+  {
+   "task_id": "task_1975",
+   "first_agent_update_ms": null,
+   "challenge_ms": null,
+   "verdict_ms": null
+  },
+  {
+   "task_id": "task_1976",
+   "first_agent_update_ms": null,
+   "challenge_ms": null,
+   "verdict_ms": null
+  },
+  {
+   "task_id": "task_1977",
+   "first_agent_update_ms": null,
+   "challenge_ms": null,
+   "verdict_ms": null
+  },
+  {
+   "task_id": "task_1978",
+   "first_agent_update_ms": 6950.0,
+   "challenge_ms": 10412.0,
+   "verdict_ms": 23072.0
+  },
+  {
+   "task_id": "task_1979",
+   "first_agent_update_ms": 7157.0,
+   "challenge_ms": 10534.0,
+   "verdict_ms": 21140.0
+  },
+  {
+   "task_id": "task_1980",
+   "first_agent_update_ms": 9110.0,
+   "challenge_ms": 12929.0,
+   "verdict_ms": 28671.0
+  },
+  {
+   "task_id": "task_1981",
+   "first_agent_update_ms": null,
+   "challenge_ms": null,
+   "verdict_ms": null
+  },
+  {
+   "task_id": "task_1982",
+   "first_agent_update_ms": null,
+   "challenge_ms": null,
+   "verdict_ms": null
+  },
+  {
+   "task_id": "task_1983",
+   "first_agent_update_ms": null,
+   "challenge_ms": null,
+   "verdict_ms": null
+  },
+  {
+   "task_id": "task_1984",
+   "first_agent_update_ms": null,
+   "challenge_ms": null,
+   "verdict_ms": null
+  },
+  {
+   "task_id": "task_1985",
+   "first_agent_update_ms": null,
+   "challenge_ms": null,
+   "verdict_ms": null
+  },
+  {
+   "task_id": "task_1986",
+   "first_agent_update_ms": 7088.0,
+   "challenge_ms": 10200.0,
+   "verdict_ms": 25645.0
+  },
+  {
+   "task_id": "task_1987",
+   "first_agent_update_ms": null,
+   "challenge_ms": null,
+   "verdict_ms": null
+  },
+  {
+   "task_id": "task_1988",
+   "first_agent_update_ms": null,
+   "challenge_ms": null,
+   "verdict_ms": null
+  },
+  {
+   "task_id": "task_1989",
+   "first_agent_update_ms": null,
+   "challenge_ms": null,
+   "verdict_ms": null
+  },
+  {
+   "task_id": "task_1990",
+   "first_agent_update_ms": 8529.0,
+   "challenge_ms": null,
+   "verdict_ms": 18625.0
+  }
+ ]
+}

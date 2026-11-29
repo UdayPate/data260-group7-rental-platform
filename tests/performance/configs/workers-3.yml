@@ -1,0 +1,25 @@
+# Kafka scaling (spec 9): two more booking workers in the SAME consumer group (booking-workers), so Kafka
+# splits booking.requested's 3 partitions between them. booking-worker already exists in docker-compose.yml
+# with a fixed container name, so the extra ones are separate services. run_perf.py kafka-scaling starts 1, 2 or 3.
+x-worker: &worker
+  image: xenia/booking-service
+  pull_policy: never
+  restart: "no"
+  volumes:
+    - ./.secrets:/run/secrets/xenia:ro
+  command: ["python", "-m", "booking_service.worker"]
+  environment:
+    KAFKA_BOOTSTRAP: kafka:19092
+    MYSQL_HOST: mysql
+    MYSQL_PORT: "3306"
+    MYSQL_USER: xenia
+    MYSQL_PASSWORD: xenia
+    MYSQL_DATABASE: xenia_perf
+    MONGO_URL: mongodb://mongo:27017
+    MONGO_DATABASE: xenia_perf
+    REDIS_URL: redis://redis:6379/1
+  profiles: ["scaling"]
+
+services:
+  booking-worker-2: { <<: *worker, container_name: xenia-booking-worker-2 }
+  booking-worker-3: { <<: *worker, container_name: xenia-booking-worker-3 }

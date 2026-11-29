@@ -1,0 +1,19 @@
+# AI timings at the designed data size (used only by: run_perf.py ai-timings with AI_POOL=eval).
+# The agents load every listing for every debate (ai_service/listings.py: "30 listings in the demo, 200 in
+# the evaluation pool"). Against xenia_perf's 10,000 listings they need about 8 s per opinion, the round-0
+# deadline, and most debates time out. This file points ONLY the AI agents' MySQL reads at the 240-listing
+# evaluation pool (xenia_eval, tests/evaluation/make_pool.py). Their tasks and debates still go to MongoDB
+# xenia_perf, so run_perf.py finds them. Same images, same code: settings only.
+x-ai-pool: &ai-pool
+  MYSQL_DATABASE: xenia_eval
+  MONGO_DATABASE: xenia_perf
+  REDIS_URL: redis://redis:6379/1
+
+services:
+  ai-service:     { environment: *ai-pool }
+  ai-chair:       { environment: *ai-pool }
+  ai-parser:      { environment: *ai-pool }
+  ai-matcher:     { environment: *ai-pool }
+  ai-risk:        { environment: *ai-pool }
+  ai-fairness:    { environment: *ai-pool }
+  ai-explanation: { environment: *ai-pool }

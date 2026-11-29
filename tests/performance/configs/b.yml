@@ -1,0 +1,15 @@
+# Slide 5 configuration B  baseline: no Kafka (synchronous booking), no Redis search cache, no semantic cache
+# Use with perf-db.yml:  python tests/performance/run_perf.py config b
+x-ai: &ai
+  SEMANTIC_CACHE: "off"
+
+services:
+  booking-service:  { environment: { USE_KAFKA: "off" } }
+  property-service: { environment: { SEARCH_CACHE: "off" } }
+  ai-service:       { environment: *ai }
+  ai-chair:         { environment: *ai }
+  ai-parser:        { environment: *ai }
+  ai-matcher:       { environment: *ai }
+  ai-risk:          { environment: *ai }
+  ai-fairness:      { environment: *ai }
+  ai-explanation:   { environment: *ai }

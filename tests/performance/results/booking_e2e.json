@@ -1,0 +1,12 @@
+{
+ "reservations": 3136,
+ "pending": 3122,
+ "failed_or_other": 14,
+ "processing_to_decided_ms": {
+  "mean": 41986.6,
+  "p50": 43877.0,
+  "p95": 68014.0,
+  "p99": 69243.0,
+  "max": 69365.0
+ }
+}

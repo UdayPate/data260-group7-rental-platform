@@ -1,0 +1,11 @@
+{
+ "requests_while_worker_stopped": 200,
+ "processing_while_stopped": 200,
+ "seconds_to_drain_after_restart_including_5s_mysql_pause": 4.2,
+ "decided_exactly_once": 200,
+ "decided_more_than_once": 0,
+ "still_processing": 0,
+ "worker_log_retry_lines": 0,
+ "dead_letters_added": 0,
+ "nights_held_twice": 0
+}

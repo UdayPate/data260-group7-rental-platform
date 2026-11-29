@@ -1,0 +1,38 @@
+{
+ "mysql_indexed": {
+  "memory_before": {
+   "docker_stats": [
+    "xenia-mysql 532.1MiB / 7.603GiB",
+    "xenia-redis 18.46MiB / 7.603GiB"
+   ],
+   "redis_used_memory": "1.13M",
+   "redis_db1_keys": "0"
+  },
+  "memory_after": {
+   "docker_stats": [
+    "xenia-mysql 533.3MiB / 7.603GiB",
+    "xenia-redis 18.43MiB / 7.603GiB"
+   ],
+   "redis_used_memory": "1.18M",
+   "redis_db1_keys": "0"
+  }
+ },
+ "redis_cached": {
+  "memory_before": {
+   "docker_stats": [
+    "xenia-mysql 532.8MiB / 7.603GiB",
+    "xenia-redis 18.24MiB / 7.603GiB"
+   ],
+   "redis_used_memory": "1.18M",
+   "redis_db1_keys": "0"
+  },
+  "memory_after": {
+   "docker_stats": [
+    "xenia-mysql 533.7MiB / 7.603GiB",
+    "xenia-redis 25.12MiB / 7.603GiB"
+   ],
+   "redis_used_memory": "7.56M",
+   "redis_db1_keys": "891"
+  }
+ }
+}

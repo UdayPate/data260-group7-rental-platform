@@ -1,0 +1,17 @@
+{
+ "database": "xenia_perf",
+ "rows": {
+  "properties": 10030,
+  "hosts": 308,
+  "guests": 2012,
+  "reservations": 12064,
+  "availability_nights": 16520
+ },
+ "total_rows": 40934,
+ "machine": {
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "cpu_count": 8,
+  "docker": "8 CPUs, 8163856384 bytes for Docker"
+ }
+}

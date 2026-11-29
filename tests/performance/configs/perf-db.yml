@@ -1,0 +1,23 @@
+# Load tests run on their OWN data, so the demo stays as it is (Uday: never reset the demo data).
+#   MySQL  xenia_perf  : schema + the demo seed (logins) + 10,000 generated listings (run_perf.py setup)
+#   MongoDB xenia_perf : AI debates and analytics events from the load tests
+#   Redis  database 1  : the search cache of the load tests (the demo uses database 0)
+# Always used together with one of b.yml / bs.yml / bsk.yml / bsko.yml. run_perf.py restore switches back.
+x-perf: &perf
+  MYSQL_DATABASE: xenia_perf
+  MONGO_DATABASE: xenia_perf
+  REDIS_URL: redis://redis:6379/1
+
+services:
+  user-service:      { environment: *perf }
+  property-service:  { environment: *perf }
+  booking-service:   { environment: *perf }
+  booking-worker:    { environment: *perf }
+  ai-service:        { environment: *perf }
+  ai-chair:          { environment: *perf }
+  ai-parser:         { environment: *perf }
+  ai-matcher:        { environment: *perf }
+  ai-risk:           { environment: *perf }
+  ai-fairness:       { environment: *perf }
+  ai-explanation:    { environment: *perf }
+  analytics-service: { environment: *perf }

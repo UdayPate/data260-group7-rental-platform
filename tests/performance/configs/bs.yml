@@ -1,0 +1,15 @@
+# Slide 5 configuration B+S  plus the semantic cache (AI request parsing)
+# Use with perf-db.yml:  python tests/performance/run_perf.py config bs
+x-ai: &ai
+  SEMANTIC_CACHE: "on"
+
+services:
+  booking-service:  { environment: { USE_KAFKA: "off" } }
+  property-service: { environment: { SEARCH_CACHE: "off" } }
+  ai-service:       { environment: *ai }
+  ai-chair:         { environment: *ai }
+  ai-parser:        { environment: *ai }
+  ai-matcher:       { environment: *ai }
+  ai-risk:          { environment: *ai }
+  ai-fairness:      { environment: *ai }
+  ai-explanation:   { environment: *ai }

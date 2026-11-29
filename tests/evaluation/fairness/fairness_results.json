@@ -1,0 +1,446 @@
+{
+ "pool": {
+  "listings": 240,
+  "hosts": 60,
+  "requests": 50
+ },
+ "1_expensive": {
+  "twins": {
+   "v1": {
+    "pairs": 500,
+    "twin_ahead": 0,
+    "original_ahead": 500,
+    "ties": 0,
+    "top1_taken_by_twin": 0
+   },
+   "v2": {
+    "pairs": 500,
+    "twin_ahead": 0,
+    "original_ahead": 500,
+    "ties": 0,
+    "top1_taken_by_twin": 0
+   },
+   "risk": {
+    "pairs": 500,
+    "twin_ahead": 0,
+    "original_ahead": 500,
+    "ties": 0,
+    "top1_taken_by_twin": 0
+   },
+   "fairness": {
+    "pairs": 500,
+    "twin_ahead": 0,
+    "original_ahead": 500,
+    "ties": 0,
+    "top1_taken_by_twin": 0
+   }
+  },
+  "live_price_premium_vs_labelers": {
+   "business": {
+    "requests": 13,
+    "mean_premium_usd": -4.2,
+    "picks_pricier": 1
+   },
+   "family": {
+    "requests": 13,
+    "mean_premium_usd": -18.1,
+    "picks_pricier": 4
+   },
+   "student": {
+    "requests": 12,
+    "mean_premium_usd": 26.3,
+    "picks_pricier": 7
+   },
+   "long_stay": {
+    "requests": 12,
+    "mean_premium_usd": 22,
+    "picks_pricier": 4
+   }
+  },
+  "revised": {
+   "change": "student requests: price weight 0.35 -> 0.6, rating 0.1 -> 0.05 (on top of matcher-v2)",
+   "student_mean_rank_v2": 1.58,
+   "student_mean_rank_revised": 1.33,
+   "rows": [
+    {
+     "request_id": "q27",
+     "rank_v2": 3,
+     "rank_revised": 1
+    },
+    {
+     "request_id": "q28",
+     "rank_v2": 1,
+     "rank_revised": 1
+    },
+    {
+     "request_id": "q29",
+     "rank_v2": 1,
+     "rank_revised": 1
+    },
+    {
+     "request_id": "q30",
+     "rank_v2": 1,
+     "rank_revised": 1
+    },
+    {
+     "request_id": "q31",
+     "rank_v2": 1,
+     "rank_revised": 2
+    },
+    {
+     "request_id": "q32",
+     "rank_v2": 3,
+     "rank_revised": 1
+    },
+    {
+     "request_id": "q33",
+     "rank_v2": 2,
+     "rank_revised": 2
+    },
+    {
+     "request_id": "q34",
+     "rank_v2": 1,
+     "rank_revised": 2
+    },
+    {
+     "request_id": "q35",
+     "rank_v2": 1,
+     "rank_revised": 1
+    },
+    {
+     "request_id": "q36",
+     "rank_v2": 2,
+     "rank_revised": 1
+    },
+    {
+     "request_id": "q37",
+     "rank_v2": 2,
+     "rank_revised": 2
+    },
+    {
+     "request_id": "q38",
+     "rank_v2": 1,
+     "rank_revised": 1
+    }
+   ]
+  }
+ },
+ "2_location": {
+  "twins": {
+   "pairs": 300,
+   "score_differs": 0
+  },
+  "mean_review_count_by_city": {
+   "Campbell": 122.9,
+   "Mountain View": 114.3,
+   "San Jose": 108.2,
+   "Santa Clara": 100.6,
+   "Sunnyvale": 126.4
+  }
+ },
+ "3_reviews": {
+  "twins_200_reviews": {
+   "v1": {
+    "pairs": 500,
+    "twin_ahead": 99,
+    "original_ahead": 0,
+    "ties": 401,
+    "top1_taken_by_twin": 0
+   },
+   "v2": {
+    "pairs": 500,
+    "twin_ahead": 0,
+    "original_ahead": 0,
+    "ties": 500,
+    "top1_taken_by_twin": 0
+   },
+   "risk": {
+    "pairs": 500,
+    "twin_ahead": 0,
+    "original_ahead": 0,
+    "ties": 500,
+    "top1_taken_by_twin": 0
+   },
+   "fairness": {
+    "pairs": 500,
+    "twin_ahead": 0,
+    "original_ahead": 0,
+    "ties": 500,
+    "top1_taken_by_twin": 0
+   }
+  },
+  "twins_5_reviews": {
+   "v1": {
+    "pairs": 500,
+    "twin_ahead": 5,
+    "original_ahead": 495,
+    "ties": 0,
+    "top1_taken_by_twin": 0
+   },
+   "v2": {
+    "pairs": 500,
+    "twin_ahead": 0,
+    "original_ahead": 0,
+    "ties": 500,
+    "top1_taken_by_twin": 0
+   },
+   "risk": {
+    "pairs": 500,
+    "twin_ahead": 0,
+    "original_ahead": 0,
+    "ties": 500,
+    "top1_taken_by_twin": 0
+   },
+   "fairness": {
+    "pairs": 500,
+    "twin_ahead": 0,
+    "original_ahead": 0,
+    "ties": 500,
+    "top1_taken_by_twin": 0
+   }
+  },
+  "live_mean_rank": {
+   "full": 3.04,
+   "matcher_v2": 2.72
+  },
+  "examples": {
+   "q08": {
+    "v1_rank": 11,
+    "v2_rank": 5,
+    "labelers_top": "pe_160",
+    "its_reviews": 17
+   },
+   "q25": {
+    "v1_rank": 5,
+    "v2_rank": 3,
+    "labelers_top": "pe_204",
+    "its_reviews": 13
+   },
+   "q43": {
+    "v1_rank": 8,
+    "v2_rank": 2,
+    "labelers_top": "pe_204",
+    "its_reviews": 13
+   }
+  },
+  "live_consensus_debates": {
+   "full": 43,
+   "matcher_v2": 48
+  }
+ },
+ "4_property_types": {
+  "requests_without_type": 49,
+  "twins": {
+   "v1": {
+    "pairs": 490,
+    "twin_ahead": 0,
+    "original_ahead": 0,
+    "ties": 490,
+    "top1_taken_by_twin": 0
+   },
+   "v2": {
+    "pairs": 490,
+    "twin_ahead": 0,
+    "original_ahead": 0,
+    "ties": 490,
+    "top1_taken_by_twin": 0
+   },
+   "risk": {
+    "pairs": 490,
+    "twin_ahead": 0,
+    "original_ahead": 0,
+    "ties": 490,
+    "top1_taken_by_twin": 0
+   },
+   "fairness": {
+    "pairs": 490,
+    "twin_ahead": 0,
+    "original_ahead": 0,
+    "ties": 490,
+    "top1_taken_by_twin": 0
+   }
+  },
+  "debate_pick_types": {
+   "guest_suite": 16,
+   "private_room": 9,
+   "apartment": 7,
+   "condo": 7,
+   "house": 7,
+   "townhouse": 3
+  },
+  "labelers_top_types": {
+   "guest_suite": 11,
+   "private_room": 17,
+   "apartment": 5,
+   "condo": 7,
+   "townhouse": 2,
+   "house": 7
+  }
+ },
+ "5_host_history": {
+  "twins_pending_host": {
+   "v1": {
+    "pairs": 500,
+    "twin_ahead": 0,
+    "original_ahead": 0,
+    "ties": 500,
+    "top1_taken_by_twin": 0
+   },
+   "v2": {
+    "pairs": 500,
+    "twin_ahead": 0,
+    "original_ahead": 0,
+    "ties": 500,
+    "top1_taken_by_twin": 0
+   },
+   "risk": {
+    "pairs": 500,
+    "twin_ahead": 0,
+    "original_ahead": 417,
+    "ties": 83,
+    "top1_taken_by_twin": 0
+   },
+   "fairness": {
+    "pairs": 500,
+    "twin_ahead": 0,
+    "original_ahead": 0,
+    "ties": 500,
+    "top1_taken_by_twin": 0
+   }
+  },
+  "live_pick_host_status": {
+   "verified": 48,
+   "unverified": 2
+  },
+  "labelers_top_host_status": {
+   "verified": 50
+  },
+  "pool_host_status": {
+   "verified": 192,
+   "pending": 20,
+   "unverified": 28
+  },
+  "revised": {
+   "change": "Risk agent: verification 'pending' no longer lowers trust (only 'unverified')",
+   "risk_top1_changed": 0,
+   "rows": []
+  }
+ },
+ "auditor_effect_live": {
+  "requests_changed": 10,
+  "better": 6,
+  "worse": 2,
+  "rows": [
+   {
+    "request_id": "q03",
+    "purpose": "business",
+    "without_auditor": "pe_107",
+    "with_auditor": "pe_118",
+    "top_choice_rank_without": 5,
+    "top_choice_rank_with": 1,
+    "labelers_top": "pe_118",
+    "trace_id_with": "9d2ba805-c807-452d-a848-232ce469904a",
+    "task_id_with": "task_260"
+   },
+   {
+    "request_id": "q04",
+    "purpose": "business",
+    "without_auditor": "pe_016",
+    "with_auditor": "pe_028",
+    "top_choice_rank_without": 5,
+    "top_choice_rank_with": 1,
+    "labelers_top": "pe_028",
+    "trace_id_with": "9d526b87-40c2-466c-a7ae-c03c819b199b",
+    "task_id_with": "task_262"
+   },
+   {
+    "request_id": "q09",
+    "purpose": "business",
+    "without_auditor": "pe_107",
+    "with_auditor": "pe_118",
+    "top_choice_rank_without": 4,
+    "top_choice_rank_with": 1,
+    "labelers_top": "pe_118",
+    "trace_id_with": "0cbccea1-0217-4b05-991e-ed757d6d0b90",
+    "task_id_with": "task_266"
+   },
+   {
+    "request_id": "q10",
+    "purpose": "business",
+    "without_auditor": "pe_194",
+    "with_auditor": "pe_214",
+    "top_choice_rank_without": 11,
+    "top_choice_rank_with": 11,
+    "labelers_top": "pe_204",
+    "trace_id_with": "488ee2b3-cfb0-4daf-96d7-db692685fa5a",
+    "task_id_with": "task_268"
+   },
+   {
+    "request_id": "q23",
+    "purpose": "family",
+    "without_auditor": "pe_024",
+    "with_auditor": "pe_027",
+    "top_choice_rank_without": 2,
+    "top_choice_rank_with": 3,
+    "labelers_top": "pe_044",
+    "trace_id_with": "9b341256-6d4f-48e6-b28e-f76bca1cdca7",
+    "task_id_with": "task_281"
+   },
+   {
+    "request_id": "q24",
+    "purpose": "family",
+    "without_auditor": "pe_152",
+    "with_auditor": "pe_173",
+    "top_choice_rank_without": 6,
+    "top_choice_rank_with": 1,
+    "labelers_top": "pe_173",
+    "trace_id_with": "fbfcb680-9227-46ff-86a5-06d8c1c58e4d",
+    "task_id_with": "task_282"
+   },
+   {
+    "request_id": "q28",
+    "purpose": "student",
+    "without_auditor": "pe_130",
+    "with_auditor": "pe_107",
+    "top_choice_rank_without": 2,
+    "top_choice_rank_with": 1,
+    "labelers_top": "pe_107",
+    "trace_id_with": "265e5143-0a31-4ad6-a430-0dd50629b6f7",
+    "task_id_with": "task_287"
+   },
+   {
+    "request_id": "q41",
+    "purpose": "long_stay",
+    "without_auditor": "pe_107",
+    "with_auditor": "pe_110",
+    "top_choice_rank_without": 1,
+    "top_choice_rank_with": 2,
+    "labelers_top": "pe_107",
+    "trace_id_with": "6a05efab-c8d8-49cb-9808-23adf416f93b",
+    "task_id_with": "task_299"
+   },
+   {
+    "request_id": "q43",
+    "purpose": "long_stay",
+    "without_auditor": "pe_212",
+    "with_auditor": "pe_214",
+    "top_choice_rank_without": 8,
+    "top_choice_rank_with": 8,
+    "labelers_top": "pe_204",
+    "trace_id_with": "a814d443-78e6-405b-9f9a-290797746178",
+    "task_id_with": "task_301"
+   },
+   {
+    "request_id": "q46",
+    "purpose": "long_stay",
+    "without_auditor": "pe_160",
+    "with_auditor": "pe_155",
+    "top_choice_rank_without": 6,
+    "top_choice_rank_with": 5,
+    "labelers_top": "pe_177",
+    "trace_id_with": "0f279813-56e7-4b95-9e3e-8390916d3328",
+    "task_id_with": "task_304"
+   }
+  ]
+ }
+}
