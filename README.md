@@ -40,7 +40,7 @@ the demo accounts). The AI runs without a model key (rule-based parser and templ
 ## Demo accounts
 
 With the frontend's mock data (or a backend seeded with the same data), every account below
-logs in with the password **`demo1234`**. The login page also lists them (only when mocks are on).
+logs in with the password **`demo1234`**. The login page also lists them.
 Each browser tab keeps its own login, so two tabs can be two different users.
 
 | Role | Name | Email | id |
@@ -70,3 +70,116 @@ Each browser tab keeps its own login, so two tabs can be two different users.
 Guests see search, Trips, Messages, the AI Assistant, their Guest dashboard and Profile. Hosts see
 their listings, reservations, messages, reviews and Host dashboard. The admin sees only the
 Platform and AI dashboards. See "Authentication and roles" in `docs/api/data-contract.md`.
+
+## Database schema (MySQL)
+
+Solid lines are enforced foreign keys; dashed lines are references by id across service boundaries (no FK, so each
+service stays independent). `availability_nights` has the primary key `(property_id, night_date)`, which is what makes
+double booking impossible. Full definitions: `infra/mysql/01_schema.sql`.
+
+```mermaid
+erDiagram
+  ACCOUNTS ||..o| GUESTS : "login for"
+  ACCOUNTS ||..o| HOSTS : "login for"
+  HOSTS ||--o{ PROPERTIES : owns
+  GUESTS ||--o{ SAVED_PROPERTIES : saves
+  PROPERTIES ||--o{ SAVED_PROPERTIES : "saved as"
+  PROPERTIES ||--o{ AVAILABILITY_BLOCKS : "date ranges"
+  PROPERTIES ||--o{ AVAILABILITY_NIGHTS : "one row per night"
+  AVAILABILITY_BLOCKS ||..o{ AVAILABILITY_NIGHTS : "expands to"
+  GUESTS ||..o{ RESERVATIONS : makes
+  PROPERTIES ||..o{ RESERVATIONS : "booked as"
+  RESERVATIONS |o..o{ AVAILABILITY_BLOCKS : "holds dates"
+  RESERVATIONS ||..o{ RESERVATION_STATUS_HISTORY : "status changes"
+  RESERVATIONS ||..o{ IDEMPOTENCY_KEYS : "dedupes calls"
+  ACCOUNTS {
+    varchar email PK "case-insensitive"
+    varchar password_hash "bcrypt"
+    enum role "guest, host, admin"
+    varchar user_id UK
+  }
+  GUESTS {
+    varchar guest_id PK
+    varchar first_name
+    varchar email
+    json preferences
+  }
+  HOSTS {
+    varchar host_id PK
+    varchar name
+    enum verification_status
+    int response_rate
+    date host_since
+  }
+  PROPERTIES {
+    varchar property_id PK
+    varchar host_id FK
+    varchar title
+    enum property_type
+    varchar city "indexed"
+    int capacity "check 1 or more"
+    decimal nightly_price "check above 0"
+    json amenities
+    decimal rating
+    int review_count
+    enum status "indexed with price"
+  }
+  SAVED_PROPERTIES {
+    varchar guest_id PK,FK
+    varchar property_id PK,FK
+    datetime saved_datetime
+  }
+  AVAILABILITY_BLOCKS {
+    varchar availability_id PK
+    varchar property_id FK
+    date start_date
+    date end_date "check after start"
+    enum status "available, blocked, booked"
+    enum source "host, booking, system"
+    varchar reservation_id
+  }
+  AVAILABILITY_NIGHTS {
+    varchar property_id PK,FK
+    date night_date PK "stops double booking"
+    varchar availability_id
+  }
+  RESERVATIONS {
+    varchar reservation_id PK
+    char trace_id "indexed"
+    varchar property_id
+    varchar guest_id
+    date check_in
+    date check_out "exclusive"
+    int guest_count
+    decimal total
+    enum status "7 states"
+    enum failure_code "DATE_CONFLICT etc"
+  }
+  RESERVATION_STATUS_HISTORY {
+    bigint history_id PK
+    varchar reservation_id
+    varchar old_status
+    varchar new_status
+    varchar actor_id
+    char trace_id
+  }
+  IDEMPOTENCY_KEYS {
+    varchar idempotency_key PK
+    varchar scope "request, approve, cancel"
+    varchar reservation_id
+  }
+  PROCESSED_EVENTS {
+    varchar consumer_group PK
+    varchar idempotency_key PK
+    varchar event_type
+    char trace_id
+  }
+  ID_COUNTERS {
+    varchar prefix PK "g, h, p, r"
+    bigint next_value
+  }
+```
+
+`processed_events` records which Kafka messages each consumer group has already handled (written in the same
+transaction as the change, so a redelivered message is skipped). `id_counters` hands out readable ids such as `r_065`.
+MongoDB collections (reviews, messages, AI debate events, analytics events and traces) are listed in `infra/mongo/init.js`.
