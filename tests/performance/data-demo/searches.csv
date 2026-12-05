@@ -1,0 +1,201 @@
+location,guest_count,max_price,amenity
+San Jose,4,250,parking
+Mountain View,2,150,parking
+Sunnyvale,3,400,wifi
+San Jose,4,400,air_conditioning
+Mountain View,3,200,air_conditioning
+San Jose,3,200,kitchen
+Mountain View,1,150,kitchen
+Sunnyvale,4,150,air_conditioning
+San Jose,1,250,kitchen
+Sunnyvale,2,300,wifi
+San Jose,2,300,parking
+San Jose,1,200,air_conditioning
+Mountain View,3,150,washer
+San Jose,2,150,kitchen
+San Jose,1,400,wifi
+Mountain View,4,200,kitchen
+San Jose,1,150,kitchen
+Sunnyvale,1,400,wifi
+Sunnyvale,3,400,kitchen
+San Jose,1,300,kitchen
+Sunnyvale,1,400,kitchen
+Mountain View,4,150,wifi
+San Jose,4,400,kitchen
+Sunnyvale,2,400,wifi
+Mountain View,3,200,kitchen
+Sunnyvale,4,150,air_conditioning
+San Jose,4,400,workspace
+Sunnyvale,1,250,wifi
+Sunnyvale,2,300,kitchen
+San Jose,2,400,air_conditioning
+Mountain View,3,400,parking
+Mountain View,3,150,kitchen
+Mountain View,3,250,parking
+Mountain View,2,250,wifi
+Sunnyvale,1,150,washer
+Sunnyvale,3,300,parking
+Sunnyvale,2,400,air_conditioning
+Mountain View,3,200,wifi
+San Jose,4,250,workspace
+San Jose,2,250,kitchen
+Sunnyvale,2,150,wifi
+Mountain View,2,200,wifi
+Sunnyvale,2,150,wifi
+Mountain View,3,200,washer
+San Jose,4,150,parking
+San Jose,2,300,workspace
+San Jose,2,150,air_conditioning
+Sunnyvale,2,150,wifi
+San Jose,3,200,air_conditioning
+Sunnyvale,3,400,kitchen
+Sunnyvale,2,400,workspace
+San Jose,2,150,wifi
+San Jose,4,200,kitchen
+Sunnyvale,1,200,kitchen
+Mountain View,2,200,washer
+San Jose,4,400,workspace
+San Jose,1,200,workspace
+San Jose,4,250,workspace
+Mountain View,1,400,workspace
+San Jose,4,250,workspace
+Sunnyvale,4,150,air_conditioning
+Sunnyvale,4,250,wifi
+Sunnyvale,2,200,wifi
+Mountain View,3,300,wifi
+San Jose,1,400,wifi
+San Jose,2,300,kitchen
+San Jose,4,400,washer
+Mountain View,1,400,workspace
+Mountain View,4,150,air_conditioning
+San Jose,3,400,wifi
+Mountain View,2,150,workspace
+Mountain View,1,150,wifi
+San Jose,4,300,workspace
+Sunnyvale,3,150,air_conditioning
+Mountain View,2,150,parking
+Mountain View,3,300,workspace
+Mountain View,3,300,kitchen
+Mountain View,2,200,washer
+Mountain View,2,200,wifi
+Mountain View,1,150,wifi
+Sunnyvale,1,250,wifi
+Sunnyvale,1,300,air_conditioning
+Sunnyvale,2,250,air_conditioning
+Mountain View,2,150,parking
+Sunnyvale,2,150,washer
+San Jose,4,150,wifi
+Sunnyvale,3,150,parking
+San Jose,2,400,kitchen
+Sunnyvale,1,250,kitchen
+San Jose,1,200,parking
+San Jose,1,250,wifi
+Mountain View,2,300,kitchen
+San Jose,4,250,washer
+Sunnyvale,2,300,washer
+Mountain View,1,250,parking
+San Jose,3,400,workspace
+San Jose,3,300,kitchen
+San Jose,3,150,parking
+Mountain View,2,250,workspace
+Mountain View,2,200,air_conditioning
+San Jose,2,150,parking
+San Jose,4,400,air_conditioning
+Sunnyvale,3,200,air_conditioning
+Sunnyvale,2,150,wifi
+Sunnyvale,4,300,washer
+Mountain View,2,400,workspace
+Mountain View,3,150,parking
+Sunnyvale,2,150,kitchen
+Mountain View,2,150,wifi
+Mountain View,2,200,air_conditioning
+Mountain View,4,300,air_conditioning
+San Jose,3,400,workspace
+Mountain View,4,250,parking
+San Jose,2,250,washer
+Sunnyvale,2,400,kitchen
+Sunnyvale,2,150,parking
+Sunnyvale,1,250,washer
+Sunnyvale,3,150,parking
+San Jose,2,400,washer
+San Jose,2,200,parking
+Mountain View,2,400,wifi
+Sunnyvale,2,250,wifi
+Sunnyvale,2,400,air_conditioning
+Mountain View,3,200,parking
+Mountain View,4,200,washer
+Mountain View,4,200,air_conditioning
+Sunnyvale,3,150,workspace
+Mountain View,2,300,parking
+Mountain View,2,300,washer
+San Jose,2,400,wifi
+Mountain View,4,150,parking
+San Jose,2,300,workspace
+Mountain View,4,150,air_conditioning
+Sunnyvale,2,200,kitchen
+Mountain View,1,400,workspace
+Mountain View,2,250,air_conditioning
+Mountain View,2,250,washer
+Mountain View,1,300,kitchen
+San Jose,3,150,parking
+Mountain View,2,400,air_conditioning
+Mountain View,4,400,washer
+Sunnyvale,2,300,wifi
+San Jose,2,250,washer
+San Jose,2,400,wifi
+Sunnyvale,3,400,parking
+San Jose,2,400,parking
+Sunnyvale,1,200,air_conditioning
+Mountain View,4,300,parking
+Mountain View,2,150,kitchen
+San Jose,1,250,parking
+San Jose,2,150,kitchen
+Sunnyvale,3,250,parking
+Sunnyvale,2,250,workspace
+Mountain View,4,150,kitchen
+Sunnyvale,2,150,wifi
+Mountain View,1,250,air_conditioning
+San Jose,2,250,workspace
+Sunnyvale,1,150,air_conditioning
+San Jose,3,200,wifi
+Mountain View,4,200,workspace
+Sunnyvale,3,250,air_conditioning
+Sunnyvale,2,250,air_conditioning
+Sunnyvale,4,300,wifi
+Mountain View,4,250,parking
+San Jose,2,250,washer
+Sunnyvale,3,150,wifi
+San Jose,2,300,parking
+San Jose,3,250,wifi
+San Jose,4,200,wifi
+Sunnyvale,1,250,washer
+San Jose,1,250,washer
+Mountain View,3,250,kitchen
+Sunnyvale,3,200,workspace
+Mountain View,2,250,air_conditioning
+Mountain View,4,150,workspace
+Sunnyvale,1,200,washer
+Sunnyvale,1,300,workspace
+San Jose,2,150,workspace
+Sunnyvale,2,200,air_conditioning
+San Jose,2,200,parking
+San Jose,2,300,workspace
+Sunnyvale,2,400,washer
+Mountain View,4,400,air_conditioning
+Sunnyvale,3,150,wifi
+San Jose,2,150,washer
+Mountain View,4,400,workspace
+Mountain View,3,300,workspace
+San Jose,1,400,workspace
+Mountain View,2,300,air_conditioning
+Sunnyvale,1,400,air_conditioning
+San Jose,4,200,parking
+Mountain View,2,400,air_conditioning
+San Jose,4,250,parking
+Mountain View,2,250,air_conditioning
+Sunnyvale,2,250,washer
+Mountain View,2,250,wifi
+Sunnyvale,2,250,wifi
+Sunnyvale,3,300,wifi
+San Jose,3,200,washer
+San Jose,3,300,workspace

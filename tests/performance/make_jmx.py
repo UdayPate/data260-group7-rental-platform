@@ -11,6 +11,11 @@ The plan (JMeter 5.6, core elements only, no plugins):
 
 Properties (-J on the command line), defaults in brackets: host [localhost] threads [100] ramp [20] duration [120]
 search_pct [70] booking_pct [20] ai_pct [10] data_dir [tests/performance/data].
+Where each request goes (defaults = each service's own port on localhost, as in every experiment so far):
+protocol [http], user_port [8001] property_port [8002] booking_port [8003] ai_port [8007], and a path prefix per
+service, user_prefix / property_prefix / booking_prefix / ai_prefix [empty]. To go through the app's single entry
+point instead (e.g. the AWS server), load aws.properties, which sets every port to 80 and every prefix to /api/<name>:
+    jmeter -n -t tests/performance/xenia_load.jmx -q tests/performance/aws.properties -Jhost=<public-ip> ...
 """
 from __future__ import annotations
 
@@ -52,7 +57,8 @@ def header(name: str, value: str) -> str:
 </elementProp>"""
 
 
-def sampler(label: str, port: int, path: str, body: str, auth: bool, codes: str) -> str:
+def sampler(label: str, service: str, port: int, path: str, body: str, auth: bool, codes: str) -> str:
+    """One POST to `service` (user, property, booking or ai): its port and path prefix are JMeter properties."""
     children = ""
     if auth:
         children += f"""<HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="bearer">
@@ -79,9 +85,9 @@ def sampler(label: str, port: int, path: str, body: str, auth: bool, codes: str)
     </collectionProp>
   </elementProp>
   <stringProp name="HTTPSampler.domain">${{__P(host,localhost)}}</stringProp>
-  <stringProp name="HTTPSampler.port">{port}</stringProp>
-  <stringProp name="HTTPSampler.protocol">http</stringProp>
-  <stringProp name="HTTPSampler.path">{path}</stringProp>
+  <stringProp name="HTTPSampler.port">${{__P({service}_port,{port})}}</stringProp>
+  <stringProp name="HTTPSampler.protocol">${{__P(protocol,http)}}</stringProp>
+  <stringProp name="HTTPSampler.path">${{__P({service}_prefix,)}}{path}</stringProp>
   <stringProp name="HTTPSampler.method">POST</stringProp>
   <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
   <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
@@ -103,7 +109,7 @@ AI = '{"guest_id":"${guest_id}","request_text":"2 nights in ${location} for ${gu
 
 
 def plan() -> str:
-    login = sampler("login", 8001, "/auth/login", '{"email":"${email}","password":"demo1234"}', False, "200")
+    login = sampler("login", "user", 8001, "/auth/login", '{"email":"${email}","password":"demo1234"}', False, "200")
     login = login.replace("<hashTree>", """<hashTree><JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="token and guest_id">
   <stringProp name="JSONPostProcessor.referenceNames">token;guest_id</stringProp>
   <stringProp name="JSONPostProcessor.jsonPathExprs">$.token;$.user.id</stringProp>
@@ -164,9 +170,9 @@ def plan() -> str:
   <stringProp name="SwitchController.value">${{op}}</stringProp>
 </SwitchController>
 <hashTree>
-{branch("search", sampler("search", 8002, "/properties/search", SEARCH, False, "200"))}
-{branch("booking", sampler("booking", 8003, "/bookings/request", BOOKING, True, "(200|201|202|409)"))}
-{branch("ai", sampler("ai_request", 8007, "/ai/requests", AI, True, "202"))}
+{branch("search", sampler("search", "property", 8002, "/properties/search", SEARCH, False, "200"))}
+{branch("booking", sampler("booking", "booking", 8003, "/bookings/request", BOOKING, True, "(200|201|202|409)"))}
+{branch("ai", sampler("ai_request", "ai", 8007, "/ai/requests", AI, True, "202"))}
 </hashTree>
 </hashTree>
 </hashTree>

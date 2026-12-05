@@ -23,7 +23,9 @@ const RETRY_DELAYS_MS = [1000, 2000, 4000, 8000] // the last one repeats
 
 // ws:// or wss:// URL of the Property Service. An empty base URL means "same server as the page".
 function streamUrl(propertyId: string): string {
-  const httpBase = apiBaseUrls.properties || window.location.origin
+  // A relative base ("/api/...", the Docker build) is on the page's own server, so put that server in front.
+  const base = apiBaseUrls.properties
+  const httpBase = base.startsWith('http') ? base : window.location.origin + base
   const wsBase = httpBase.replace(/^http/, 'ws') // http -> ws, https -> wss
   const url = `${wsBase}/properties/${encodeURIComponent(propertyId)}/availability/stream`
   // Public stream, but a logged-in tab sends its token (in the URL: WebSockets can't send headers).

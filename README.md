@@ -10,16 +10,19 @@ The only thing you need is **Docker Desktop** (running). No Python, Node or WSL 
 | What | Command |
 |---|---|
 | **Start** (first time builds the images, creates the tables, loads the seed data) | `docker compose up -d --build` |
-| Open the app | <http://localhost:5173> (log in with a demo account below) |
+| Open the app | <http://localhost> (or <http://localhost:5173>; log in with a demo account below). Port 80 taken on your machine? Start with `WEB_PORT=8080 docker compose up -d` and open <http://localhost:8080> |
 | See what's running | `docker compose ps` (everything "healthy" or "running"; `jwt-secret` and `kafka-init` exit after their one job) |
 | **Stop** (the data is kept) | `docker compose down` |
 | **Reset the demo data** (back to the seed) | `docker compose down -v`, then `docker compose up -d` |
 | **Spec 13.2 demo** (Kafka consumer stops and recovers) | `docker compose stop booking-worker`, make a booking (it stays "Processing…"), then `docker compose start booking-worker` (it becomes pending, once) |
 | Logs of one service | `docker compose logs -f booking-worker` |
 
-What runs: the frontend (5173), User (8001), Property (8002), Booking (8003) + its Kafka worker, Messaging (8004),
-Review (8005), Analytics (8006), the AI service (8007) + its six agents, and Kafka, MySQL, MongoDB and Redis. Only the
-frontend and the service ports are published, so nothing clashes with a MySQL or Redis already on your machine. There is
+What runs: the frontend (80), User (8001), Property (8002), Booking (8003) + its Kafka worker, Messaging (8004),
+Review (8005), Analytics (8006), the AI service (8007) + its six agents, and Kafka, MySQL, MongoDB and Redis. The
+frontend's nginx is the single entry point: it also passes `/api/user/`, `/api/property/`, `/api/booking/`,
+`/api/messaging/`, `/api/review/`, `/api/analytics/` and `/api/ai/` (WebSockets included) to the services, so the
+browser only talks to port 80 and the same build works on any address. The service ports stay published for local
+tools. MySQL, Kafka, MongoDB and Redis are not published, so nothing clashes with a MySQL or Redis already on your machine. There is
 **no mock data** in this build: every page, dashboard and journey comes from the real services (the login page still lists
 the demo accounts). The AI runs without a model key (rule-based parser and template explanations, no cost).
 
@@ -36,6 +39,8 @@ the demo accounts). The AI runs without a model key (rule-based parser and templ
 - **One stack at a time:** `infra/docker-compose.yml` (only the databases, for running the services in a virtualenv,
   see `services/README.md`) uses the same container names. `docker compose down` one before starting the other.
 - The frontend on its own with mock data still works as before: `cd frontend && npm run dev` (see `frontend/README.md`).
+- **On a server (AWS):** [docs/deploy-aws.md](docs/deploy-aws.md), step by step. Commands for the live demo
+  (Kafka topics, consumer lag, logs, the 13.2 demo): [docs/demo-cheatsheet.md](docs/demo-cheatsheet.md).
 
 ## Demo accounts
 

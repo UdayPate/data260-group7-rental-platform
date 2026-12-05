@@ -79,9 +79,9 @@
     </collectionProp>
   </elementProp>
   <stringProp name="HTTPSampler.domain">${__P(host,localhost)}</stringProp>
-  <stringProp name="HTTPSampler.port">8001</stringProp>
-  <stringProp name="HTTPSampler.protocol">http</stringProp>
-  <stringProp name="HTTPSampler.path">/auth/login</stringProp>
+  <stringProp name="HTTPSampler.port">${__P(user_port,8001)}</stringProp>
+  <stringProp name="HTTPSampler.protocol">${__P(protocol,http)}</stringProp>
+  <stringProp name="HTTPSampler.path">${__P(user_prefix,)}/auth/login</stringProp>
   <stringProp name="HTTPSampler.method">POST</stringProp>
   <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
   <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
@@ -142,9 +142,9 @@ vars.put('idem', UUID.randomUUID().toString())</stringProp>
     </collectionProp>
   </elementProp>
   <stringProp name="HTTPSampler.domain">${__P(host,localhost)}</stringProp>
-  <stringProp name="HTTPSampler.port">8002</stringProp>
-  <stringProp name="HTTPSampler.protocol">http</stringProp>
-  <stringProp name="HTTPSampler.path">/properties/search</stringProp>
+  <stringProp name="HTTPSampler.port">${__P(property_port,8002)}</stringProp>
+  <stringProp name="HTTPSampler.protocol">${__P(protocol,http)}</stringProp>
+  <stringProp name="HTTPSampler.path">${__P(property_prefix,)}/properties/search</stringProp>
   <stringProp name="HTTPSampler.method">POST</stringProp>
   <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
   <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
@@ -172,9 +172,9 @@ vars.put('idem', UUID.randomUUID().toString())</stringProp>
     </collectionProp>
   </elementProp>
   <stringProp name="HTTPSampler.domain">${__P(host,localhost)}</stringProp>
-  <stringProp name="HTTPSampler.port">8003</stringProp>
-  <stringProp name="HTTPSampler.protocol">http</stringProp>
-  <stringProp name="HTTPSampler.path">/bookings/request</stringProp>
+  <stringProp name="HTTPSampler.port">${__P(booking_port,8003)}</stringProp>
+  <stringProp name="HTTPSampler.protocol">${__P(protocol,http)}</stringProp>
+  <stringProp name="HTTPSampler.path">${__P(booking_prefix,)}/bookings/request</stringProp>
   <stringProp name="HTTPSampler.method">POST</stringProp>
   <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
   <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
@@ -208,9 +208,9 @@ vars.put('idem', UUID.randomUUID().toString())</stringProp>
     </collectionProp>
   </elementProp>
   <stringProp name="HTTPSampler.domain">${__P(host,localhost)}</stringProp>
-  <stringProp name="HTTPSampler.port">8007</stringProp>
-  <stringProp name="HTTPSampler.protocol">http</stringProp>
-  <stringProp name="HTTPSampler.path">/ai/requests</stringProp>
+  <stringProp name="HTTPSampler.port">${__P(ai_port,8007)}</stringProp>
+  <stringProp name="HTTPSampler.protocol">${__P(protocol,http)}</stringProp>
+  <stringProp name="HTTPSampler.path">${__P(ai_prefix,)}/ai/requests</stringProp>
   <stringProp name="HTTPSampler.method">POST</stringProp>
   <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
   <boolProp name="HTTPSampler.use_keepalive">true</boolProp>

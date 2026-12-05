@@ -2,15 +2,17 @@
 #
 #   docker compose up -d --build      start everything (first time: builds the images, creates the
 #                                     tables, loads the seed data, makes a JWT secret). Then open
-#                                     http://localhost:5173
+#                                     http://localhost
 #   docker compose down               stop everything (the data is kept)
 #   docker compose down -v            stop AND delete the data; the next "up" starts from the seed
 #   docker compose stop booking-worker / docker compose start booking-worker   (spec 13.2 demo)
 #
-# Only the browser-facing ports are published: 5173 (frontend) and 8001-8007 (the services the
-# browser calls). MySQL, Kafka, MongoDB and Redis stay inside Docker, so nothing clashes with other
-# software on your machine. To reach them from your laptop (evidence scripts, a database client), add
-# the ports file:  docker compose -f docker-compose.yml -f docker-compose.ports.yml up -d
+# Published ports: 80 (and 5173) for the app, whose nginx also passes /api/<service>/ to every
+# service, so the browser needs nothing else. 8001-8007 (the services) stay published for local tools
+# (evidence scripts, JMeter); on a server leave them closed in the firewall (docs/deploy-aws.md).
+# MySQL, Kafka, MongoDB and Redis stay inside Docker, so nothing clashes with other software on your
+# machine. To reach them from your laptop (evidence scripts, a database client), add the ports file:
+#   docker compose -f docker-compose.yml -f docker-compose.ports.yml up -d
 #
 # The infrastructure part is the same as infra/docker-compose.yml (which still works on its own for the
 # "services in a virtualenv" way of running). The two use the same container names (xenia-kafka...),
@@ -338,22 +340,24 @@ services:
   frontend:
     build:
       context: ./frontend
-      args:                          # the browser calls these (published above); no mock data at all
+      args:                          # relative paths: the frontend's nginx passes /api/<name>/ to each service
         VITE_USE_MOCKS: "false"
         VITE_SHOW_DEMO_ACCOUNTS: "true"  # the demo accounts list on the login page (A8a)
-        VITE_USER_API_BASE_URL: http://localhost:8001
-        VITE_PROPERTY_API_BASE_URL: http://localhost:8002
-        VITE_BOOKING_API_BASE_URL: http://localhost:8003
-        VITE_MESSAGING_API_BASE_URL: http://localhost:8004
-        VITE_REVIEW_API_BASE_URL: http://localhost:8005
-        VITE_AI_API_BASE_URL: http://localhost:8007
-        VITE_ANALYTICS_API_BASE_URL: http://localhost:8006
+        VITE_USER_API_BASE_URL: /api/user
+        VITE_PROPERTY_API_BASE_URL: /api/property
+        VITE_BOOKING_API_BASE_URL: /api/booking
+        VITE_MESSAGING_API_BASE_URL: /api/messaging
+        VITE_REVIEW_API_BASE_URL: /api/review
+        VITE_AI_API_BASE_URL: /api/ai
+        VITE_ANALYTICS_API_BASE_URL: /api/analytics
     image: xenia/frontend
     container_name: xenia-frontend
-    ports: ["5173:5173"]
+    # The single entry point (frontend/nginx.conf): http://localhost, or http://<server-ip> on AWS. 5173 still
+    # works too. If port 80 is taken on your machine, start with WEB_PORT=8080 (then http://localhost:8080).
+    ports: ["${WEB_PORT:-80}:80", "5173:80"]
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:5173/"]
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:80/"]
       interval: 10s
       timeout: 5s
       retries: 6

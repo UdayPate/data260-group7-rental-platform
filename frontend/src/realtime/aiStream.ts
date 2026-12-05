@@ -26,7 +26,9 @@ const RETRY_DELAYS_MS = [1000, 2000, 4000, 8000] // then give up
 
 // ws:// or wss:// URL of the AI service. An empty base URL means "same server as the page".
 function streamUrl(taskId: string, afterSeq: number): string {
-  const httpBase = apiBaseUrls.ai || window.location.origin
+  // A relative base ("/api/...", the Docker build) is on the page's own server, so put that server in front.
+  const base = apiBaseUrls.ai
+  const httpBase = base.startsWith('http') ? base : window.location.origin + base
   const wsBase = httpBase.replace(/^http/, 'ws') // http -> ws, https -> wss
   // Browsers can't send headers on a WebSocket, so the login token goes in the URL.
   const token = encodeURIComponent(currentToken() ?? '')
