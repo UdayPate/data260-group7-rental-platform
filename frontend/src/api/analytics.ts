@@ -17,6 +17,7 @@ import type {
 } from '../types/analytics'
 import type { ListResponse } from '../types/api'
 import { get, post } from './client'
+import { newUuid } from './uuid'
 
 const base = apiBaseUrls.analytics
 
@@ -56,7 +57,7 @@ export function trackEvent(
   actorId: string,
   entity: EventEnvelope['entity'],
   payload: Record<string, unknown> = {},
-  traceId: string = crypto.randomUUID(),
+  traceId: string = newUuid(),
 ) {
   // Only logged-in users send events (the ingest endpoint needs a token). A logged-out
   // visitor's page views are simply not counted.
@@ -68,7 +69,7 @@ export function trackEvent(
     actor_id: actorId,
     entity,
     payload,
-    idempotency_key: crypto.randomUUID(),
+    idempotency_key: newUuid(),
   }
   ingestEvent(envelope).catch((err: unknown) => console.warn('[analytics] event not recorded:', eventType, err))
 }

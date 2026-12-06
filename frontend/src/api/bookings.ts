@@ -12,6 +12,7 @@ import type {
   Reservation,
 } from '../types/reservation'
 import { post } from './client'
+import { newUuid } from './uuid'
 
 const base = apiBaseUrls.bookings
 
@@ -27,4 +28,4 @@ export const cancelBooking = (body: CancelBookingRequest) => post<Reservation>(b
 
 // A fresh idempotency key for one user action (e.g. one click on "Request to book").
 // Reuse the same key when retrying that action, so the server doesn't create it twice.
-export const newIdempotencyKey = () => crypto.randomUUID()
+export const newIdempotencyKey = () => newUuid()
