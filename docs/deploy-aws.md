@@ -130,8 +130,15 @@ In your browser go to **`http://<public-ip>`**. Type the `http://` yourself: the
 
 **You should see** the Xenia home page. Click **Log in**: the demo accounts are listed under the form, all with
 password `demo1234` (guest `alex.chen@example.com`, host `maya.ortiz@example.com`, admin `admin@example.com`).
-Check one search, one booking, one Forum debate and the dashboards. Then follow the "Before a demo" note in the
-README so every dashboard has data.
+Check one search, one booking, one Forum debate and the dashboards. Then, on the server:
+
+```bash
+bash scripts/check.sh          # PASS / FAIL for every container, service, Kafka topic and consumer group
+```
+
+To give every dashboard data (a fresh server has no activity yet), run `bash scripts/reset-demo.sh` and type `yes`.
+It deletes and reseeds the data, so only do this before real use. For the demo itself, follow
+[demo-runbook.md](demo-runbook.md).
 
 ---
 
@@ -176,6 +183,10 @@ Run JMeter on your laptop and point it at the server through port 80. The plan t
 properties, so nothing in it needs editing. `tests/performance/aws.properties` sets every request to
 `http://<host>/api/<service>/...`, and `tests/performance/data-demo/` holds logins, listings and searches that
 exist in the server's demo data:
+
+The short way, on a laptop with JMeter installed (`tests/performance/README.md`, "Install JMeter"):
+`bash scripts/run-jmeter-aws.sh <public-ip>`. It prints throughput, average, p95 and error %, and saves an HTML report
+in `tests/performance/results-aws/<timestamp>/`. The same run by hand:
 
 ```bash
 jmeter -n -t tests/performance/xenia_load.jmx -q tests/performance/aws.properties \

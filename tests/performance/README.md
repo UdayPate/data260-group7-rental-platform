@@ -35,7 +35,32 @@ write the machine down: `results/dataset.json` records the OS, CPU count and Doc
 
 Results: raw `.jtl` / `.json` in `results/`, report in `docs/reports/performance.md`, chart in `docs/reports/charts/`.
 
+## Install JMeter
+
+JMeter needs Java. Either way takes about 5 minutes.
+
+- **Windows (for Git Bash or PowerShell):**
+  1. Install Java 21: <https://adoptium.net> → **Temurin 21 (LTS)** → Windows .msi. In the installer, also tick
+     **Set JAVA_HOME** and **Add to PATH**.
+  2. Download **apache-jmeter-5.6.3.zip** from <https://jmeter.apache.org/download_jmeter.cgi> (Binaries) and unzip it
+     to `C:\apache-jmeter-5.6.3`.
+  3. Open a new Git Bash and check: `/c/apache-jmeter-5.6.3/bin/jmeter.bat --version` (prints the JMeter banner).
+     Then either add that `bin` folder to PATH, or run the script with
+     `JMETER=/c/apache-jmeter-5.6.3/bin/jmeter.bat bash scripts/run-jmeter-aws.sh <host>`.
+- **WSL / Ubuntu:**
+
+  ```
+  sudo apt-get install -y openjdk-21-jre-headless
+  curl -fLO https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.tgz
+  tar xzf apache-jmeter-5.6.3.tgz -C ~ && echo 'export PATH="$HOME/apache-jmeter-5.6.3/bin:$PATH"' >> ~/.bashrc
+  source ~/.bashrc && jmeter --version
+  ```
+
 ## Against another address (e.g. the AWS server)
+
+**One command:** `bash scripts/run-jmeter-aws.sh <host>` runs the steps below and writes the summary and an HTML
+report to `tests/performance/results-aws/<timestamp>/` (settings: `THREADS`, `DURATION`, `SEARCH_PCT`,
+`BOOKING_PCT`, `AI_PCT`; see the script's header). By hand:
 
 The plan's host, ports and paths are JMeter properties (defaults: each service's own port on `localhost`, as above).
 `aws.properties` switches every request to the app's single entry point, `http://<host>/api/<service>/...` on

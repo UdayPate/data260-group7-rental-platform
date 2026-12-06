@@ -40,7 +40,14 @@ the demo accounts). The AI runs without a model key (rule-based parser and templ
   see `services/README.md`) uses the same container names. `docker compose down` one before starting the other.
 - The frontend on its own with mock data still works as before: `cd frontend && npm run dev` (see `frontend/README.md`).
 - **On a server (AWS):** [docs/deploy-aws.md](docs/deploy-aws.md), step by step. Commands for the live demo
-  (Kafka topics, consumer lag, logs, the 13.2 demo): [docs/demo-cheatsheet.md](docs/demo-cheatsheet.md).
+  (Kafka topics, consumer lag, logs, the 13.2 demo): [docs/demo-cheatsheet.md](docs/demo-cheatsheet.md). The
+  presenter's script in demo order: [docs/demo-runbook.md](docs/demo-runbook.md).
+- **Helpers** (need only Docker; work on the server, in WSL and in Windows Git Bash):
+  - `bash scripts/check.sh [host]`: PASS / FAIL for every container, every `/api/<service>/health`, the Kafka topics and consumer lag.
+  - `bash scripts/reset-demo.sh`: asks first, then `down -v`, `up -d`, restores the benchmark rows, and makes real
+    warm-up activity (searches, views, a save, a booking watched live, two debates) so every dashboard has data.
+  - `bash scripts/run-jmeter-aws.sh <host>`: the JMeter plan against `http://<host>/api/...`; summary and HTML report in
+    `tests/performance/results-aws/<timestamp>/` (installing JMeter: `tests/performance/README.md`).
 
 ## Demo accounts
 
