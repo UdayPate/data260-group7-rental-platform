@@ -46,8 +46,17 @@ reaches 85% and 100%, and if the forecast goes over.
 9. Click **Launch instance**, then **View all instances**.
 
 **You should see:** the instance `xenia` with **Instance state: Running**, and after 1–2 minutes **Status check:
-3/3 checks passed** (refresh). Click it and copy its **Public IPv4 address** (for example `54.201.10.20`).
-This guide calls it `<public-ip>`.
+3/3 checks passed** (refresh).
+
+**Then attach an Elastic IP (required).** Without one, the address changes every time the server is stopped and
+started, and everyone would need the new address (and new JMeter settings) each time.
+
+1. EC2 → left menu **Network & Security → Elastic IPs** → **Allocate Elastic IP address** → **Allocate**.
+2. Select the new address → **Actions → Associate Elastic IP address** → **Instance:** `xenia` → **Associate**.
+
+**You should see:** EC2 → Instances → `xenia` now shows that address as its **Public IPv4 address** and as its
+**Elastic IP addresses**. This guide calls it `<public-ip>`; it never changes. It costs about $0.005 per hour,
+also while the instance is stopped. **Release** it (Actions → Release) only when the project is over.
 
 ## 3. (Windows only) Fix the key file's permissions
 
@@ -137,7 +146,7 @@ bash scripts/check.sh          # PASS / FAIL for every container, service, Kafka
 ```
 
 To give every dashboard data (a fresh server has no activity yet), run `bash scripts/reset-demo.sh` and type `yes`.
-It deletes and reseeds the data, so only do this before real use. For the demo itself, follow
+It deletes and reseeds the data, so only do this before real use. It is the only safe way to reset. For the demo itself, follow
 [demo-runbook.md](demo-runbook.md).
 
 ---
@@ -146,7 +155,7 @@ It deletes and reseeds the data, so only do this before real use. For the demo i
 
 | What you see | Why | Fix |
 |---|---|---|
-| The page never loads ("took too long to respond") | Port 80 isn't open, or the IP is wrong | EC2 → Instances → `xenia` → **Security** tab → the security group → **Edit inbound rules**: there must be HTTP, port 80, source 0.0.0.0/0. Check the IP: it changes after every stop and start (step 9). Use `http://`, not `https://`. |
+| The page never loads ("took too long to respond") | Port 80 isn't open, or the IP is wrong | EC2 → Instances → `xenia` → **Security** tab → the security group → **Edit inbound rules**: there must be HTTP, port 80, source 0.0.0.0/0. Check you are using the Elastic IP from step 2. Use `http://`, not `https://`. |
 | "This site can't be reached" right after `up` | The frontend isn't up yet | `docker compose ps`: wait until `frontend` is running. |
 | SSH: "Connection timed out" | Your IP changed (new Wi-Fi, campus) | Edit the SSH rule's source to **My IP** again. |
 | SSH: "UNPROTECTED PRIVATE KEY FILE" | Windows key permissions | Step 3. |
@@ -162,10 +171,7 @@ It deletes and reseeds the data, so only do this before real use. For the demo i
 - **Stop** (end of the day): EC2 → Instances → select `xenia` → **Instance state → Stop instance**. Never
   **Terminate**: that deletes the server and its data. The data is kept while stopped.
 - **Start:** **Instance state → Start instance**. The containers start by themselves within about 2 minutes
-  (check with `docker compose ps`). **The public IP changes** after every stop and start: copy the new one.
-  For a fixed address, use an **Elastic IP**: EC2 → **Elastic IPs** → **Allocate Elastic IP address** →
-  **Allocate**, then **Actions → Associate Elastic IP address** → instance `xenia` → **Associate**. It costs about
-  $0.005 per hour (also while the instance is stopped); **Release** it when the project is over.
+  (check with `docker compose ps`). The address stays the same, thanks to the Elastic IP (step 2).
 - **Get the latest code** (after someone pushes):
 
   ```bash
@@ -174,8 +180,9 @@ It deletes and reseeds the data, so only do this before real use. For the demo i
   docker compose up -d --build
   ```
 
-  This rebuilds only what changed and keeps all data. **Never run `docker compose down -v` on the server**: `-v`
-  deletes every database (bookings, debates, dashboards). `docker compose down` without `-v` is safe.
+  This rebuilds only what changed and keeps all data. **Never run `docker compose down -v` by hand.** It deletes
+  all the data (bookings, debates, dashboards). The only safe way to reset is `bash scripts/reset-demo.sh`.
+  `docker compose down` without `-v` is safe.
 
 ## 10. JMeter against the server
 
