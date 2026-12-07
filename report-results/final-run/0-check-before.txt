@@ -1,0 +1,42 @@
+$ date; git log --oneline -1; bash scripts/check.sh   (on the server, before the tests)
+Mon Dec  7 07:36:26 UTC 2026
+144572a Merge pull request #3 from UdayPate/tanya-aws-evidence
+PASS  container ai-chair: running
+PASS  container ai-explanation: running
+PASS  container ai-fairness: running
+PASS  container ai-matcher: running
+PASS  container ai-parser: running
+PASS  container ai-risk: running
+PASS  container ai-service: running (healthy)
+PASS  container analytics-service: running (healthy)
+PASS  container booking-service: running (healthy)
+PASS  container booking-worker: running
+PASS  container frontend: running (healthy)
+PASS  container kafka: running (healthy)
+PASS  container messaging-service: running (healthy)
+PASS  container mongo: running (healthy)
+PASS  container mysql: running (healthy)
+PASS  container property-service: running (healthy)
+PASS  container redis: running (healthy)
+PASS  container review-service: running (healthy)
+PASS  container user-service: running (healthy)
+PASS  http://localhost/api/user/health 200
+PASS  http://localhost/api/property/health 200
+PASS  http://localhost/api/booking/health 200
+PASS  http://localhost/api/messaging/health 200
+PASS  http://localhost/api/review/health 200
+PASS  http://localhost/api/analytics/health 200
+PASS  http://localhost/api/ai/health 200
+PASS  Kafka topics (20 topics): ai.requests ai.results availability.blocked availability.notified availability.released booking.approved booking.cancelled booking.completed booking.declined booking.requested dead.letter debate.round.0 debate.round.1 debate.round.2 message.sent property.saved property.viewed review.created search.performed trace.steps 
+PASS  consumer group agent-explanation: lag 0
+PASS  consumer group agent-fairness: lag 0
+PASS  consumer group agent-matcher: lag 0
+PASS  consumer group agent-parser: lag 0
+PASS  consumer group agent-risk: lag 0
+PASS  consumer group ai-chair: lag 0
+PASS  consumer group analytics-consumers: lag 0
+PASS  consumer group booking-workers: lag 0
+PASS  consumer group property-service-rating: lag 0
+PASS  consumer group property-ws-3931ed2599ef: lag 0
+
+ALL PASS

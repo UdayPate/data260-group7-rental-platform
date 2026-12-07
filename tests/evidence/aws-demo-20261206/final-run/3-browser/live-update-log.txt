@@ -1,0 +1,108 @@
+2026-12-07T07:58:36.413Z  property p_003, nights 2027-11-02 -> 2027-11-04 (2 nights), verified free via /properties/availability
+2026-12-07T07:58:40.414Z  sam.rivera@example.com logged in, landed on /search
+2026-12-07T07:58:42.671Z  Sam on http://35.155.125.149/properties/p_003?check_in=2027-11-02&check_out=2027-11-04&guests=1: Request to book enabled = true, clash box shown = false
+2026-12-07T07:58:44.784Z  alex.chen@example.com logged in, landed on /search
+2026-12-07T07:58:45.059Z  Alex clicked Request to book
+2026-12-07T07:58:45.178Z  [sam.rivera@example.com console] [availability] availability.blocked 2027-11-02→2027-11-04 trace 5267b36a-f1f2-48a3-ae4e-3bd4a5b86a09: sent 2026-12-07T07:58:45.152Z, received 2026-12-07T07:58:45.165Z, shown 2026-12-07T07:58:45.173Z, latency 21 ms (delivery 13 ms + page 8 ms)
+2026-12-07T07:58:45.240Z  Sam's page (not reloaded; loaded 1.8 s earlier) shows: "Another guest just requested some of these nights (at 23:58:45.152). They can’t be booked any more. This page updated 21 ms after the change, without a refresh. Choose new dates"
+2026-12-07T07:58:45.240Z  Sam: Request to book enabled = false; from Alex's click to Sam's page showing it: 206 ms (Playwright wall clock, includes Alex's request round trip)
+2026-12-07T07:58:48.386Z  Alex's page after booking: /guest/trips/r_1278
+2026-12-07T07:58:49.062Z  maya.ortiz@example.com logged in, landed on /host/listings
+2026-12-07T07:58:53.015Z  Maya host dashboard text (first 1500 chars):
+Host
+RANGE
+Last 7 days
+Last 30 days
+Last 90 days
+Host dashboard
+OCCUPANCY, NEXT 30 DAYS
+6%
+booked nights from today, across active listings
+From reservations
+AVERAGE NIGHTLY PRICE
+$231
+across active listings
+RESPONSE TIME
+22 min
+replies to 98% of messages
+From your host profile
+CANCELLATIONS, LAST 12 MONTHS
+0
+cancelled or declined
+From reservations
+VIEWS TO BOOKINGS, LAST 30 DAYS
+Views: property.viewed events since 2026-12-07; saves, requests and approvals from the database
+View as table
+0
+35
+70
+105
+140
+Views
+Saves
+Bookingrequests
+Approved
+100%
+300%
+12700%
+200%
+REVENUE PER MONTH
+From reservations
+View as table
+Jan
+Feb
+Mar
+Apr
+May
+Jun
+Jul
+Aug
+Sep
+Oct
+Nov
+Dec
+$0
+$350
+$700
+$1,050
+$1,400
+CANCELLATIONS PER MONTH
+From reservations
+View as table
+Jan
+Feb
+Mar
+Apr
+May
+Jun
+Jul
+Aug
+Sep
+Oct
+Nov
+Dec
+0
+1
+2
+3
+4
+AVERAGE RATING PER MONTH
+From reviews of your listings
+View as table
+Jan
+Feb
+Mar
+Apr
+May
+Jun
+Jul
+Aug
+Sep
+Oct
+Nov
+Dec
+1
+2
+3
+4
+5

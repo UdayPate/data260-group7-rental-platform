@@ -1,0 +1,79 @@
+===== double-booking  (2026-12-07T07:52:32Z, network xenia-app_default) =====
+Unable to find image 'python:3.12' locally
+3.12: Pulling from library/python
+2530eebb8dc5: Pulling fs layer
+133e21d3e00f: Pulling fs layer
+54a0408b6d3e: Pulling fs layer
+f0be6780dc18: Pulling fs layer
+c2acb1a7e244: Pulling fs layer
+b6f595d2a9ea: Pulling fs layer
+ffb546965a82: Pulling fs layer
+2530eebb8dc5: Download complete
+f0be6780dc18: Download complete
+133e21d3e00f: Download complete
+ffb546965a82: Download complete
+b6f595d2a9ea: Download complete
+aac7a078cd6b: Download complete
+c2acb1a7e244: Download complete
+47f43920dc37: Download complete
+54a0408b6d3e: Download complete
+133e21d3e00f: Pull complete
+f0be6780dc18: Pull complete
+c2acb1a7e244: Pull complete
+54a0408b6d3e: Pull complete
+b6f595d2a9ea: Pull complete
+ffb546965a82: Pull complete
+2530eebb8dc5: Pull complete
+Digest: sha256:b6c8b3cdda79aab46623f5a2c4a2262cc0f01d430dd5aab7f704c6f39d4bb1ba
+Status: Downloaded newer image for python:3.12
+Evidence run 8714aec8: 20 guests, property p_005, nights 2028-08-01 to 2028-08-04 (check-out day excluded)
+Created 20 guests through /auth/signup
+  [PASS] all 20 requests were accepted with 202  ([202])
+  [PASS] all 20 started as 'processing'
+  [PASS] the worker decided every request within 60 seconds  (0.3s)
+
+-- reservations of this run (20 rows)
+  reservation_id  guest_id  status   failure_code   trace_id                            
+  r_1258          g_019     pending  None           ff8a2826-8136-43fb-b94f-aabf61db59ba
+  r_1259          g_022     failed   DATE_CONFLICT  188a9bd0-74a7-4975-823a-89ed5059502f
+  r_1260          g_013     failed   DATE_CONFLICT  0fd8a24b-f9b8-4417-ba25-3d8fd15a8773
+  r_1261          g_015     failed   DATE_CONFLICT  5ba7768d-2924-4c98-bdbc-49e170c96a22
+  r_1262          g_016     failed   DATE_CONFLICT  bf789b07-ce94-422a-a883-49ba3117e0b6
+  r_1263          g_014     failed   DATE_CONFLICT  4352165f-1386-485c-ba91-1d97363d2c6a
+  r_1264          g_028     failed   DATE_CONFLICT  aa98bb97-6282-4974-add8-9184dfb206a5
+  r_1265          g_020     failed   DATE_CONFLICT  62e4bde2-61b2-47cd-85b2-cbca263d892f
+  r_1266          g_031     failed   DATE_CONFLICT  db449346-95cd-4b8f-b5e5-f5fc2cbfacbf
+  r_1267          g_017     failed   DATE_CONFLICT  32569eaf-eed9-4b84-960d-43661b2f1af6
+  r_1268          g_024     failed   DATE_CONFLICT  88b3206e-7187-4e80-85f2-8703554f5e76
+  r_1269          g_023     failed   DATE_CONFLICT  b55cefa6-4174-4e99-bd1e-fdd18863f17d
+  r_1270          g_025     failed   DATE_CONFLICT  137c11d3-76cb-4d91-a66a-13ca4f522cd0
+  r_1271          g_021     failed   DATE_CONFLICT  5ffe6b13-e041-4dd7-bea4-dbbfb17492c4
+  r_1272          g_027     failed   DATE_CONFLICT  2b1160a8-894f-4831-8d56-aedd0f43420b
+  r_1273          g_029     failed   DATE_CONFLICT  fc73fb87-eb4c-4e17-b588-c60c749c94d3
+  r_1274          g_032     failed   DATE_CONFLICT  39ed1dc0-0008-48d6-91f0-552c702844d3
+  r_1275          g_018     failed   DATE_CONFLICT  b79c71f5-c3c0-4dc3-bb40-88416f2511a3
+  r_1276          g_030     failed   DATE_CONFLICT  75d64198-3fac-4f1e-9a45-87a0382cc480
+  r_1277          g_026     failed   DATE_CONFLICT  55fe252b-bc7a-4786-ac91-c48694009819
+  [PASS] exactly 1 reservation is pending  (1)
+  [PASS] exactly 19 reservations are failed  (19)
+  [PASS] every failure is DATE_CONFLICT
+
+-- availability_nights for those dates (one set, belonging to the winner) (3 rows)
+  property_id  night_date  availability_id  reservation_id
+  p_005        2028-08-01  a_1202           r_1258        
+  p_005        2028-08-02  a_1202           r_1258        
+  p_005        2028-08-03  a_1202           r_1258        
+  [PASS] MySQL holds exactly one set of nights
+  [PASS] the held nights belong to the pending reservation
+
+Winner trace_id: ff8a2826-8136-43fb-b94f-aabf61db59ba  (r_1258)
+Loser  trace_id: 188a9bd0-74a7-4975-823a-89ed5059502f  (r_1259)
+
+-- status history of the winner (2 rows)
+  old_status  new_status  actor_id        trace_id                            
+  None        processing  g_019           ff8a2826-8136-43fb-b94f-aabf61db59ba
+  processing  pending     booking-worker  ff8a2826-8136-43fb-b94f-aabf61db59ba
+
+RESULT: PASS (double-booking)
+===== double-booking exit code 0 =====
+

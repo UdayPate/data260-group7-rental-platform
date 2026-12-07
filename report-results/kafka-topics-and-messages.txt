@@ -1,0 +1,213 @@
+# Kafka evidence from the AWS server 35.155.125.149, read-only, 2026-12-07T08:05:03Z (after reset-demo.sh, so the topics hold the fresh warm-up activity)
+
+$ docker exec xenia-kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --describe --exclude-internal
+Topic: review.created	TopicId: vpAB8BYQSRu6975R65JVvg	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: review.created	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: review.created	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: review.created	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: booking.declined	TopicId: 2P7LtRUmRK6M95ODeOlocg	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: booking.declined	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: booking.declined	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: booking.declined	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: property.viewed	TopicId: 52GS9pd4S5eFvZW05iP0QQ	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: property.viewed	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: property.viewed	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: property.viewed	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: ai.requests	TopicId: q26D9iKIQHO8FDLrxdwk6Q	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: ai.requests	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: ai.requests	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: ai.requests	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: trace.steps	TopicId: nQ3puBmeRWK5gNViiZkuGA	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: trace.steps	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: trace.steps	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: trace.steps	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: property.saved	TopicId: V2zbYeK8Qa6TRc8Gs-iEPw	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: property.saved	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: property.saved	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: property.saved	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: booking.approved	TopicId: u1FH3LuARoSfA7tKV2qh6w	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: booking.approved	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: booking.approved	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: booking.approved	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: search.performed	TopicId: KPIsmiI3SAWIRXHWbl3BIQ	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: search.performed	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: search.performed	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: search.performed	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: booking.completed	TopicId: 26HIEfV0RJymfAdk2k8kxA	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: booking.completed	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: booking.completed	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: booking.completed	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: booking.cancelled	TopicId: b9v5Tw0mTFC3ku1k9Qq6lA	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: booking.cancelled	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: booking.cancelled	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: booking.cancelled	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: availability.released	TopicId: dhCP5jLLSfO-e8wwT3CHwg	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: availability.released	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: availability.released	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: availability.released	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: dead.letter	TopicId: dXidvRFdRUCUX5ONvTHFTg	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: dead.letter	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: dead.letter	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: dead.letter	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: availability.blocked	TopicId: NWgdsnbAR_GxGwNOP4SpTQ	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: availability.blocked	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: availability.blocked	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: availability.blocked	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: ai.results	TopicId: L42dOMMFQme2rQmG18Uygw	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: ai.results	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: ai.results	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: ai.results	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: availability.notified	TopicId: DwxzAbSqQy2YnzTxQv5Axg	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: availability.notified	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: availability.notified	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: availability.notified	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: debate.round.2	TopicId: j6pxfEFiShyKj-xa0rJ4ZQ	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: debate.round.2	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: debate.round.2	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: debate.round.2	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: booking.requested	TopicId: kVcfvuF2RRaWwXoKeicOVg	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: booking.requested	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: booking.requested	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: booking.requested	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: debate.round.1	TopicId: ffwO1CgATDGxacbfAhxbMA	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: debate.round.1	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: debate.round.1	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: debate.round.1	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: message.sent	TopicId: FDSKaMh8T4q85QGtFsG_9w	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: message.sent	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: message.sent	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: message.sent	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: debate.round.0	TopicId: iQSOa110QzWKyGUROJEmYQ	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: debate.round.0	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: debate.round.0	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: debate.round.0	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+
+$ docker exec xenia-kafka /opt/kafka/bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 --describe --all-groups
+GROUP             TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HO
+agent-explanation ai.results      1          7               7               0               rdkafka-64c0e829-9959-4fb5-a3bd-e4677a73caf8 /1
+agent-explanation ai.results      0          -               0               -               rdkafka-64c0e829-9959-4fb5-a3bd-e4677a73caf8 /1
+agent-explanation ai.results      2          -               0               -               rdkafka-64c0e829-9959-4fb5-a3bd-e4677a73caf8 /1
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST
+agent-fairness  ai.requests     1          8               8               0               rdkafka-327cd566-b29b-48d3-a413-4a846f2b39eb /172
+agent-fairness  ai.requests     0          -               0               -               rdkafka-327cd566-b29b-48d3-a413-4a846f2b39eb /172
+agent-fairness  debate.round.1  0          -               0               -               rdkafka-327cd566-b29b-48d3-a413-4a846f2b39eb /172
+agent-fairness  debate.round.1  1          6               6               0               rdkafka-327cd566-b29b-48d3-a413-4a846f2b39eb /172
+agent-fairness  ai.requests     2          -               0               -               rdkafka-327cd566-b29b-48d3-a413-4a846f2b39eb /172
+agent-fairness  debate.round.1  2          -               0               -               rdkafka-327cd566-b29b-48d3-a413-4a846f2b39eb /172
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST
+agent-matcher   ai.requests     1          8               8               0               rdkafka-d87ac7f8-d3c7-4914-be32-737278fb13ce /172
+agent-matcher   ai.requests     0          -               0               -               rdkafka-d87ac7f8-d3c7-4914-be32-737278fb13ce /172
+agent-matcher   debate.round.1  0          -               0               -               rdkafka-d87ac7f8-d3c7-4914-be32-737278fb13ce /172
+agent-matcher   debate.round.1  1          6               6               0               rdkafka-d87ac7f8-d3c7-4914-be32-737278fb13ce /172
+agent-matcher   ai.requests     2          -               0               -               rdkafka-d87ac7f8-d3c7-4914-be32-737278fb13ce /172
+agent-matcher   debate.round.1  2          -               0               -               rdkafka-d87ac7f8-d3c7-4914-be32-737278fb13ce /172
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST
+agent-parser    ai.requests     1          8               8               0               rdkafka-161f70d2-6155-4a7a-8bf0-052cc67481d4 /172
+agent-parser    ai.requests     0          -               0               -               rdkafka-161f70d2-6155-4a7a-8bf0-052cc67481d4 /172
+agent-parser    ai.requests     2          -               0               -               rdkafka-161f70d2-6155-4a7a-8bf0-052cc67481d4 /172
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST
+agent-risk      ai.requests     1          8               8               0               rdkafka-7cee5612-c42a-4a34-b874-492201a6e818 /172
+agent-risk      ai.requests     0          -               0               -               rdkafka-7cee5612-c42a-4a34-b874-492201a6e818 /172
+agent-risk      debate.round.1  0          -               0               -               rdkafka-7cee5612-c42a-4a34-b874-492201a6e818 /172
+agent-risk      debate.round.1  1          6               6               0               rdkafka-7cee5612-c42a-4a34-b874-492201a6e818 /172
+agent-risk      ai.requests     2          -               0               -               rdkafka-7cee5612-c42a-4a34-b874-492201a6e818 /172
+agent-risk      debate.round.1  2          -               0               -               rdkafka-7cee5612-c42a-4a34-b874-492201a6e818 /172
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST
+ai-chair        ai.results      1          7               7               0               rdkafka-dc6b6a12-b543-46c1-a0cd-56a4afc0649f /172
+ai-chair        ai.results      0          -               0               -               rdkafka-dc6b6a12-b543-46c1-a0cd-56a4afc0649f /172
+ai-chair        ai.requests     1          8               8               0               rdkafka-dc6b6a12-b543-46c1-a0cd-56a4afc0649f /172
+ai-chair        ai.requests     0          -               0               -               rdkafka-dc6b6a12-b543-46c1-a0cd-56a4afc0649f /172
+ai-chair        debate.round.2  0          -               0               -               rdkafka-dc6b6a12-b543-46c1-a0cd-56a4afc0649f /172
+ai-chair        ai.results      2          -               0               -               rdkafka-dc6b6a12-b543-46c1-a0cd-56a4afc0649f /172
+ai-chair        debate.round.2  1          10              10              0               rdkafka-dc6b6a12-b543-46c1-a0cd-56a4afc0649f /172
+ai-chair        debate.round.0  0          -               0               -               rdkafka-dc6b6a12-b543-46c1-a0cd-56a4afc0649f /172
+ai-chair        ai.requests     2          -               0               -               rdkafka-dc6b6a12-b543-46c1-a0cd-56a4afc0649f /172
+ai-chair        debate.round.2  2          -               0               -               rdkafka-dc6b6a12-b543-46c1-a0cd-56a4afc0649f /172
+ai-chair        debate.round.0  1          6               6               0               rdkafka-dc6b6a12-b543-46c1-a0cd-56a4afc0649f /172
+ai-chair        debate.round.0  2          -               0               -               rdkafka-dc6b6a12-b543-46c1-a0cd-56a4afc0649f /172
+GROUP               TOPIC                 PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                            
+analytics-consumers review.created        1          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers ai.requests           1          8               8               0               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers booking.approved      1          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers trace.steps           2          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers search.performed      2          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers booking.completed     1          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers availability.notified 0          1               1               0               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers booking.cancelled     1          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers availability.released 1          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers dead.letter           0          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers availability.blocked  1          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers booking.requested     0          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers debate.round.2        2          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers debate.round.1        2          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers debate.round.0        2          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers review.created        0          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers booking.declined      0          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers property.viewed       0          4               4               0               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers trace.steps           1          13              13              0               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers ai.requests           0          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers property.saved        0          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers booking.approved      2          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers availability.released 2          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers search.performed      1          3               3               0               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers booking.completed     2          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers availability.notified 1          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers booking.cancelled     2          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers ai.results            0          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers availability.blocked  0          1               1               0               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers message.sent          2          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers booking.requested     1          1               1               0               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers booking.declined      1          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers message.sent          0          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers property.viewed       1          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers trace.steps           0          1               1               0               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers property.saved        1          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers dead.letter           2          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers search.performed      0          1               1               0               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers ai.results            1          7               7               0               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers availability.notified 2          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers debate.round.2        0          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers debate.round.1        0          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers booking.requested     2          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers debate.round.0        0          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers message.sent          1          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers booking.declined      2          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers review.created        2          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers property.viewed       2          1               1               0               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers ai.results            2          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers property.saved        2          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers booking.approved      0          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers ai.requests           2          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers booking.cancelled     0          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers booking.completed     0          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers dead.letter           1          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers availability.released 0          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers availability.blocked  2          -               0               -               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers debate.round.2        1          10              10              0               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers debate.round.1        1          6               6               0               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+analytics-consumers debate.round.0        1          6               6               0               rdkafka-f13c57dd-f323-4b67-adf6-3bb8eb8
+GROUP           TOPIC             PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HO
+booking-workers booking.requested 0          -               0               -               rdkafka-d86997c4-b09d-4abf-8bdf-74edef181fc8 /1
+booking-workers booking.requested 2          -               0               -               rdkafka-d86997c4-b09d-4abf-8bdf-74edef181fc8 /1
+booking-workers booking.requested 1          1               1               0               rdkafka-d86997c4-b09d-4abf-8bdf-74edef181fc8 /1
+GROUP                   TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                              
+property-service-rating review.created  1          -               0               -               rdkafka-23256075-5943-412d-86da-940801c95
+property-service-rating review.created  0          -               0               -               rdkafka-23256075-5943-412d-86da-940801c95
+property-service-rating review.created  2          -               0               -               rdkafka-23256075-5943-412d-86da-940801c95
+GROUP                    TOPIC                 PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                       
+property-ws-9552dc303149 availability.released 1          -               0               -               rdkafka-f28ff4c2-6c72-42c5-8c48-0d
+property-ws-9552dc303149 availability.released 0          -               0               -               rdkafka-f28ff4c2-6c72-42c5-8c48-0d
+property-ws-9552dc303149 availability.blocked  1          -               0               -               rdkafka-f28ff4c2-6c72-42c5-8c48-0d
+property-ws-9552dc303149 availability.blocked  2          -               0               -               rdkafka-f28ff4c2-6c72-42c5-8c48-0d
+property-ws-9552dc303149 availability.blocked  0          1               1               0               rdkafka-f28ff4c2-6c72-42c5-8c48-0d
+property-ws-9552dc303149 availability.released 2          -               0               -               rdkafka-f28ff4c2-6c72-42c5-8c48-0d
+
+== last 3 messages of ai.requests (all 3 partitions read, sorted by CreateTime; the key, 4th column, is the trace_id; trace_id is also in the JSON)
+$ docker exec xenia-kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic ai.requests --partition <0|1|2> --offset earliest --timeout-ms 5000 --property print.timestamp=true --property print.partition=true --property print.offset=true --property print.key=true
+CreateTime:1796630486430	Partition:1	Offset:5	9e90af05-d288-4a05-a5cc-bb946f18b618	{"event_type":"plan.step_updated","trace_id":"9e90af05-d288-4a05-a5cc-bb946f18b618","timestamp":"2026-12-07T08:01:26.430Z","actor_id":"chair","entity":{"entity_type":"ai_task","entity_id":"task_002"},"payload":{"step_id":"s1","status":"in_progress","note":null,"context":{"request_text":"3 nights in Sunnyvale for 1, under $200, wifi, workspace","attempt":0}},"idempotency_key":"task_002:chair:plan.step_updated:s1:0"}
+CreateTime:1796630486443	Partition:1	Offset:6	9e90af05-d288-4a05-a5cc-bb946f18b618	{"event_type":"requirements.parsed","trace_id":"9e90af05-d288-4a05-a5cc-bb946f18b618","timestamp":"2026-12-07T08:01:26.442Z","actor_id":"parser","entity":{"entity_type":"ai_task","entity_id":"task_002"},"payload":{"requirements":{"location":"Sunnyvale","check_in":"2026-12-21","check_out":"2026-12-24","dates_assumed":true,"guest_count":1,"max_nightly_price":200,"min_rating":null,"amenities":["wifi","workspace"],"property_types":[]},"candidate_ids":["p_013","p_014","p_015","p_016","p_017","p_018","p_019","p_020","p_021"]},"idempotency_key":"task_002:parser:requirements.parsed:s1:0"}
+CreateTime:1796630486472	Partition:1	Offset:7	9e90af05-d288-4a05-a5cc-bb946f18b618	{"event_type":"round.started","trace_id":"9e90af05-d288-4a05-a5cc-bb946f18b618","timestamp":"2026-12-07T08:01:26.471Z","actor_id":"chair","entity":{"entity_type":"ai_task","entity_id":"task_002"},"payload":{"round":0,"deadline_ms":8000,"waiting_for":["matcher","risk","fairness"],"context":{"requirements":{"location":"Sunnyvale","check_in":"2026-12-21","check_out":"2026-12-24","dates_assumed":true,"guest_count":1,"max_nightly_price":200,"min_rating":null,"amenities":["wifi","workspace"],"property_types":[]},"candidate_ids":["p_013","p_014","p_015","p_016","p_017","p_018","p_019","p_020","p_021"],"weights":{"amenity_fit":0.6,"price":0.35,"rating":0.1,"risk_penalty":0,"review_count":0.1},"demo":{"delay_risk_agent":false,"invalid_agent_output":false},"attempt":0,"retry_agent":null}},"idempotency_key":"task_002:chair:round.started:r0:0:all"}
+
+== last 3 messages of booking.requested (all 3 partitions read, sorted by CreateTime; the key, 4th column, is the reservation_id; the trace_id is in the JSON. After the reset this topic holds only 1 message: the warm-up booking)
+$ docker exec xenia-kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic booking.requested --partition <0|1|2> --offset earliest --timeout-ms 5000 --property print.timestamp=true --property print.partition=true --property print.offset=true --property print.key=true
+CreateTime:1796630484453	Partition:1	Offset:0	r_065	{"event_type":"booking.requested","trace_id":"823618da-e6d6-4bb4-8eb5-3f3b0307a2c7","timestamp":"2026-12-07T08:01:24.445Z","actor_id":"g_001","entity":{"entity_type":"reservation","entity_id":"r_065"},"payload":{"reservation_id":"r_065","trace_id":"823618da-e6d6-4bb4-8eb5-3f3b0307a2c7","property_id":"p_002","guest_id":"g_001","check_in":"2027-02-15","check_out":"2027-02-17","guest_count":1,"price_breakdown":{"nights":2,"nightly_price":139,"subtotal":278,"cleaning_fee":40,"total":318},"booking_datetime":"2026-12-07T08:01:24Z","status":"processing","cancellation_reason":null,"failure_code":null,"guest_message":"Looking forward to the stay!"},"idempotency_key":"823618da-e6d6-4bb4-8eb5-3f3b0307a2c7:booking.requested"}

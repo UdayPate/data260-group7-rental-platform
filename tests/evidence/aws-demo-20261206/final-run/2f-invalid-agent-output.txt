@@ -1,0 +1,19 @@
+===== invalid-agent-output  (2026-12-07T07:55:07Z, network xenia-app_default) =====
+Task task_616, trace 8c4842fa-83bf-45d7-bd43-780b155edda6
+
+-- agent.output_rejected (1 row)
+  seq  agent    round  action  invalid_fields                              
+  16   matcher  0      retry   ['ranked[0].property_id', 'ranked[0].score']
+  reason: Harness check failed: property p_999 is not in the candidate pool; ranked[0].score 1.7 is outside 0–1. Asking the Matcher to try again (retry 1 of 1).
+  [PASS] exactly one rejection: matcher, round 0, retry
+  [PASS] it names the unknown property id and the out-of-range score  (['ranked[0].property_id', 'ranked[0].score'])
+  [PASS] a valid Matcher opinion follows the rejection
+  plan step s3 note: Matcher output rejected once (ranked[0].property_id, ranked[0].score); retry succeeded.
+  [PASS] the debate finished normally with nobody missing
+
+  The rejected message is on the dead.letter topic with this trace_id:
+  docker exec xenia-kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic dead.letter --from-beginning | grep 8c4842fa-83bf-45d7-bd43-780b155edda6
+
+RESULT: PASS (invalid-agent-output)
+===== invalid-agent-output exit code 0 =====
+

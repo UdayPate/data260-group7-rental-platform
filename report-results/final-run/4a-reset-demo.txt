@@ -1,0 +1,141 @@
+$ bash scripts/reset-demo.sh --yes   (2026-12-07T07:59:46Z)
+== 1/5 docker compose down -v (project xenia-app) ==
+ Container xenia-frontend Stopped 
+ Container xenia-frontend Removed 
+ Container xenia-user-service Stopped 
+ Container xenia-user-service Removed 
+ Container xenia-booking-service Stopped 
+ Container xenia-booking-service Removed 
+ Container xenia-property-service Stopped 
+ Container xenia-property-service Removed 
+ Container xenia-booking-worker Stopped 
+ Container xenia-booking-worker Removed 
+ Container xenia-review-service Stopped 
+ Container xenia-review-service Removed 
+ Container xenia-ai-service Stopped 
+ Container xenia-ai-service Removed 
+ Container xenia-messaging-service Stopped 
+ Container xenia-messaging-service Removed 
+ Container xenia-analytics-service Stopped 
+ Container xenia-analytics-service Removed 
+ Container xenia-mysql-users Stopped 
+ Container xenia-mysql-users Removed 
+ Container xenia-ai-explanation Stopped 
+ Container xenia-ai-explanation Removed 
+ Container xenia-ai-risk Stopped 
+ Container xenia-ai-risk Removed 
+ Container xenia-ai-matcher Stopped 
+ Container xenia-ai-fairness Stopped 
+ Container xenia-ai-chair Stopped 
+ Container xenia-ai-parser Stopped 
+ Container xenia-ai-matcher Removed 
+ Container xenia-ai-fairness Removed 
+ Container xenia-ai-parser Removed 
+ Container xenia-ai-chair Removed 
+ Container xenia-jwt-secret Stopped 
+ Container xenia-kafka-init Stopped 
+ Container xenia-jwt-secret Removed 
+ Container xenia-kafka-init Removed 
+ Container xenia-redis Stopped 
+ Container xenia-mongo Stopped 
+ Container xenia-redis Removed 
+ Container xenia-mongo Removed 
+ Container xenia-kafka Stopped 
+ Container xenia-kafka Removed 
+ Container xenia-mysql Stopped 
+ Container xenia-mysql Removed 
+ Volume xenia-app_kafka-data Removed 
+ Volume xenia-app_mysql-data Removed 
+ Volume xenia-app_mongo-data Removed 
+ Network xenia-app_default Removed 
+== 2/5 docker compose up -d ==
+ Volume xenia-app_mysql-data Created 
+ Volume xenia-app_mongo-data Created 
+ Volume xenia-app_kafka-data Created 
+ Network xenia-app_default Created 
+ Container xenia-frontend Created 
+ Container xenia-kafka Created 
+ Container xenia-mongo Created 
+ Container xenia-jwt-secret Created 
+ Container xenia-mysql Created 
+ Container xenia-redis Created 
+ Container xenia-mysql-users Created 
+ Container xenia-kafka-init Created 
+ Container xenia-ai-parser Created 
+ Container xenia-ai-service Created 
+ Container xenia-ai-chair Created 
+ Container xenia-booking-service Created 
+ Container xenia-property-service Created 
+ Container xenia-analytics-service Created 
+ Container xenia-messaging-service Created 
+ Container xenia-ai-risk Created 
+ Container xenia-review-service Created 
+ Container xenia-ai-fairness Created 
+ Container xenia-booking-worker Created 
+ Container xenia-ai-explanation Created 
+ Container xenia-ai-matcher Created 
+ Container xenia-user-service Created 
+ Container xenia-kafka Started 
+ Container xenia-mongo Started 
+ Container xenia-mysql Started 
+ Container xenia-redis Started 
+ Container xenia-frontend Started 
+ Container xenia-jwt-secret Started 
+ Container xenia-jwt-secret Exited 
+ Container xenia-redis Healthy 
+ Container xenia-kafka Healthy 
+ Container xenia-kafka-init Started 
+ Container xenia-mysql Healthy 
+ Container xenia-mysql-users Started 
+ Container xenia-mongo Healthy 
+ Container xenia-mysql-users Exited 
+ Container xenia-kafka-init Exited 
+ Container xenia-user-service Started 
+ Container xenia-analytics-service Started 
+ Container xenia-ai-chair Started 
+ Container xenia-ai-explanation Started 
+ Container xenia-ai-fairness Started 
+ Container xenia-ai-matcher Started 
+ Container xenia-ai-parser Started 
+ Container xenia-ai-risk Started 
+ Container xenia-ai-service Started 
+ Container xenia-booking-service Started 
+ Container xenia-booking-worker Started 
+ Container xenia-messaging-service Started 
+ Container xenia-property-service Started 
+ Container xenia-review-service Started 
+== 3/5 waiting for every service through http://localhost/api/<service>/health ==
+  /api/user/health 200
+  /api/property/health 200
+  /api/booking/health 200
+  /api/messaging/health 200
+  /api/review/health 200
+  /api/analytics/health 200
+  /api/ai/health 200
+== 4/5 benchmark rows ==
+ Container xenia-mongo Running 
+ Container xenia-mongo Healthy 
+ Container xenia-app-benchmark-rows-run-59e9d3eee545 Created 
+5 benchmark rows loaded into evaluation_results: Filter-count baseline, Single-agent matching only, Full debate without Bias Auditor, Full debate with Bias Auditor, Human label agreement ceiling
+== 5/5 warm-up activity (scripts/warmup.py) ==
+Logged in through http://frontend/api/user as Alex Chen and Sam Rivera
+  search   Alex Chen: San Jose, 2 guests, under $250 -> 9 stays (69 ms)
+  search   Alex Chen: Sunnyvale, 2 guests, under $300 -> 8 stays (16 ms)
+  search   Sam Rivera: San Jose, 1 guests, under $150 -> 2 stays (10 ms)
+  search   Sam Rivera: Mountain View, 3 guests, under $400 -> 5 stays (10 ms)
+  view     Alex Chen: p_001 Willow Glen Craftsman Cottage
+  view     Alex Chen: p_002 Budget Studio near SJSU
+  view     Alex Chen: p_003 Rose Garden Bungalow
+  view     Sam Rivera: p_002 Budget Studio near SJSU
+  view     Sam Rivera: p_003 Rose Garden Bungalow
+  save     Alex Chen: p_001 -> saved
+  booking  Alex Chen: p_002 2027-02-15 to 2027-02-17 -> processing (r_065)
+  live     Sam Rivera's open page got the change in 217 ms
+  booking  r_065 is now pending
+  debate   Alex Chen: "2 nights in San Jose for 2, under $250, parking, kitchen, rating 4.5" -> task_001 recommends Willow Glen Craftsman Cottage
+  approve  task_001: approved
+  debate   Alex Chen: "3 nights in Sunnyvale for 1, under $200, wifi, workspace" -> task_002 recommends Murphy Avenue Walkable Studio
+Warm-up done: every dashboard has data.
+
+Reset and warm-up done. Open http://localhost and log in with a demo account (password demo1234).
+reset exit code: 0
