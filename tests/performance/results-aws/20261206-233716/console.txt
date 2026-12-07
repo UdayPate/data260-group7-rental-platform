@@ -1,0 +1,15 @@
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using tests/performance/xenia_load.jmx
+Starting standalone test @ 2026 Dec 6 23:37:17 PST (1796629037516)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +   4923 in 00:00:12 =  399.7/s Avg:    74 Min:    33 Max:   978 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary +  13785 in 00:00:30 =  459.5/s Avg:   108 Min:    35 Max:   365 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary =  18708 in 00:00:42 =  442.1/s Avg:    99 Min:    33 Max:   978 Err:     0 (0.00%)
+summary +   5972 in 00:00:18 =  335.3/s Avg:   148 Min:    52 Max:   701 Err:     0 (0.00%) Active: 0 Started: 50 Finished: 50
+summary =  24680 in 00:01:00 =  410.4/s Avg:   111 Min:    33 Max:   978 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 6 23:38:17 PST (1796629097815)
+... end of run

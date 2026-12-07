@@ -1,0 +1,41 @@
+===== three-debates  (2026-12-07T07:54:03Z, network xenia-app_default) =====
+Logged in: Alex Chen (g_001), Sam Rivera (g_002), Emily Novak (g_003)
+
+-- debates started together (3 rows)
+  guest  task_id   trace_id                            
+  g_003  task_613  f060bfa9-7d10-4bb8-b7a3-6e4788915399
+  g_002  task_611  eeb27793-ad16-434d-bda8-124c8907092c
+  g_001  task_612  1d31fb06-6f41-40f0-906e-abe5ba05757d
+  [PASS] the three requests were sent within one second  (7 ms apart)
+  [PASS] task_612 finished  (waiting_for_approval)
+  [PASS] task_612: every one of its 40 events has its own trace_id and task_id  (0 foreign)
+  [PASS] task_612: seq is 1..40 with no gaps or doubles
+  [PASS] task_612: the recommendation p_001 is in its own pool
+  [PASS] task_611 finished  (waiting_for_approval)
+  [PASS] task_611: every one of its 36 events has its own trace_id and task_id  (0 foreign)
+  [PASS] task_611: seq is 1..36 with no gaps or doubles
+  [PASS] task_611: the recommendation p_024 is in its own pool
+  [PASS] task_613 finished  (waiting_for_approval)
+  [PASS] task_613: every one of its 36 events has its own trace_id and task_id  (0 foreign)
+  [PASS] task_613: seq is 1..36 with no gaps or doubles
+  [PASS] task_613: the recommendation p_018 is in its own pool
+
+-- per-task event counts (from ai_events) and results (3 rows)
+  task_id   trace_id   city           events  setup / result  round 0  round 1  round 2  pool  recommended                        
+  task_612  1d31fb06…  San Jose       40      21              8        4        7        11    p_001 Willow Glen Craftsman Cottage
+  task_611  eeb27793…  Mountain View  36      21              8        2        5        9     p_024 Shoreline Tech Retreat       
+  task_613  f060bfa9…  Sunnyvale      36      21              8        2        5        9     p_018 Ortega Park Guest Suite      
+  [PASS] every AI message on Kafka has key = trace_id
+  [PASS] task_613: one partition for all its messages  ([2])
+  [PASS] task_611: one partition for all its messages  ([0])
+  [PASS] task_612: one partition for all its messages  ([0])
+
+-- Kafka: where each debate's key went (3 rows)
+  task_id   trace_id   topics  partition(s)
+  task_613  f060bfa9…  5       [2]         
+  task_611  eeb27793…  5       [0]         
+  task_612  1d31fb06…  5       [0]         
+
+RESULT: PASS (three-debates)
+===== three-debates exit code 0 =====
+

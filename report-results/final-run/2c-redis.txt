@@ -1,0 +1,34 @@
+===== redis  (2026-12-07T07:53:23Z, network xenia-app_default) =====
+  [PASS] 1. first search is a MISS  (MISS, 11.6 ms)
+  [PASS] 2. the same search is a HIT with the same answer  (HIT, 5.7 ms)
+  [PASS] 3. Maya changes p_001's price 189 -> 196  (update call 9.6 ms)
+  [PASS] 4. the same search is a MISS again and shows the NEW price (never the stale one)  (MISS, price 196)
+  [PASS]    ... and then a HIT again
+
+5. timings (ms): HIT median 4.5, MISS median 8.3  (30 hits, 10 misses; includes the HTTP round trip)
+6. invalidation cost: one INCR search:version = median 0.055 ms, max 6.840 ms (200 tries)
+   keys now: search:version = 2415
+
+7. SKIPPED: could not run `docker compose stop redis` (docker missing or not running). Stop Redis yourself, run the search once, check it answers 200, start Redis again.
+
+Restoring p_001's price: done
+
+RESULT: PASS (redis)
+===== redis exit code 0 =====
+
+== 7 (by hand, on the server; the container running redis/run.py has no docker CLI) 07:53:41Z
+$ docker stop xenia-redis
+xenia-redis
+$ search with Redis stopped
+x-cache: MISS
+HTTP 200, 0.011845s
+$ docker start xenia-redis
+xenia-redis
+redis health: healthy
+$ same search twice with Redis back
+x-cache: MISS
+HTTP 200, 0.006579s
+x-cache: HIT
+HTTP 200, 0.003024s
+$ p_001 price now
+"nightly_price":189

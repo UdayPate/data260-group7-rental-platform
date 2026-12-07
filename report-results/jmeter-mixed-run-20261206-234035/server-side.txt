@@ -1,0 +1,53 @@
+# Server-side view of the mixed JMeter run (07:40:35-07:41:36 UTC), queried 07:51:53Z
+$ nproc; free -m
+2
+               total        used        free      shared  buff/cache   available
+Mem:            7776        2974        3737           4        1336        4802
+
+-- reservations created by the run, by outcome
+status	failure_code	n
+pending	NULL	1103
+failed	DATE_CONFLICT	81
+failed	DUPLICATE_BOOKING	8
+
+-- time from booking request (processing) to the worker decision (pending/failed)
+n	min_ms	avg_ms	max_ms
+1192	21	21423	29275
+
+-- AI tasks created by the run, by final status and error (MongoDB ai_tasks)
+[
+  {
+    _id: {
+      status: 'failed',
+      error: 'The request could not be read in time. Please try again.'
+    },
+    n: 509
+  },
+  {
+    _id: {
+      status: 'failed',
+      error: 'None of the agents answered in time. Please try again.'
+    },
+    n: 53
+  },
+  {
+    _id: {
+      status: 'waiting_for_approval',
+      error: null
+    },
+    n: 46
+  }
+]
+
+-- consumer lag 9 minutes after the run
+PASS  consumer group agent-explanation: lag 0
+PASS  consumer group agent-fairness: lag 0
+PASS  consumer group agent-matcher: lag 0
+PASS  consumer group agent-parser: lag 0
+PASS  consumer group agent-risk: lag 0
+PASS  consumer group ai-chair: lag 0
+PASS  consumer group analytics-consumers: lag 0
+PASS  consumer group booking-workers: lag 0
+PASS  consumer group property-service-rating: lag 0
+PASS  consumer group property-ws-3931ed2599ef: lag 0
+ALL PASS

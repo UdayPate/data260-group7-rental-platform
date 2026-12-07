@@ -1,0 +1,23 @@
+===== availability-conflict  (2026-12-07T07:53:11Z, network xenia-app_default) =====
+Maya (h_001) blocks p_001 twice at once: 2027-07-25..2027-07-29 and 2027-07-27..2027-07-31 (they overlap)
+Answers: [201, 409]
+  [PASS] exactly one 201 and one 409
+  [PASS] the 409 is DATE_CONFLICT
+  [PASS] the 409 names the block it clashed with
+
+-- availability_blocks in that window (1 row)
+  availability_id  start_date  end_date    status   source
+  a_1222           2027-07-25  2027-07-29  blocked  host  
+
+-- availability_nights in that window (4 rows)
+  night_date  availability_id
+  2027-07-25  a_1222         
+  2027-07-26  a_1222         
+  2027-07-27  a_1222         
+  2027-07-28  a_1222         
+  [PASS] only the winner's nights exist
+  [PASS] cleanup: Maya unblocks the winner
+
+RESULT: PASS (availability-conflict)
+===== availability-conflict exit code 0 =====
+

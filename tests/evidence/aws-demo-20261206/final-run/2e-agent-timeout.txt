@@ -1,0 +1,29 @@
+===== agent-timeout  (2026-12-07T07:54:24Z, network xenia-app_default) =====
+Baseline task_614 (trace e48ec0af-d4d5-4ac0-86e6-8b30a8e29423): 289 ms to the result
+Delayed  task_615 (trace 2be570a3-1cfe-4f04-8230-01a02b586c69): 8228 ms to the result
+
+-- agent.timed_out events (1 row)
+  seq  timestamp                 agent  round  deadline_ms  reason                                        
+  32   2026-12-07T07:54:37.866Z  risk   2      8000         No answer or vote before the round 2 deadline.
+  [PASS] risk timed out in round 2
+  [PASS] the chair waited for the deadline, not forever  (8072 ms after round 2 started)
+  [PASS] the debate still finished with a recommendation  (waiting_for_approval)
+  [PASS] result.missing_agents lists risk  ([{'agent': 'risk', 'round': 2, 'reason': 'Timed out in round 2 (no answer, no vote).'}])
+  [PASS] the dissent_note names the missing agent
+
+-- partial result (1 row)
+  recommended                    consensus  decision_rule                                                                                                                                           
+  Willow Glen Craftsman Cottage  False      No clear majority. Rule: a timed-out agent’s round 0 pick counts as half a vote; on a tie, the listing with fewer risk flags wins, then the lower price.
+
+  missing_agents: [{'agent': 'risk', 'round': 2, 'reason': 'Timed out in round 2 (no answer, no vote).'}]
+  dissent_note:   matcher preferred Budget Studio near SJSU: Highest score under the Matcher’s weights among listings that meet every must-have. [based on round 0 opinions (matcher→p_002, risk→p_001, fairness→p_002); challenge c1] risk did not answer in round 2; its round 0 position was used at half weight.
+  [PASS] the late risk answer was not counted for the closed round
+
+-- latency (spec 13.10 asks for the effect) (2 rows)
+  run           task_id   ms_to_result  recommended                    consensus
+  normal        task_614  289           Willow Glen Craftsman Cottage  True     
+  risk delayed  task_615  8228          Willow Glen Craftsman Cottage  False    
+
+RESULT: PASS (agent-timeout)
+===== agent-timeout exit code 0 =====
+
