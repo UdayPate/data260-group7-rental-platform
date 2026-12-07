@@ -1,0 +1,388 @@
+Xenia AWS server checks, 2026-12-06 (server time 2026-12-07 UTC), host 35.155.125.149, commit d89217f
+Run over SSH as ubuntu, in ~/data260-group7-rental-platform. No code changed; docker compose down -v never used.
+
+################################################################
+# 1. Health check before anything
+################################################################
+d89217f Frontend: UUIDs work over plain http (AWS), not only on https/localhost
+PASS  container ai-chair: running
+PASS  container ai-explanation: running
+PASS  container ai-fairness: running
+PASS  container ai-matcher: running
+PASS  container ai-parser: running
+PASS  container ai-risk: running
+PASS  container ai-service: running (healthy)
+PASS  container analytics-service: running (healthy)
+PASS  container booking-service: running (healthy)
+PASS  container booking-worker: running
+PASS  container frontend: running (healthy)
+PASS  container kafka: running (healthy)
+PASS  container messaging-service: running (healthy)
+PASS  container mongo: running (healthy)
+PASS  container mysql: running (healthy)
+PASS  container property-service: running (healthy)
+PASS  container redis: running (healthy)
+PASS  container review-service: running (healthy)
+PASS  container user-service: running (healthy)
+PASS  http://localhost/api/user/health 200
+PASS  http://localhost/api/property/health 200
+PASS  http://localhost/api/booking/health 200
+PASS  http://localhost/api/messaging/health 200
+PASS  http://localhost/api/review/health 200
+PASS  http://localhost/api/analytics/health 200
+PASS  http://localhost/api/ai/health 200
+PASS  Kafka topics (20 topics): ai.requests ai.results availability.blocked availability.notified availability.released booking.approved booking.cancelled booking.completed booking.declined booking.requested dead.letter debate.round.0 debate.round.1 debate.round.2 message.sent property.saved property.viewed review.created search.performed trace.steps 
+PASS  consumer group agent-explanation: lag 0
+PASS  consumer group agent-fairness: lag 0
+PASS  consumer group agent-matcher: lag 0
+PASS  consumer group agent-parser: lag 0
+PASS  consumer group agent-risk: lag 0
+PASS  consumer group ai-chair: lag 0
+PASS  consumer group analytics-consumers: lag 0
+PASS  consumer group booking-workers: lag 0
+PASS  consumer group property-service-rating: lag 0
+PASS  consumer group property-ws-8003cde9dd90: lag 0
+
+ALL PASS
+
+################################################################
+# 2. Kafka commands (runbook step 5 + cheat sheet)
+################################################################
+$ docker compose ps
+SERVICE             STATUS
+ai-chair            Up 18 minutes
+ai-explanation      Up 18 minutes
+ai-fairness         Up 18 minutes
+ai-matcher          Up 18 minutes
+ai-parser           Up 18 minutes
+ai-risk             Up 18 minutes
+ai-service          Up 18 minutes (healthy)
+analytics-service   Up 18 minutes (healthy)
+booking-service     Up 18 minutes (healthy)
+booking-worker      Up 18 minutes
+frontend            Up 11 minutes (healthy)
+kafka               Up 18 minutes (healthy)
+messaging-service   Up 18 minutes (healthy)
+mongo               Up 18 minutes (healthy)
+mysql               Up 18 minutes (healthy)
+property-service    Up 18 minutes (healthy)
+redis               Up 18 minutes (healthy)
+review-service      Up 18 minutes (healthy)
+user-service        Up 18 minutes (healthy)
+
+$ kafka-topics.sh --list
+__consumer_offsets
+ai.requests
+ai.results
+availability.blocked
+availability.notified
+availability.released
+booking.approved
+booking.cancelled
+booking.completed
+booking.declined
+booking.requested
+dead.letter
+debate.round.0
+debate.round.1
+debate.round.2
+message.sent
+property.saved
+property.viewed
+review.created
+search.performed
+trace.steps
+
+$ kafka-topics.sh --describe --topic booking.requested
+Topic: booking.requested	TopicId: 14Z4fwpeR6S7UZby54JOVw	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: booking.requested	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: booking.requested	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: booking.requested	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+
+$ kafka-consumer-groups.sh --describe --all-groups
+
+GROUP             TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+agent-explanation ai.results      1          -               0               -               rdkafka-611ca151-98b1-43e8-877a-7ab4b4479a0c /172.18.0.6     rdkafka
+agent-explanation ai.results      0          -               0               -               rdkafka-611ca151-98b1-43e8-877a-7ab4b4479a0c /172.18.0.6     rdkafka
+agent-explanation ai.results      2          4               4               0               rdkafka-611ca151-98b1-43e8-877a-7ab4b4479a0c /172.18.0.6     rdkafka
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+agent-fairness  ai.requests     1          -               0               -               rdkafka-10752be0-2313-46ca-8a40-e4dd69aeedfd /172.18.0.3     rdkafka
+agent-fairness  ai.requests     0          -               0               -               rdkafka-10752be0-2313-46ca-8a40-e4dd69aeedfd /172.18.0.3     rdkafka
+agent-fairness  debate.round.1  0          -               0               -               rdkafka-10752be0-2313-46ca-8a40-e4dd69aeedfd /172.18.0.3     rdkafka
+agent-fairness  debate.round.1  1          -               0               -               rdkafka-10752be0-2313-46ca-8a40-e4dd69aeedfd /172.18.0.3     rdkafka
+agent-fairness  ai.requests     2          4               4               0               rdkafka-10752be0-2313-46ca-8a40-e4dd69aeedfd /172.18.0.3     rdkafka
+agent-fairness  debate.round.1  2          4               4               0               rdkafka-10752be0-2313-46ca-8a40-e4dd69aeedfd /172.18.0.3     rdkafka
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+agent-matcher   ai.requests     1          -               0               -               rdkafka-05ded00e-d3aa-4844-b389-f93a6feeb01e /172.18.0.2     rdkafka
+agent-matcher   ai.requests     0          -               0               -               rdkafka-05ded00e-d3aa-4844-b389-f93a6feeb01e /172.18.0.2     rdkafka
+agent-matcher   debate.round.1  0          -               0               -               rdkafka-05ded00e-d3aa-4844-b389-f93a6feeb01e /172.18.0.2     rdkafka
+agent-matcher   debate.round.1  1          -               0               -               rdkafka-05ded00e-d3aa-4844-b389-f93a6feeb01e /172.18.0.2     rdkafka
+agent-matcher   ai.requests     2          4               4               0               rdkafka-05ded00e-d3aa-4844-b389-f93a6feeb01e /172.18.0.2     rdkafka
+agent-matcher   debate.round.1  2          4               4               0               rdkafka-05ded00e-d3aa-4844-b389-f93a6feeb01e /172.18.0.2     rdkafka
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+agent-parser    ai.requests     1          -               0               -               rdkafka-731b000d-ccf8-4952-95fe-7d4283b61c1f /172.18.0.9     rdkafka
+agent-parser    ai.requests     0          -               0               -               rdkafka-731b000d-ccf8-4952-95fe-7d4283b61c1f /172.18.0.9     rdkafka
+agent-parser    ai.requests     2          4               4               0               rdkafka-731b000d-ccf8-4952-95fe-7d4283b61c1f /172.18.0.9     rdkafka
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+agent-risk      ai.requests     1          -               0               -               rdkafka-a45eb6b4-8674-4bc8-96f0-39541f82a72d /172.18.0.11    rdkafka
+agent-risk      ai.requests     0          -               0               -               rdkafka-a45eb6b4-8674-4bc8-96f0-39541f82a72d /172.18.0.11    rdkafka
+agent-risk      debate.round.1  0          -               0               -               rdkafka-a45eb6b4-8674-4bc8-96f0-39541f82a72d /172.18.0.11    rdkafka
+agent-risk      debate.round.1  1          -               0               -               rdkafka-a45eb6b4-8674-4bc8-96f0-39541f82a72d /172.18.0.11    rdkafka
+agent-risk      ai.requests     2          4               4               0               rdkafka-a45eb6b4-8674-4bc8-96f0-39541f82a72d /172.18.0.11    rdkafka
+agent-risk      debate.round.1  2          4               4               0               rdkafka-a45eb6b4-8674-4bc8-96f0-39541f82a72d /172.18.0.11    rdkafka
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+ai-chair        ai.results      1          -               0               -               rdkafka-c0dded18-9d04-46ea-af2f-eb3f0d036bcb /172.18.0.12    rdkafka
+ai-chair        ai.results      0          -               0               -               rdkafka-c0dded18-9d04-46ea-af2f-eb3f0d036bcb /172.18.0.12    rdkafka
+ai-chair        ai.requests     1          -               0               -               rdkafka-c0dded18-9d04-46ea-af2f-eb3f0d036bcb /172.18.0.12    rdkafka
+ai-chair        ai.requests     0          -               0               -               rdkafka-c0dded18-9d04-46ea-af2f-eb3f0d036bcb /172.18.0.12    rdkafka
+ai-chair        debate.round.2  0          -               0               -               rdkafka-c0dded18-9d04-46ea-af2f-eb3f0d036bcb /172.18.0.12    rdkafka
+ai-chair        ai.results      2          4               4               0               rdkafka-c0dded18-9d04-46ea-af2f-eb3f0d036bcb /172.18.0.12    rdkafka
+ai-chair        debate.round.2  1          -               0               -               rdkafka-c0dded18-9d04-46ea-af2f-eb3f0d036bcb /172.18.0.12    rdkafka
+ai-chair        debate.round.0  0          -               0               -               rdkafka-c0dded18-9d04-46ea-af2f-eb3f0d036bcb /172.18.0.12    rdkafka
+ai-chair        ai.requests     2          4               4               0               rdkafka-c0dded18-9d04-46ea-af2f-eb3f0d036bcb /172.18.0.12    rdkafka
+ai-chair        debate.round.2  2          6               6               0               rdkafka-c0dded18-9d04-46ea-af2f-eb3f0d036bcb /172.18.0.12    rdkafka
+ai-chair        debate.round.0  1          -               0               -               rdkafka-c0dded18-9d04-46ea-af2f-eb3f0d036bcb /172.18.0.12    rdkafka
+ai-chair        debate.round.0  2          3               3               0               rdkafka-c0dded18-9d04-46ea-af2f-eb3f0d036bcb /172.18.0.12    rdkafka
+GROUP               TOPIC                 PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+analytics-consumers review.created        1          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers ai.requests           1          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers booking.approved      1          1               1               0               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers trace.steps           2          8               8               0               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers search.performed      2          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers booking.completed     1          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers availability.notified 0          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers booking.cancelled     1          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers availability.released 1          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers dead.letter           0          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers availability.blocked  1          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers booking.requested     0          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers debate.round.2        2          6               6               0               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers debate.round.1        2          4               4               0               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers debate.round.0        2          3               3               0               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers review.created        0          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers booking.declined      0          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers property.viewed       0          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers trace.steps           1          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers ai.requests           0          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers property.saved        0          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers booking.approved      2          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers availability.released 2          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers search.performed      1          1               1               0               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers booking.completed     2          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers availability.notified 1          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers booking.cancelled     2          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers ai.results            0          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers availability.blocked  0          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers message.sent          2          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers booking.requested     1          1               1               0               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers booking.declined      1          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers message.sent          0          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers property.viewed       1          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers trace.steps           0          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers property.saved        1          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers dead.letter           2          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers search.performed      0          2               2               0               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers ai.results            1          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers availability.notified 2          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers debate.round.2        0          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers debate.round.1        0          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers booking.requested     2          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers debate.round.0        0          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers message.sent          1          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers booking.declined      2          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers review.created        2          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers property.viewed       2          2               2               0               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers ai.results            2          4               4               0               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers property.saved        2          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers booking.approved      0          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers ai.requests           2          4               4               0               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers booking.cancelled     0          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers booking.completed     0          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers dead.letter           1          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers availability.released 0          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers availability.blocked  2          1               1               0               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers debate.round.2        1          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers debate.round.1        1          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+analytics-consumers debate.round.0        1          -               0               -               rdkafka-28a73d02-5d1e-44b5-a45a-2c4ec4c453c3 /172.18.0.15    rdkafka
+GROUP           TOPIC             PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+booking-workers booking.requested 0          -               0               -               rdkafka-7e24460d-c5e5-459c-8c0b-eb847796d161 /172.18.0.8     rdkafka
+booking-workers booking.requested 2          -               0               -               rdkafka-7e24460d-c5e5-459c-8c0b-eb847796d161 /172.18.0.8     rdkafka
+booking-workers booking.requested 1          1               1               0               rdkafka-7e24460d-c5e5-459c-8c0b-eb847796d161 /172.18.0.8     rdkafka
+GROUP                   TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+property-service-rating review.created  1          -               0               -               rdkafka-b285bdb3-6af7-4af7-b9ea-af297f6fa46d /172.18.0.20    rdkafka
+property-service-rating review.created  0          -               0               -               rdkafka-b285bdb3-6af7-4af7-b9ea-af297f6fa46d /172.18.0.20    rdkafka
+property-service-rating review.created  2          -               0               -               rdkafka-b285bdb3-6af7-4af7-b9ea-af297f6fa46d /172.18.0.20    rdkafka
+GROUP                    TOPIC                 PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+property-ws-8003cde9dd90 availability.released 1          -               0               -               rdkafka-4ace822f-011d-422e-b08d-a9908cad1977 /172.18.0.20    rdkafka
+property-ws-8003cde9dd90 availability.released 0          -               0               -               rdkafka-4ace822f-011d-422e-b08d-a9908cad1977 /172.18.0.20    rdkafka
+property-ws-8003cde9dd90 availability.blocked  1          -               0               -               rdkafka-4ace822f-011d-422e-b08d-a9908cad1977 /172.18.0.20    rdkafka
+property-ws-8003cde9dd90 availability.blocked  2          1               1               0               rdkafka-4ace822f-011d-422e-b08d-a9908cad1977 /172.18.0.20    rdkafka
+property-ws-8003cde9dd90 availability.blocked  0          -               0               -               rdkafka-4ace822f-011d-422e-b08d-a9908cad1977 /172.18.0.20    rdkafka
+property-ws-8003cde9dd90 availability.released 2          -               0               -               rdkafka-4ace822f-011d-422e-b08d-a9908cad1977 /172.18.0.20    rdkafka
+$ kafka-consumer-groups.sh --describe --group booking-workers
+
+GROUP           TOPIC             PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+booking-workers booking.requested 0          -               0               -               rdkafka-7e24460d-c5e5-459c-8c0b-eb847796d161 /172.18.0.8     rdkafka
+booking-workers booking.requested 2          -               0               -               rdkafka-7e24460d-c5e5-459c-8c0b-eb847796d161 /172.18.0.8     rdkafka
+booking-workers booking.requested 1          1               1               0               rdkafka-7e24460d-c5e5-459c-8c0b-eb847796d161 /172.18.0.8     rdkafka
+$ kafka-console-consumer.sh --topic booking.requested --from-beginning --max-messages 2 (non-interactive)
+r_065 | {"event_type":"booking.requested","trace_id":"c1dd5d11-8438-49e6-88b1-b7de012060ec","timestamp":"2026-12-06T05:57:53.503Z","actor_id":"g_001","entity":{"entity_type":"reservation","entity_id":"r_065"},"payload":{"reservation_id":"r_065","trace_id":"c1dd5d11-8438-49e6-88b1-b7de012060ec","property_id":"p_001","guest_id":"g_001","check_in":"2027-01-26","check_out":"2027-02-04","guest_count":2,"price_breakdown":{"nights":9,"nightly_price":189,"subtotal":1701,"cleaning_fee":65,"total":1766},"booking_datetime":"2026-12-06T05:57:53Z","status":"processing","cancellation_reason":null,"failure_code":null,"guest_message":null},"idempotency_key":"c1dd5d11-8438-49e6-88b1-b7de012060ec:booking.requested"}
+[2026-12-07 06:33:18,839] ERROR Error processing message, terminating consumer process:  (org.apache.kafka.tools.consumer.ConsoleConsumer)
+org.apache.kafka.common.errors.TimeoutException
+Processed a total of 1 messages
+
+################################################################
+# 3a. FIRST ATTEMPT AT 13.2 - INVALID: a bug in my script meant the server commands never ran, so the worker was NOT stopped. Created reservation r_066 (Sam, p_002, 2027-04-12..14) the normal way. Kept for honesty.
+################################################################
+=== Step 1: stop the consumer
+$ docker compose stop booking-worker
+(eval):6: no such file or directory: ssh -i /Users/tanya/Downloads/xenia-key.pem ubuntu@35.155.125.149
+
+=== Step 2: Sam requests p_002, 2027-04-12 -> 2027-04-14 (06:33:46Z)
+{"reservation_id":"r_066","trace_id":"365c906a-62ad-48bd-9cc3-697f4dadb033","property_id":"p_002","guest_id":"g_002","check_in":"2027-04-12","check_out":"2027-04-14","guest_count":2,"price_breakdown":{"nights":2,"nightly_price":139,"subtotal":278,"cleaning_fee":40,"total":318},"booking_datetime":"2026-12-07T06:33:46Z","status":"processing","cancellation_reason":null,"failure_code":null,"guest_message":null}
+
+=== Step 3: 5 s later, status of r_066 while the worker is stopped
+status: pending
+
+$ kafka-consumer-groups.sh --describe --group booking-workers   (message waiting in Kafka)
+(eval):15: no such file or directory: ssh -i /Users/tanya/Downloads/xenia-key.pem ubuntu@35.155.125.149
+
+=== Step 4: start the consumer (06:33:52Z)
+$ docker compose start booking-worker
+(eval):17: no such file or directory: ssh -i /Users/tanya/Downloads/xenia-key.pem ubuntu@35.155.125.149
+
+=== Step 5: 15 s later
+status: pending
+
+Sam's reservations for p_002 on 2027-04-12 (should be exactly 1 = no duplicate):
+1 [('r_066', 'pending')]
+
+$ kafka-consumer-groups.sh --describe --group booking-workers   (caught up)
+(eval):24: no such file or directory: ssh -i /Users/tanya/Downloads/xenia-key.pem ubuntu@35.155.125.149
+
+$ docker compose logs --tail 15 booking-worker
+(eval):26: no such file or directory: ssh -i /Users/tanya/Downloads/xenia-key.pem ubuntu@35.155.125.149
+
+################################################################
+# 3. Spec 13.2: consumer failure and recovery (valid run, r_067)
+################################################################
+=== Step 1: stop the consumer
+$ docker compose stop booking-worker
+ Container xenia-booking-worker Stopping 
+ Container xenia-booking-worker Stopped 
+booking-worker: Exited (0) Less than a second ago
+
+=== Step 2: Sam requests p_002, 2027-04-19 -> 2027-04-21 (06:34:24Z)
+{"reservation_id":"r_067","trace_id":"da859c46-498b-4955-947d-97e6857e0f56","property_id":"p_002","guest_id":"g_002","check_in":"2027-04-19","check_out":"2027-04-21","guest_count":2,"price_breakdown":{"nights":2,"nightly_price":139,"subtotal":278,"cleaning_fee":40,"total":318},"booking_datetime":"2026-12-07T06:34:24Z","status":"processing","cancellation_reason":null,"failure_code":null,"guest_message":null}
+
+=== Step 3: 5 s later, r_067 while the worker is stopped
+status: processing
+
+$ kafka-consumer-groups.sh --describe --group booking-workers   (message waiting in Kafka)
+
+Consumer group 'booking-workers' has no active members.
+
+GROUP           TOPIC             PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+booking-workers booking.requested 1          2               2               0               -               -               -
+=== Step 4: start the consumer (06:34:32Z)
+$ docker compose start booking-worker
+ Container xenia-jwt-secret Starting 
+ Container xenia-mongo Waiting 
+ Container xenia-kafka Waiting 
+ Container xenia-mysql Waiting 
+ Container xenia-redis Waiting 
+ Container xenia-mongo Healthy 
+ Container xenia-redis Healthy 
+ Container xenia-kafka Healthy 
+ Container xenia-kafka-init Starting 
+ Container xenia-mysql Healthy 
+ Container xenia-jwt-secret Started 
+ Container xenia-jwt-secret Waiting 
+ Container xenia-kafka-init Started 
+ Container xenia-kafka-init Waiting 
+ Container xenia-jwt-secret Exited 
+ Container xenia-kafka-init Exited 
+ Container xenia-booking-worker Starting 
+ Container xenia-booking-worker Started 
+
+=== Step 5: 15 s later
+status: pending
+
+Sam's reservations for p_002 starting 2027-04-19 (exactly 1 = no duplicate):
+1 [('r_067', 'pending')]
+
+$ kafka-consumer-groups.sh --describe --group booking-workers   (caught up)
+
+GROUP           TOPIC             PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+booking-workers booking.requested 0          -               0               -               rdkafka-20ff7c93-3542-4615-bc4b-f468dd68585d /172.18.0.8     rdkafka
+booking-workers booking.requested 2          1               1               0               rdkafka-20ff7c93-3542-4615-bc4b-f468dd68585d /172.18.0.8     rdkafka
+booking-workers booking.requested 1          2               2               0               rdkafka-20ff7c93-3542-4615-bc4b-f468dd68585d /172.18.0.8     rdkafka
+$ docker compose logs --tail 15 booking-worker
+xenia-booking-worker  | %3|1796624057.101|FAIL|rdkafka#consumer-2| [thrd:kafka:19092/bootstrap]: kafka:19092/bootstrap: Connect to ipv4#172.18.0.17:19092 failed: Connection refused (after 0ms in state CONNECT)
+xenia-booking-worker  | %3|1796624057.113|FAIL|rdkafka#producer-1| [thrd:kafka:19092/bootstrap]: kafka:19092/bootstrap: Connect to ipv4#172.18.0.17:19092 failed: Connection refused (after 1ms in state CONNECT)
+xenia-booking-worker  | %3|1796624057.154|FAIL|rdkafka#consumer-2| [thrd:kafka:19092/bootstrap]: kafka:19092/bootstrap: Connect to ipv4#172.18.0.17:19092 failed: Connection refused (after 1ms in state CONNECT)
+xenia-booking-worker  | %3|1796624057.204|FAIL|rdkafka#consumer-2| [thrd:kafka:19092/bootstrap]: kafka:19092/bootstrap: Connect to ipv4#172.18.0.17:19092 failed: Connection refused (after 0ms in state CONNECT)
+xenia-booking-worker  | %3|1796624057.258|FAIL|rdkafka#consumer-2| [thrd:kafka:19092/bootstrap]: kafka:19092/bootstrap: Connect to ipv4#172.18.0.17:19092 failed: Connection refused (after 0ms in state CONNECT)
+xenia-booking-worker  | %3|1796624057.309|FAIL|rdkafka#consumer-2| [thrd:kafka:19092/bootstrap]: kafka:19092/bootstrap: Connect to ipv4#172.18.0.17:19092 failed: Connection refused (after 0ms in state CONNECT)
+xenia-booking-worker  | %3|1796624057.362|FAIL|rdkafka#consumer-2| [thrd:kafka:19092/bootstrap]: kafka:19092/bootstrap: Connect to ipv4#172.18.0.17:19092 failed: Connection refused (after 1ms in state CONNECT)
+xenia-booking-worker  | %3|1796624057.414|FAIL|rdkafka#consumer-2| [thrd:kafka:19092/bootstrap]: kafka:19092/bootstrap: Connect to ipv4#172.18.0.17:19092 failed: Connection refused (after 0ms in state CONNECT)
+xenia-booking-worker  | %3|1796624057.467|FAIL|rdkafka#consumer-2| [thrd:kafka:19092/bootstrap]: kafka:19092/bootstrap: Connect to ipv4#172.18.0.17:19092 failed: Connection refused (after 1ms in state CONNECT)
+xenia-booking-worker  | %3|1796624057.517|FAIL|rdkafka#consumer-2| [thrd:kafka:19092/bootstrap]: kafka:19092/bootstrap: Connect to ipv4#172.18.0.17:19092 failed: Connection refused (after 0ms in state CONNECT)
+xenia-booking-worker  | %3|1796624057.569|FAIL|rdkafka#consumer-2| [thrd:kafka:19092/bootstrap]: kafka:19092/bootstrap: Connect to ipv4#172.18.0.17:19092 failed: Connection refused (after 1ms in state CONNECT)
+xenia-booking-worker  | %3|1796624057.570|FAIL|rdkafka#producer-1| [thrd:kafka:19092/bootstrap]: kafka:19092/bootstrap: Connect to ipv4#172.18.0.17:19092 failed: Connection refused (after 0ms in state CONNECT)
+xenia-booking-worker  | 2026-12-07 06:34:24,197 INFO xenia.kafka consumer group 'booking-workers' stopped
+xenia-booking-worker  | 2026-12-07 06:35:17,995 INFO xenia.booking.worker booking worker started (group booking-workers)
+xenia-booking-worker  | 2026-12-07 06:35:18,200 INFO xenia.kafka consumer group 'booking-workers' started on ['booking.requested']
+
+################################################################
+# 4. Restart everything (docker compose restart) and health check again
+################################################################
+$ docker compose restart   (06:35:50Z)
+ Container xenia-ai-parser Started 
+ Container xenia-ai-chair Started 
+ Container xenia-ai-explanation Started 
+ Container xenia-ai-fairness Started 
+ Container xenia-ai-risk Started 
+... waiting for every container to be healthy
+ready after about 40 s (06:36:45Z)
+
+$ bash scripts/check.sh
+PASS  container ai-chair: running
+PASS  container ai-explanation: running
+PASS  container ai-fairness: running
+PASS  container ai-matcher: running
+PASS  container ai-parser: running
+PASS  container ai-risk: running
+PASS  container ai-service: running (healthy)
+PASS  container analytics-service: running (healthy)
+PASS  container booking-service: running (healthy)
+PASS  container booking-worker: running
+PASS  container frontend: running (healthy)
+PASS  container kafka: running (healthy)
+PASS  container messaging-service: running (healthy)
+PASS  container mongo: running (healthy)
+PASS  container mysql: running (healthy)
+PASS  container property-service: running (healthy)
+PASS  container redis: running (healthy)
+PASS  container review-service: running (healthy)
+PASS  container user-service: running (healthy)
+PASS  http://localhost/api/user/health 200
+PASS  http://localhost/api/property/health 200
+PASS  http://localhost/api/booking/health 200
+PASS  http://localhost/api/messaging/health 200
+PASS  http://localhost/api/review/health 200
+PASS  http://localhost/api/analytics/health 200
+PASS  http://localhost/api/ai/health 200
+PASS  Kafka topics (20 topics): ai.requests ai.results availability.blocked availability.notified availability.released booking.approved booking.cancelled booking.completed booking.declined booking.requested dead.letter debate.round.0 debate.round.1 debate.round.2 message.sent property.saved property.viewed review.created search.performed trace.steps 
+PASS  consumer group agent-explanation: lag 0
+PASS  consumer group agent-fairness: lag 0
+PASS  consumer group agent-matcher: lag 0
+PASS  consumer group agent-parser: lag 0
+PASS  consumer group agent-risk: lag 0
+PASS  consumer group ai-chair: lag 0
+PASS  consumer group analytics-consumers: lag 0
+PASS  consumer group booking-workers: lag 0
+PASS  consumer group property-service-rating: lag 0
+PASS  consumer group property-ws-8003cde9dd90: lag 0
+
+ALL PASS

@@ -1,0 +1,8 @@
+Xenia JMeter run against http://35.155.125.149 (2026-12-06 22:30)
+threads 20, duration 60 s, search/booking/ai 100/0/0 %
+requests:    19837
+throughput:  330.6 requests/s
+average:     55 ms
+p95:         89 ms
+errors:      0.00 %
+HTML report: tests/performance/results-aws/20261206-222944/report/index.html
